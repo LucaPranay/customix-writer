@@ -1,3 +1,36 @@
+# Darkwrite (custom build)
+
+This is a modified copy of [Darkwrite](https://github.com/astudentinearth/darkwrite) by astudentinearth, based on version 1.3.2-beta.1. It is not the official program, and the author of Darkwrite has not reviewed these changes. The original README follows below.
+
+## What is different
+
+These four numbers and the language list are in Settings, under Workspace:
+
+- Page margin: distance between the text and the edge of the note, in pixels (original: 80).
+- Page margin with Fill width: the margin used when a note has Fill width turned on.
+- Paragraph spacing: space above and below each paragraph, in pixels (original: 4).
+- Line spacing: distance between the lines inside a paragraph, as a percent of the letter size (original: 178).
+- Spell check languages: the languages used for the red underline, English first and the others in alphabetical order. On Windows a language works only if Windows has its spell checking installed. A word is underlined only if it is wrong in every chosen language.
+
+Other changes:
+
+- Ctrl +, Ctrl - and Ctrl 0 zoom in, zoom out and reset. The number pad keys work too, and the zoom level is kept after a restart.
+- Fix for the error "Darkwrite failed to start ... EPERM ... rename '.version'", which could appear right after installing when a virus scanner held the file for a moment. File writes are now retried, and the version marker is not rewritten when it has not changed.
+- The update check and the bug report link point to this repository instead of the official one.
+- Lists in the settings are replaced as a whole instead of being merged by position, so a language that is switched off is really removed.
+
+Every changed line of code is marked with a `custom:` comment. The changes are in one commit on top of the official version 1.3.2-beta.1.
+
+## Install on Windows
+
+Download `Darkwrite-Installer.exe` from the Releases page and run it. The installer is not signed, so Windows shows an unknown publisher warning. It uses the same data folder as the official Darkwrite, so your notes stay where they are. Copy the folder `%APPDATA%\Darkwrite\darkwrite-data` somewhere safe before installing.
+
+## License
+
+Same as Darkwrite: GNU Affero General Public License, version 3 or later. The source of this build is this repository.
+
+---
+
 <p align="center">
     <img src="res/readme.webp"/>
     <img src="https://img.shields.io/github/actions/workflow/status/astudentinearth/darkwrite/test-unit.yml?label=tests&style=for-the-badge"/>

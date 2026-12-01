@@ -3,7 +3,7 @@
   "webcontentsUrl": "../dist/index.html",
   "websiteUrl": "https://darkwrite.app",
   "documentationUrl": "https://darkwrite.app/docs",
-  "reportBugsUrl": "https://github.com/astudentinearth/darkwrite/issues",
+  "reportBugsUrl": "https://github.com/LucaPranay/darkwrite-custom/issues",
   "icons": {
     "development": "../resources/darkwrite_icon.png"
   },

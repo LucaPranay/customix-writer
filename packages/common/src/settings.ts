@@ -34,9 +34,9 @@ export const DEFAULT_EDITOR_SETTINGS = {
   /** custom: distance in px between the text and the edge of the note area (default matches the original 64 + 16) */
   /** custom: spell check (red underline) languages, as Chromium dictionary codes */
   spellcheckLanguages: ["en-US"] as string[],
-  pageMargin: 80 as number,
+  pageMargin: 72 as number,
   /** custom: page margin used when the note's "Fill width" switch is on */
-  pageMarginFillWidth: 80 as number,
+  pageMarginFillWidth: 12 as number,
   /** custom: space in px above and below each paragraph (default matches the original my-1) */
   paragraphSpacing: 4 as number,
   /** custom: line height inside a paragraph, in percent of the font size (original: 178) */

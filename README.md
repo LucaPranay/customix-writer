@@ -6,13 +6,13 @@ This is a modified copy of [Darkwrite](https://github.com/astudentinearth/darkwr
 
 Three sliders in the "Customize page appearance" menu (the brush button above a note). They apply to all notes, and the reset button puts the three back to the original values:
 
-- Margin: distance between the text and the edge of the note, in pixels (original: 80). When Fill width is on, this slider is greyed out and the separate margin from Settings is used.
+- Margin: distance between the text and the edge of the note, in pixels (default: 72; the official Darkwrite has 80). When Fill width is on, this slider is greyed out and the separate margin from Settings is used.
 - Paragraph spacing: space above and below each paragraph, in pixels (original: 4).
 - Line spacing: distance between the lines inside a paragraph, as a percent of the letter size (original: 178).
 
 In Settings, under Workspace:
 
-- Page margin with Fill width: the margin used when a note has Fill width turned on (original: 80).
+- Page margin with Fill width: the margin used when a note has Fill width turned on (default: 12).
 - Spell check languages: the languages used for the red underline, English first and the others in alphabetical order. On Windows a language works only if Windows has its spell checking installed. A word is underlined only if it is wrong in every chosen language.
 
 Other changes:

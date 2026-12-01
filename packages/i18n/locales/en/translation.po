@@ -692,7 +692,7 @@ msgid "toast.update.releasePageButton"
 msgstr "Show release"
 
 msgid "toast.update.upToDate"
-msgstr "Darkwrite is up to date."
+msgstr "Customix Writer is up to date."
 
 msgid "toast.movePage.success"
 msgstr "Page moved successfully."
@@ -737,7 +737,7 @@ msgid "onboarding.chooseLanguage"
 msgstr "Choose a language to get started."
 
 msgid "onboarding.welcome"
-msgstr "Welcome to Darkwrite"
+msgstr "Welcome to Customix Writer"
 
 msgid "onboarding.welcomeDesc"
 msgstr "Let's create your first workspace"
@@ -894,16 +894,16 @@ msgid "settings.appearance.openThemeFolder"
 msgstr "Open theme folder"
 
 msgid "error.root.title"
-msgstr "Darkwrite hit an error."
+msgstr "Customix Writer hit an error."
 
 msgid "error.root.description"
 msgstr "Unfortunately something went wrong, and we weren't able to recover. If the issue persists after a reload, please report the problem on GitHub with the following error information. Sorry for the inconvenience."
 
 msgid "error.init.title"
-msgstr "Darkwrite failed to start."
+msgstr "Customix Writer failed to start."
 
 msgid "error.init.description"
-msgstr "We hit an unexpected error while loading your workspace. If the issue persists after restarting Darkwrite, please reach out to us on GitHub with the following error information. Sorry for the inconvenience."
+msgstr "We hit an unexpected error while loading your workspace. If the issue persists after restarting Customix Writer, please reach out to us on GitHub with the following error information. Sorry for the inconvenience."
 
 msgid "error.action.reload"
 msgstr "Reload"
@@ -912,7 +912,7 @@ msgid "error.action.report"
 msgstr "Report problem"
 
 msgid "error.action.relaunch"
-msgstr "Relaunch Darkwrite"
+msgstr "Relaunch Customix Writer"
 
 msgid "editor.error.title"
 msgstr "Editor crashed."

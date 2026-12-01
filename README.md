@@ -1,6 +1,6 @@
-# Darkwrite (custom build)
+# Customix Writer
 
-This is a modified copy of [Darkwrite](https://github.com/astudentinearth/darkwrite) by astudentinearth, based on version 1.3.2-beta.1. It is not the official program, and the author of Darkwrite has not reviewed these changes. The original README follows below.
+Customix Writer is a notes app for Windows, based on [Darkwrite](https://github.com/astudentinearth/darkwrite) by astudentinearth (version 1.3.2-beta.1). It adds settings for margins, spacing, spell check languages and zoom, and it pastes Markdown as formatted text. It is not the official Darkwrite, and the author of Darkwrite has not reviewed these changes. The original README follows below.
 
 ## What is different
 
@@ -23,11 +23,13 @@ Other changes:
 - The update check and the bug report link point to this repository instead of the official one.
 - Lists in the settings are replaced as a whole instead of being merged by position, so a language that is switched off is really removed.
 
-Every changed line of code is marked with a `custom:` comment. The changes are a few commits on top of the official version 1.3.2-beta.1.
+Every changed line of code is marked with a `custom:` comment. The changes are a few commits on top of the official Darkwrite version 1.3.2-beta.1.
 
 ## Install on Windows
 
-Download `Darkwrite-Installer.exe` from the Releases page and run it. The installer is not signed, so Windows shows an unknown publisher warning. It uses the same data folder as the official Darkwrite, so your notes stay where they are. Copy the folder `%APPDATA%\Darkwrite\darkwrite-data` somewhere safe before installing.
+Download `Customix Writer-Installer.exe` from the Releases page and run it. The installer is not signed, so Windows shows an unknown publisher warning.
+
+Customix Writer keeps its notes in `%APPDATA%\Customix Writer`, a separate folder from the official Darkwrite (`%APPDATA%\Darkwrite`), and the two programs can be installed side by side. To move your notes from Darkwrite, close it and copy the whole folder `%APPDATA%\Darkwrite` to `%APPDATA%\Customix Writer` before the first start. Keep a separate backup copy as well.
 
 ## License
 

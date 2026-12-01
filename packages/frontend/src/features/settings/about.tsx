@@ -42,14 +42,25 @@ export default function About() {
   return (
     <div className="w-full h-full flex flex-col justify-center items-center pt-3 gap-1">
       <img
-        alt="Darkwrite Logo"
+        alt="Customix Writer logo"
         src="darkwrite_icon.svg"
         className="size-24 drop-shadow-2xl"
       />
       <h1 className="text-3xl font-semibold flex items-end gap-2 mt-4">
-        Darkwrite
+        Customix Writer
         <span className="text-2xl text-foreground/70">{data?.version}</span>
       </h1>
+      {/* custom: credit to the author of the program this one is based on */}
+      <span className="text-sm text-foreground/70">
+        Based on{" "}
+        <a
+          href="https://github.com/astudentinearth/darkwrite"
+          className="hover:underline text-primary-text"
+        >
+          Darkwrite
+        </a>{" "}
+        by astudentinearth
+      </span>
       <span className="text-xs text-foreground/70">
         {data?.os} | Electron {data?.electronVersion} | Node {data?.nodeVersion}{" "}
         | {data?.isPackaged ? "Packaged" : "Unpackaged"}
@@ -84,7 +95,7 @@ export default function About() {
             {t("settings.about.checkUpdates")}
           </a>
         )}
-        <AboutButton href="https://github.com/astudentinearth/darkwrite">
+        <AboutButton href="https://github.com/LucaPranay/customix-writer">
           <Code2 size={18} />
           {t("settings.about.sourceCode")}
         </AboutButton>

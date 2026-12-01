@@ -57,7 +57,7 @@ let win: BrowserWindow | null;
 const bail = (msg: string | DwError): never => {
   log.error("== INITIALIZATION FAILURE ==");
   dialog.showErrorBox(
-    "Darkwrite failed to start",
+    "Customix Writer failed to start",
     typeof msg === "string" ? msg : `${msg.message} cause:${String(msg.cause)}`,
   );
   app.quit();

@@ -31,6 +31,10 @@ Download `Customix Writer-Installer.exe` from the Releases page and run it. The 
 
 Customix Writer keeps its notes in `%APPDATA%\Customix Writer`, a separate folder from the official Darkwrite (`%APPDATA%\Darkwrite`), and the two programs can be installed side by side. To move your notes from Darkwrite, close it and copy the whole folder `%APPDATA%\Darkwrite` to `%APPDATA%\Customix Writer` before the first start. Keep a separate backup copy as well.
 
+## Versions
+
+Customix Writer has its own version numbers. 1.3.3 is the first release with a plain number and is the same program as the earlier test releases, which are named 1.3.2-beta.1.luca.1 to 1.3.2-beta.1.luca.9 after the Darkwrite version they started from.
+
 ## License
 
 Same as Darkwrite: GNU Affero General Public License, version 3 or later. The source of this build is this repository.

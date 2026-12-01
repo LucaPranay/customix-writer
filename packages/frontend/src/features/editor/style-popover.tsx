@@ -165,7 +165,6 @@ export function StyleUI(props: {
         <label className="">{t("widePage")}</label>
         <Switch checked={widePage} onCheckedChange={setWide} />
       </div>
-      <hr className="opacity-50" />
       <PageSpacingSliders fillWidth={!!widePage} />
     </div>
   );

@@ -613,8 +613,11 @@ msgstr "Fill width"
 msgid "editor.customizations.pageMargin"
 msgstr "Margin"
 
-msgid "editor.customizations.marginSetInSettings"
-msgstr "Fill width is on, so its own margin from Settings is used."
+msgid "editor.customizations.marginSetInSettingsBefore"
+msgstr "Margin (adjust margin from the"
+
+msgid "editor.customizations.marginSetInSettingsAfter"
+msgstr "menu)"
 
 msgid "editor.customizations.paragraphSpacing"
 msgstr "Paragraph spacing"
@@ -623,10 +626,10 @@ msgid "editor.customizations.lineSpacing"
 msgstr "Line spacing"
 
 msgid "editor.customizations.spacingAllNotes"
-msgstr "These three apply to all notes"
+msgstr "These three sliders apply to all notes"
 
 msgid "editor.customizations.spacingReset"
-msgstr "Reset these three to the original values"
+msgstr "Reset these three to the default values"
 
 msgid "editor.customizations.tooltip"
 msgstr "Customize page appearance"

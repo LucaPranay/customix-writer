@@ -18,6 +18,7 @@ import lowlight from "../lowlight";
 import { Block } from "../types";
 import { KeymapFixer } from "./keymap-patcher";
 import { LinkToPage } from "./link-to-page";
+import { MarkdownPaste } from "./markdown-paste";
 import TableExtensions from "./table/table-extension";
 
 export const DefaultMarkdownOptions = {
@@ -157,4 +158,5 @@ export const DefaultEditorExtensions = [
   fileLink,
   ...TableExtensions,
   markdown,
+  MarkdownPaste,
 ];

@@ -19,10 +19,11 @@ Other changes:
 
 - Ctrl +, Ctrl - and Ctrl 0 zoom in, zoom out and reset. The number pad keys work too, and the zoom level is kept after a restart.
 - Fix for the error "Darkwrite failed to start ... EPERM ... rename '.version'", which could appear right after installing when a virus scanner held the file for a moment. File writes are now retried, and the version marker is not rewritten when it has not changed.
+- Pasting plain text that looks like Markdown turns it into real formatting at the cursor: headings, quotes, bullet, numbered and task lists, tables, code blocks and links. Text that already has formatting, for example copied from a web page, is pasted as before, and Ctrl+Shift+V keeps the Markdown signs visible.
 - The update check and the bug report link point to this repository instead of the official one.
 - Lists in the settings are replaced as a whole instead of being merged by position, so a language that is switched off is really removed.
 
-Every changed line of code is marked with a `custom:` comment. The changes are in one commit on top of the official version 1.3.2-beta.1.
+Every changed line of code is marked with a `custom:` comment. The changes are a few commits on top of the official version 1.3.2-beta.1.
 
 ## Install on Windows
 

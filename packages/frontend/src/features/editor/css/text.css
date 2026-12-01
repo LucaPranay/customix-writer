@@ -31,7 +31,12 @@ strong {
     @apply mb-2 opacity-30;
   }
   p {
-    @apply my-1;
+    /* custom: paragraph spacing follows the setting */
+    margin-block: var(--dw-paragraph-spacing, 0.25rem);
+  }
+  /* custom: line height inside a paragraph follows the setting */
+  p {
+    line-height: var(--dw-line-height, 1.7777778);
   }
 
   pre {

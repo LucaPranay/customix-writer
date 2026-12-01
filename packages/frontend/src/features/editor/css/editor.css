@@ -2,7 +2,9 @@
 @reference "../../../globals.css";
 
 .ProseMirror {
-  @apply px-4 pt-0 pb-4 min-h-96 text-foreground;
+  @apply pt-0 pb-4 min-h-96 text-foreground;
+  /* custom: text inset follows the page margin setting */
+  padding-inline: var(--dw-text-inset, 1rem);
   .react-renderer {
     background: transparent !important;
   }

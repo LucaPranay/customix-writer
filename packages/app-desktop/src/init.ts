@@ -35,6 +35,7 @@ import { NoteService } from "./note/note.service";
 import { NoteQueryService } from "./note/note-query.service";
 import { DocumentService } from "./service/document.service";
 import { SettingsService } from "./settings/settings.service";
+import { applySpellcheckLanguages } from "./spellcheck";
 import { ThemeAPI } from "./theme/theme.handler";
 import { ThemeService } from "./theme/theme.service";
 import { type HandlerImplements, handler } from "./types";
@@ -70,6 +71,7 @@ async function showMainWindow(
   win = new BrowserWindow(constructWindow(settings, background));
 
   setupBrowserWindowEvents(win);
+  applySpellcheckLanguages(win, settings.editor.spellcheckLanguages);
 
   win.webContents.setWindowOpenHandler(({ url }) => {
     shell.openExternal(url);
@@ -140,6 +142,9 @@ export async function init() {
     backup: BackupApiBridge,
     settings: SettingsAPI(settingsService, (settings) => {
       if (setLanguage(settings.client.language)) initAppMenu();
+      if (win) {
+        applySpellcheckLanguages(win, settings.editor.spellcheckLanguages);
+      }
     }),
     embed: EmbedAPI(embedService),
     workspace: WorkspaceAPI(workspaceService),

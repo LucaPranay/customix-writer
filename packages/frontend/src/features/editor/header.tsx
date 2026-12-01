@@ -103,9 +103,13 @@ export default function EditorHeader({
     >
       <CoverImage />
       <ConstrainedWidth
-        className={cn("flex flex-col w-full gap-2 px-4 pt-2", className)}
+        className={cn(
+          "flex flex-col w-full gap-2 px-[var(--dw-text-inset,1rem)] pt-2",
+          className,
+        )}
         fill={wide}
         noConstrain={alwaysFill}
+        usePageMargin
       >
         <NoteMetadataEditors />
         <NotePropertyEditor />

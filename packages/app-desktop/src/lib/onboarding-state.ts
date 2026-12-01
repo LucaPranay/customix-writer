@@ -1,4 +1,5 @@
 import type { IOnboardingAPI } from "@darkwrite/common";
+import { okAsync } from "neverthrow";
 import { type HandlerImplements, handler } from "@/types";
 import { pathExists, readFileUtf8, writeFileUtf8 } from "./fs";
 
@@ -18,7 +19,14 @@ export function OnboardingService(
       .map((s) => s.trim())
       .map((v) => v === version);
 
-  const markVersionMigrated = (v: string) => writeFileUtf8(versionSentinel, v);
+  // custom: do not rewrite the marker when it already holds this version.
+  // The original rewrote it at every start, which is the write that failed.
+  const markVersionMigrated = (v: string) =>
+    hasMigratedToVersion(v)
+      .orElse(() => okAsync(false))
+      .andThen((already) =>
+        already ? okAsync(undefined) : writeFileUtf8(versionSentinel, v),
+      );
 
   const hasMigratedToCurrentVersion = () =>
     hasMigratedToVersion(CURRENT_VERSION);

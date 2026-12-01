@@ -1,5 +1,5 @@
 import { getEmbedUrl } from "@darkwrite/common";
-import { use } from "react";
+import { use, useEffect } from "react";
 import { useLocalStore } from "@/context/local-state";
 import { useNoteFromURL } from "@/features/note/hooks/use-note-from-url";
 import { navigateToNote } from "../navigation/navigator";
@@ -7,7 +7,7 @@ import { useEditorSettings } from "../settings/hooks/use-settings";
 import { useAppSelector } from "../store/hooks";
 import DarkwriteEditor from ".";
 import { EditorErrorBoundary } from "./components/editor-error-boundary";
-import ConstrainedWidth from "./constrained-width";
+import ConstrainedWidth, { usePageMargins } from "./constrained-width";
 import { useSlashCommand } from "./extensions";
 import EditorHeader from "./header";
 import { useDocumentById } from "./hooks/use-document";
@@ -49,6 +49,7 @@ export function EditorViewport({
       <ConstrainedWidth
         fill={customizations?.widePage}
         noConstrain={unconstrainedWidth}
+        usePageMargin
       >
         <DarkwriteEditor
           content={content}
@@ -70,15 +71,38 @@ export function EditorViewport({
   );
 }
 
+/** custom: publishes the page margin and paragraph spacing settings as CSS variables */
+function usePageSpacingVariables(noteId: string) {
+  const { paragraphSpacing, lineSpacing } = useEditorSettings();
+  const fillWidth = useAppSelector(
+    (s) => selectEditorCustomizations(s, noteId)?.widePage ?? false,
+  );
+  const { outer, inner } = usePageMargins(fillWidth);
+  useEffect(() => {
+    const root = document.documentElement.style;
+    root.setProperty("--dw-text-inset", `${inner}px`);
+    root.setProperty(
+      "--dw-paragraph-spacing",
+      `${Math.max(0, paragraphSpacing ?? 4)}px`,
+    );
+    root.setProperty(
+      "--dw-line-height",
+      `${Math.max(100, lineSpacing ?? 178) / 100}`,
+    );
+  }, [inner, paragraphSpacing, lineSpacing]);
+  return outer;
+}
+
 export function EditorView({ noteId }: { noteId: string }) {
   const spellcheck = useLocalStore((s) => s.useSpellcheck);
   const { style } = useEditorView(noteId, true);
+  const outerMargin = usePageSpacingVariables(noteId);
 
   return (
     <div
       data-editor-boundary="true"
-      className="flex items-center flex-col px-16 editor-fade-in min-h-full relative gap-2"
-      style={style}
+      className="flex items-center flex-col editor-fade-in min-h-full relative gap-2"
+      style={{ ...style, paddingInline: `${outerMargin}px` }}
       spellCheck={spellcheck}
     >
       <EditorHeader />

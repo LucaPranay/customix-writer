@@ -62,6 +62,25 @@ export function setupWindowEvents(window: Electron.BrowserWindow) {
     window.webContents.send(WindowEvent.EXIT_FULLSCREEN);
   });
 
+  // custom: zoom with Ctrl + / Ctrl - / Ctrl 0 (also the number pad keys).
+  // The built-in View menu only listens to Ctrl+Shift+= for zooming in.
+  window.webContents.on("before-input-event", (event, input) => {
+    if (input.type !== "keyDown" || !(input.control || input.meta)) return;
+    if (input.alt) return;
+    const contents = window.webContents;
+    const zoomIn =
+      ["Equal", "NumpadAdd"].includes(input.code) || input.key === "+";
+    const zoomOut =
+      ["Minus", "NumpadSubtract"].includes(input.code) || input.key === "-";
+    const reset = ["Digit0", "Numpad0"].includes(input.code);
+    if (!zoomIn && !zoomOut && !reset) return;
+    event.preventDefault();
+    const level = contents.getZoomLevel();
+    if (reset) contents.setZoomLevel(0);
+    else if (zoomIn) contents.setZoomLevel(Math.min(level + 0.5, 5));
+    else contents.setZoomLevel(Math.max(level - 0.5, -5));
+  });
+
   window.webContents.on("context-menu", (_event, params) => {
     const data: NativeContextMenuData = {
       editable: params.isEditable,

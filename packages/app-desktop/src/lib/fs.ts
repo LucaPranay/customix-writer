@@ -72,13 +72,54 @@ export const readFileUtf8 = (filepath: string) =>
 export const readBinaryFile = (filepath: string) =>
   fsResult(readFile(filepath));
 
+// custom: on Windows, a virus scanner or indexer can hold a file open for a
+// moment, which makes the atomic "write temp file, then rename over the old
+// one" fail with EPERM/EBUSY/EACCES (seen as "Darkwrite failed to start").
+// Retry a few times; if it still fails, write the file in place instead.
+const TRANSIENT_FS_ERRORS = new Set(["EPERM", "EBUSY", "EACCES"]);
+const RETRY_DELAYS_MS = [50, 100, 200, 400, 800, 1500];
+
+const isTransient = (e: unknown) =>
+  TRANSIENT_FS_ERRORS.has((e as NodeJS.ErrnoException)?.code ?? "");
+
+async function writeWithRetry(
+  atomicWrite: () => Promise<void>,
+  inPlaceWrite: () => Promise<void>,
+) {
+  for (const delay of RETRY_DELAYS_MS) {
+    try {
+      return await atomicWrite();
+    } catch (e) {
+      if (!isTransient(e)) throw e;
+      await new Promise((resolve) => setTimeout(resolve, delay));
+    }
+  }
+  try {
+    return await atomicWrite();
+  } catch (e) {
+    if (!isTransient(e)) throw e;
+    return inPlaceWrite();
+  }
+}
+
 export const writeFileUtf8 = (filepath: string, content: string) =>
-  fsResult(writeFile(filepath, content, "utf8"));
+  fsResult(
+    writeWithRetry(
+      () => writeFile(filepath, content, "utf8"),
+      () => fse.writeFile(filepath, content, "utf8"),
+    ),
+  );
 
 export const writeBinaryFile = (
   filepath: string,
   buffer: Buffer | Uint8Array,
-) => fsResult(writeFile(filepath, Buffer.from(buffer)));
+) =>
+  fsResult(
+    writeWithRetry(
+      () => writeFile(filepath, Buffer.from(buffer)),
+      () => fse.writeFile(filepath, Buffer.from(buffer)),
+    ),
+  );
 
 export const ensureDir = (path: string) => fsResult(fse.ensureDir(path));
 export const ensureDirs = (...paths: string[]) =>

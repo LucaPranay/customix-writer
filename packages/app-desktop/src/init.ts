@@ -154,6 +154,15 @@ export async function init() {
       showAppMenu();
       return okAsync();
     }),
+    // custom: the window cannot be squeezed below this width (it is wider
+    // while the left sidebar is open than when it is closed)
+    setMinWindowWidth: handler((width: number) => {
+      if (win && Number.isFinite(width)) {
+        const [, minHeight] = win.getMinimumSize();
+        win.setMinimumSize(Math.max(320, Math.round(width)), minHeight);
+      }
+      return okAsync();
+    }),
     onboarding: onboardingService.ipcHandlers,
   };
 

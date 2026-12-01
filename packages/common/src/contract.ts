@@ -183,6 +183,8 @@ export type DarkwriteIPCBridge = {
   fileLink: IFileLinkAPI;
   checkUpdate: CheckUpdateFn;
   showAppMenu: () => NoReturn;
+  /** custom: smallest width the window may be squeezed to, in pixels */
+  setMinWindowWidth: (width: number) => NoReturn;
 };
 
 export interface WindowEvents {

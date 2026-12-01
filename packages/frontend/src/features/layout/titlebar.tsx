@@ -1,4 +1,5 @@
 import { IconLayoutSidebar } from "@tabler/icons-react";
+import { useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { HeaderbarButton } from "@/components/headerbar-button";
 import { TextTooltip } from "@/components/ui/tooltip";
@@ -11,6 +12,7 @@ import NoteDropdown from "./note-dropdown";
 import PageTitle from "./page-title";
 import Toolbar from "./toolbar";
 import TrafficLightsPlaceholder from "./traffic-lights-placeholder";
+import { useCompactWidth, useMinimumWindowWidth } from "./use-narrow-window";
 
 export function Titlebar() {
   const isSidebarCollapsed = useLocalStore((s) => s.isSidebarCollapsed);
@@ -21,6 +23,10 @@ export function Titlebar() {
     useLocalStore.setState({ isSidebarCollapsed: false });
   };
   const noteId = useNoteFromURL();
+  // custom: narrow window handling
+  const barRef = useRef<HTMLDivElement>(null);
+  const compact = useCompactWidth(barRef);
+  useMinimumWindowWidth();
   const overlayStyle = wco.visible
     ? {
         width: isSidebarCollapsed ? wco.right : wco.right - (sidebarWidth + 1),
@@ -29,6 +35,7 @@ export function Titlebar() {
     : undefined;
   return (
     <div
+      ref={barRef}
       style={overlayStyle}
       className={cn(
         "titlebar h-12 bg-background shrink-0 flex [&>div]:shrink-0 p-2 justify-start gap-2 items-center",
@@ -52,7 +59,7 @@ export function Titlebar() {
       <HistoryNavigation />
       {noteId ? <NoteDropdown id={noteId} /> : <PageTitle />}
       <div className="grow"></div>
-      {noteId && <Toolbar noteId={noteId} />}
+      {noteId && <Toolbar noteId={noteId} compact={compact} />}
     </div>
   );
 }

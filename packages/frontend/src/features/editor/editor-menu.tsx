@@ -1,5 +1,10 @@
 import { TooltipTrigger } from "@radix-ui/react-tooltip";
-import { IconMarkdown, IconMenu2 } from "@tabler/icons-react";
+import {
+  IconBook,
+  IconMarkdown,
+  IconMenu2,
+  IconStar,
+} from "@tabler/icons-react";
 import {
   Download,
   FileCode,
@@ -27,22 +32,67 @@ import {
 } from "@/components/ui";
 import { Tooltip, TooltipContent } from "@/components/ui/tooltip";
 import { useLocalStore } from "@/context/local-state";
-import { useAppSelector } from "@/features/store/hooks";
+import { useAppDispatch, useAppSelector } from "@/features/store/hooks";
 import { cn } from "@/lib/utils";
 import { PageSizeChooser } from "../export/page-size-chooser";
+import { useNoteById } from "../note/hooks/use-note-by-id";
+import { reorderFavorite, unfavorite } from "../note/store/note.thunk";
 import useEditorMenu from "./hooks/use-editor-menu";
+import { useEditorActions } from "./store/editor-actions";
 import { selectEditorEditable } from "./store/editor-selectors";
 
-function EditorMenuContent({ noteId }: { noteId: string }) {
+function EditorMenuContent({
+  noteId,
+  compact,
+}: {
+  noteId: string;
+  compact?: boolean;
+}) {
   const spellcheck = useLocalStore((s) => s.useSpellcheck);
   const setSpellcheck = useLocalStore((s) => s.setSpellcheck);
   const editable = useAppSelector(selectEditorEditable);
+  const { setEditable } = useEditorActions();
+  const { note } = useNoteById(noteId);
+  const dispatch = useAppDispatch();
   const { actions, isTrashed, wordCount, canUndo, canRedo } =
     useEditorMenu(noteId);
   const { t } = useTranslation();
 
   return (
     <DropdownMenuContent className="mr-2 top-highlight bg-view-2/85">
+      {/* custom: in a narrow window the Reader mode and favourite buttons
+          move from the top bar into this menu */}
+      {compact && (
+        <>
+          <DropdownMenuSwitchItem
+            checked={!editable}
+            onCheckedChange={(readerMode) => setEditable(!readerMode)}
+          >
+            <IconBook size={18} />
+            {t("editor.menu.readerMode")}
+          </DropdownMenuSwitchItem>
+          {note && (
+            <DropdownMenuItem
+              onSelect={() =>
+                dispatch(
+                  note.isFavorite
+                    ? unfavorite(note.id)
+                    : reorderFavorite(note.id),
+                )
+              }
+            >
+              <IconStar
+                size={18}
+                className={cn(note.isFavorite && "text-star fill-star")}
+              />
+              {note.isFavorite
+                ? t("sidebar.notes.contextmenu.removeFavorite")
+                : t("sidebar.notes.contextmenu.addFavorite")}
+            </DropdownMenuItem>
+          )}
+          <DropdownMenuSeparator />
+        </>
+      )}
       <DropdownMenuSwitchItem
         checked={spellcheck}
         onCheckedChange={setSpellcheck}
@@ -121,7 +171,13 @@ function EditorMenuContent({ noteId }: { noteId: string }) {
   );
 }
 
-export default function EditorMenu({ noteId }: { noteId: string }) {
+export default function EditorMenu({
+  noteId,
+  compact,
+}: {
+  noteId: string;
+  compact?: boolean;
+}) {
   const [open, setOpen] = useState(false);
   const { t } = useTranslation();
 
@@ -137,7 +193,7 @@ export default function EditorMenu({ noteId }: { noteId: string }) {
         </DropdownMenuTrigger>
         <TooltipContent>{t("editor.menu.tooltip")}</TooltipContent>
       </Tooltip>
-      <EditorMenuContent noteId={noteId} />
+      <EditorMenuContent noteId={noteId} compact={compact} />
     </DropdownMenu>
   );
 }

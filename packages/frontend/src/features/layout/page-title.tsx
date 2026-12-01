@@ -9,10 +9,10 @@ export default function PageTitle() {
   switch (pathname) {
     case "/":
       return (
-        <TitlebarNavTrigger>
+        <TitlebarNavTrigger className="min-w-0 overflow-hidden">
           <>
-            <Home size={18} />
-            {t("sidebar.button.home")}
+            <Home size={18} className="shrink-0" />
+            <span className="truncate">{t("sidebar.button.home")}</span>
           </>
         </TitlebarNavTrigger>
       );

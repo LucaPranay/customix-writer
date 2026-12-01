@@ -12,7 +12,7 @@ import NoteDropdown from "./note-dropdown";
 import PageTitle from "./page-title";
 import Toolbar from "./toolbar";
 import TrafficLightsPlaceholder from "./traffic-lights-placeholder";
-import { useCompactWidth, useMinimumWindowWidth } from "./use-narrow-window";
+import { useBarMode, useMinimumWindowWidth } from "./use-narrow-window";
 
 export function Titlebar() {
   const isSidebarCollapsed = useLocalStore((s) => s.isSidebarCollapsed);
@@ -25,7 +25,8 @@ export function Titlebar() {
   const noteId = useNoteFromURL();
   // custom: narrow window handling
   const barRef = useRef<HTMLDivElement>(null);
-  const compact = useCompactWidth(barRef);
+  const barMode = useBarMode(barRef);
+  const tiny = barMode === "tiny";
   useMinimumWindowWidth();
   const overlayStyle = wco.visible
     ? {
@@ -49,17 +50,20 @@ export function Titlebar() {
       <TextTooltip text={t("sidebar.button.showSidebar")}>
         <HeaderbarButton
           data-testid="button-expand-sidebar"
-          className={cn(!isSidebarCollapsed && "hidden")}
+          // in the tiny bar the sidebar button lives in the menu (when a note is open)
+          className={cn(
+            (!isSidebarCollapsed || (tiny && !!noteId)) && "hidden",
+          )}
           onClick={expandCallback}
           aria-label={t("sidebar.button.showSidebar")}
         >
           <IconLayoutSidebar size={18} />
         </HeaderbarButton>
       </TextTooltip>
-      <HistoryNavigation />
-      {noteId ? <NoteDropdown id={noteId} /> : <PageTitle />}
+      {!tiny && <HistoryNavigation />}
+      {!tiny && (noteId ? <NoteDropdown id={noteId} /> : <PageTitle />)}
       <div className="grow"></div>
-      {noteId && <Toolbar noteId={noteId} compact={compact} />}
+      {noteId && <Toolbar noteId={noteId} mode={barMode} />}
     </div>
   );
 }

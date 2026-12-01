@@ -159,7 +159,17 @@ export async function init() {
     setMinWindowWidth: handler((width: number) => {
       if (win && Number.isFinite(width)) {
         const [, minHeight] = win.getMinimumSize();
-        win.setMinimumSize(Math.max(320, Math.round(width)), minHeight);
+        const minWidth = Math.max(200, Math.round(width));
+        win.setMinimumSize(minWidth, minHeight);
+        // a window that is already narrower grows to the new minimum
+        const [currentWidth, currentHeight] = win.getSize();
+        if (
+          !win.isMaximized() &&
+          !win.isFullScreen() &&
+          currentWidth < minWidth
+        ) {
+          win.setSize(minWidth, currentHeight);
+        }
       }
       return okAsync();
     }),

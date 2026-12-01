@@ -5,6 +5,13 @@
   @apply pt-0 pb-4 min-h-96 text-foreground;
   /* custom: text inset follows the page margin setting */
   padding-inline: var(--dw-text-inset, 1rem);
+  /* custom: space between letters follows the Character spacing slider;
+     code keeps its own even spacing */
+  letter-spacing: var(--dw-letter-spacing, normal);
+  pre,
+  code {
+    letter-spacing: normal;
+  }
   .react-renderer {
     background: transparent !important;
   }

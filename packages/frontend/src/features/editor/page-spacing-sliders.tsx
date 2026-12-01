@@ -17,6 +17,8 @@ function SliderRow(props: {
   max: number;
   unit: string;
   onChange: (value: number) => void;
+  /** shows the value in another way than "value + unit" */
+  format?: (value: number) => string;
   /** greyed out and not movable */
   disabled?: boolean;
 }) {
@@ -27,8 +29,9 @@ function SliderRow(props: {
       <div className="flex items-center justify-between gap-2">
         <label htmlFor={props.id}>{props.label}</label>
         <span className="tabular-nums opacity-75 whitespace-nowrap">
-          {props.value}
-          {props.unit}
+          {props.format
+            ? props.format(props.value)
+            : `${props.value}${props.unit}`}
         </span>
       </div>
       <input
@@ -59,6 +62,7 @@ export function PageSpacingSliders({ fillWidth }: { fillWidth: boolean }) {
         pageMargin: DEFAULT_EDITOR_SETTINGS.pageMargin,
         paragraphSpacing: DEFAULT_EDITOR_SETTINGS.paragraphSpacing,
         lineSpacing: DEFAULT_EDITOR_SETTINGS.lineSpacing,
+        characterSpacing: DEFAULT_EDITOR_SETTINGS.characterSpacing,
       },
     });
 
@@ -106,6 +110,18 @@ export function PageSpacingSliders({ fillWidth }: { fillWidth: boolean }) {
         unit="%"
         onChange={(value) =>
           updateSettingsDebounced({ editor: { lineSpacing: value } })
+        }
+      />
+      <SliderRow
+        id="character-spacing-slider"
+        label={t("characterSpacing")}
+        value={settings.characterSpacing}
+        min={-5}
+        max={30}
+        unit=" em"
+        format={(value) => `${(value / 100).toFixed(2)} em`}
+        onChange={(value) =>
+          updateSettingsDebounced({ editor: { characterSpacing: value } })
         }
       />
       <div className="flex items-center justify-between pl-2">

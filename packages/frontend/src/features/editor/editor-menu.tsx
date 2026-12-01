@@ -1,6 +1,9 @@
 import { TooltipTrigger } from "@radix-ui/react-tooltip";
 import {
+  IconArrowLeft,
+  IconArrowRight,
   IconBook,
+  IconLayoutSidebar,
   IconMarkdown,
   IconMenu2,
   IconStar,
@@ -35,6 +38,8 @@ import { useLocalStore } from "@/context/local-state";
 import { useAppDispatch, useAppSelector } from "@/features/store/hooks";
 import { cn } from "@/lib/utils";
 import { PageSizeChooser } from "../export/page-size-chooser";
+import type { BarMode } from "../layout/use-narrow-window";
+import { goBack, goForward } from "../navigation/navigator";
 import { useNoteById } from "../note/hooks/use-note-by-id";
 import { reorderFavorite, unfavorite } from "../note/store/note.thunk";
 import useEditorMenu from "./hooks/use-editor-menu";
@@ -43,11 +48,17 @@ import { selectEditorEditable } from "./store/editor-selectors";
 
 function EditorMenuContent({
   noteId,
-  compact,
+  mode = "full",
 }: {
   noteId: string;
-  compact?: boolean;
+  mode?: BarMode;
 }) {
+  const compact = mode !== "full";
+  const tiny = mode === "tiny";
+  const historyIndex: number = window.history.state?.idx ?? 0;
+  const canGoBack = historyIndex > 0;
+  const canGoForward = window.history.length > historyIndex + 1;
+  const isSidebarCollapsed = useLocalStore((s) => s.isSidebarCollapsed);
   const spellcheck = useLocalStore((s) => s.useSpellcheck);
   const setSpellcheck = useLocalStore((s) => s.setSpellcheck);
   const editable = useAppSelector(selectEditorEditable);
@@ -60,6 +71,31 @@ function EditorMenuContent({
 
   return (
     <DropdownMenuContent className="mr-2 top-highlight bg-view-2/85">
+      {/* custom: in a very narrow window the arrows and the sidebar button
+          also move from the top bar into this menu */}
+      {tiny && (
+        <>
+          <DropdownMenuItem disabled={!canGoBack} onSelect={goBack}>
+            <IconArrowLeft size={18} />
+            {t("ui.history.back")}
+          </DropdownMenuItem>
+          <DropdownMenuItem disabled={!canGoForward} onSelect={goForward}>
+            <IconArrowRight size={18} />
+            {t("ui.history.forward")}
+          </DropdownMenuItem>
+          {isSidebarCollapsed && (
+            <DropdownMenuItem
+              onSelect={() =>
+                useLocalStore.setState({ isSidebarCollapsed: false })
+              }
+            >
+              <IconLayoutSidebar size={18} />
+              {t("sidebar.button.showSidebar")}
+            </DropdownMenuItem>
+          )}
+          <DropdownMenuSeparator />
+        </>
+      )}
       {/* custom: in a narrow window the Reader mode and favourite buttons
           move from the top bar into this menu */}
       {compact && (
@@ -173,10 +209,10 @@ function EditorMenuContent({
 
 export default function EditorMenu({
   noteId,
-  compact,
+  mode,
 }: {
   noteId: string;
-  compact?: boolean;
+  mode?: BarMode;
 }) {
   const [open, setOpen] = useState(false);
   const { t } = useTranslation();
@@ -193,7 +229,7 @@ export default function EditorMenu({
         </DropdownMenuTrigger>
         <TooltipContent>{t("editor.menu.tooltip")}</TooltipContent>
       </Tooltip>
-      <EditorMenuContent noteId={noteId} compact={compact} />
+      <EditorMenuContent noteId={noteId} mode={mode} />
     </DropdownMenu>
   );
 }

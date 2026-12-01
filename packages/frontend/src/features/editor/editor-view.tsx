@@ -73,7 +73,8 @@ export function EditorViewport({
 
 /** custom: publishes the page margin and paragraph spacing settings as CSS variables */
 function usePageSpacingVariables(noteId: string) {
-  const { paragraphSpacing, lineSpacing } = useEditorSettings();
+  const { paragraphSpacing, lineSpacing, characterSpacing } =
+    useEditorSettings();
   const fillWidth = useAppSelector(
     (s) => selectEditorCustomizations(s, noteId)?.widePage ?? false,
   );
@@ -89,7 +90,11 @@ function usePageSpacingVariables(noteId: string) {
       "--dw-line-height",
       `${Math.max(100, lineSpacing ?? 178) / 100}`,
     );
-  }, [inner, paragraphSpacing, lineSpacing]);
+    root.setProperty(
+      "--dw-letter-spacing",
+      `${(characterSpacing ?? 0) / 100}em`,
+    );
+  }, [inner, paragraphSpacing, lineSpacing, characterSpacing]);
   return outer;
 }
 

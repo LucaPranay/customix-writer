@@ -41,6 +41,8 @@ export const DEFAULT_EDITOR_SETTINGS = {
   paragraphSpacing: 4 as number,
   /** custom: line height inside a paragraph, in percent of the font size (original: 178) */
   lineSpacing: 178 as number,
+  /** custom: extra space between letters, in hundredths of the font size (0 = as before) */
+  characterSpacing: 0 as number,
 };
 
 export const DEFAULT_CLIENT_SETTINGS = {

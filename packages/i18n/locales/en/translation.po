@@ -622,14 +622,17 @@ msgstr "menu)"
 msgid "editor.customizations.paragraphSpacing"
 msgstr "Paragraph spacing"
 
+msgid "editor.customizations.characterSpacing"
+msgstr "Character spacing"
+
 msgid "editor.customizations.lineSpacing"
 msgstr "Line spacing"
 
 msgid "editor.customizations.spacingAllNotes"
-msgstr "These three sliders apply to all notes"
+msgstr "These four sliders apply to all notes"
 
 msgid "editor.customizations.spacingReset"
-msgstr "Reset these three to the default values"
+msgstr "Reset these four to the default values"
 
 msgid "editor.customizations.tooltip"
 msgstr "Customize page appearance"

@@ -2,21 +2,23 @@ import EditorMenu from "../editor/editor-menu";
 import ReaderModeToggle from "../editor/reader-mode-toggle";
 import StylePopover from "../editor/style-popover";
 import FavoriteToggle from "./favorite-toggle";
+import type { BarMode } from "./use-narrow-window";
 
 export default function Toolbar({
   noteId,
-  compact,
+  mode = "full",
 }: {
   noteId: string;
-  /** custom: narrow top bar, Reader mode and favourite live in the menu */
-  compact?: boolean;
+  /** custom: how much of the top bar fits; see use-narrow-window.ts */
+  mode?: BarMode;
 }) {
   return (
     <div className="flex gap-1">
-      {!compact && <ReaderModeToggle />}
-      {!compact && <FavoriteToggle id={noteId} />}
+      {mode === "full" && <ReaderModeToggle />}
+      {mode === "full" && <FavoriteToggle id={noteId} />}
+      {/* custom: the menu sits to the left of the appearance (brush) button */}
+      <EditorMenu noteId={noteId} mode={mode} />
       <StylePopover id={noteId} />
-      <EditorMenu noteId={noteId} compact={compact} />
     </div>
   );
 }

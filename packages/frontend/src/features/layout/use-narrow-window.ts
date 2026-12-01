@@ -17,7 +17,7 @@ export const TINY_BAR_WIDTH = 280;
 /** Narrowest top bar with the left sidebar open: arrows, a short title, brush, menu. */
 export const MINIMUM_BAR_WIDTH = 300;
 /** Narrowest top bar with the left sidebar closed: brush and menu. */
-export const MINIMUM_BAR_WIDTH_TINY = 100;
+export const MINIMUM_BAR_WIDTH_TINY = 116;
 
 export function useBarMode(ref: RefObject<HTMLElement | null>) {
   const [mode, setMode] = useState<BarMode>("full");

@@ -59,7 +59,9 @@ export function StyleUI(props: {
   });
   const { setFont, setColor, setWide } = useStylePopover();
   return (
-    <div className="flex flex-col gap-2">
+    // custom: fixed width, so the menu does not change size when the Fill
+    // width switch turns the longer Margin label on or off
+    <div className="flex flex-col gap-2 w-[22.5rem]">
       <div className="grid gap-1 grid-cols-[1fr_1fr_1fr_1fr] grid-rows-1  [&>button]:h-fit [&>button]:flex [&>button]:flex-col [&>button]:gap-1 [&>button]:rounded-xl [&>button]:w-20">
         <Button
           onClick={() => setFont(FontStyle.SANS)}

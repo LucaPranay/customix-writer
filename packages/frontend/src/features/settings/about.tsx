@@ -43,7 +43,7 @@ export default function About() {
     <div className="w-full h-full flex flex-col justify-center items-center pt-3 gap-1">
       <img
         alt="Customix Writer logo"
-        src="darkwrite_icon.svg"
+        src="darkwrite_icon.png"
         className="size-24 drop-shadow-2xl"
       />
       <h1 className="text-3xl font-semibold flex items-end gap-2 mt-4">

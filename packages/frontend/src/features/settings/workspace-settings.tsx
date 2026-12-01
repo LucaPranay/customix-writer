@@ -246,6 +246,31 @@ export default function WorkspaceSettings() {
         <hr />
         <SpellcheckLanguagesRow />
         <hr />
+        <div className="flex justify-between items-center gap-4">
+          <div className="flex flex-col gap-1">
+            <Label htmlFor="page-margin-fill-input">
+              {t("settings.workspace.pageMarginFillWidth")}
+            </Label>
+            <p className="text-sm text-foreground/70">
+              {t("settings.workspace.pageMarginFillWidthDescription")}
+            </p>
+          </div>
+          <Input
+            id="page-margin-fill-input"
+            type="number"
+            min={0}
+            max={400}
+            className="w-fit max-w-20 bg-secondary border-none top-highlight"
+            onChange={(e) => {
+              const val = parseInt(e.target.value, 10);
+              if (!Number.isNaN(val) && val >= 0 && val <= 400) {
+                updateSettings({ editor: { pageMarginFillWidth: val } });
+              }
+            }}
+            value={settings.editor.pageMarginFillWidth}
+          />
+        </div>
+        <hr />
         <div className="flex justify-between items-center">
           <Label htmlFor="rtl-switch">
             {t("settings.workspace.showRtlControls")}

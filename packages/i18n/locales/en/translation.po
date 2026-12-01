@@ -239,6 +239,12 @@ msgstr "Indent size in code blocks"
 msgid "settings.workspace.codeBlockIndentSizeDescription"
 msgstr "Number of spaces to be inserted when you hit the Tab⇥ key."
 
+msgid "settings.workspace.pageMarginFillWidth"
+msgstr "Page margin with Fill width (px)"
+
+msgid "settings.workspace.pageMarginFillWidthDescription"
+msgstr "Distance between the text and the edge of the note when a note has Fill width turned on. Original: 80."
+
 msgid "settings.workspace.showRtlControls"
 msgstr "Show text direction controls in the editor toolbar"
 
@@ -607,8 +613,8 @@ msgstr "Fill width"
 msgid "editor.customizations.pageMargin"
 msgstr "Margin"
 
-msgid "editor.customizations.pageMarginFillWidth"
-msgstr "Margin (Fill width)"
+msgid "editor.customizations.marginSetInSettings"
+msgstr "Fill width is on, so its own margin from Settings is used."
 
 msgid "editor.customizations.paragraphSpacing"
 msgstr "Paragraph spacing"

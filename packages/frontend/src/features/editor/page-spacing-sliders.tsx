@@ -16,9 +16,15 @@ function SliderRow(props: {
   max: number;
   unit: string;
   onChange: (value: number) => void;
+  /** greyed out and not movable */
+  disabled?: boolean;
+  /** small text under the slider */
+  hint?: string;
 }) {
   return (
-    <div className="flex flex-col gap-1 px-2">
+    <div
+      className={`flex flex-col gap-1 px-2 ${props.disabled ? "opacity-50" : ""}`}
+    >
       <div className="flex items-center justify-between">
         <label htmlFor={props.id}>{props.label}</label>
         <span className="tabular-nums opacity-75">
@@ -34,8 +40,10 @@ function SliderRow(props: {
         step={1}
         value={Math.min(Math.max(props.value, props.min), props.max)}
         onChange={(e) => props.onChange(Number(e.target.value))}
-        className="w-full accent-primary"
+        disabled={props.disabled}
+        className="w-full accent-primary disabled:cursor-not-allowed"
       />
+      {props.hint && <span className="text-sm">{props.hint}</span>}
     </div>
   );
 }
@@ -46,12 +54,11 @@ export function PageSpacingSliders({ fillWidth }: { fillWidth: boolean }) {
   });
   const settings = useEditorSettings();
   const { updateSettingsDebounced } = useSettingsActions();
-  const marginKey = fillWidth ? "pageMarginFillWidth" : "pageMargin";
 
   const reset = () =>
     updateSettingsDebounced({
       editor: {
-        [marginKey]: DEFAULT_EDITOR_SETTINGS[marginKey],
+        pageMargin: DEFAULT_EDITOR_SETTINGS.pageMargin,
         paragraphSpacing: DEFAULT_EDITOR_SETTINGS.paragraphSpacing,
         lineSpacing: DEFAULT_EDITOR_SETTINGS.lineSpacing,
       },
@@ -72,13 +79,15 @@ export function PageSpacingSliders({ fillWidth }: { fillWidth: boolean }) {
       </div>
       <SliderRow
         id="page-margin-slider"
-        label={fillWidth ? t("pageMarginFillWidth") : t("pageMargin")}
-        value={settings[marginKey]}
+        label={t("pageMargin")}
+        value={fillWidth ? settings.pageMarginFillWidth : settings.pageMargin}
         min={0}
         max={200}
         unit=" px"
+        disabled={fillWidth}
+        hint={fillWidth ? t("marginSetInSettings") : undefined}
         onChange={(value) =>
-          updateSettingsDebounced({ editor: { [marginKey]: value } })
+          updateSettingsDebounced({ editor: { pageMargin: value } })
         }
       />
       <SliderRow

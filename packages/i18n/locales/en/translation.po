@@ -239,30 +239,6 @@ msgstr "Indent size in code blocks"
 msgid "settings.workspace.codeBlockIndentSizeDescription"
 msgstr "Number of spaces to be inserted when you hit the Tab⇥ key."
 
-msgid "settings.workspace.pageMargin"
-msgstr "Page margin (px)"
-
-msgid "settings.workspace.pageMarginDescription"
-msgstr "Distance between the text and the edge of the note. Original: 80."
-
-msgid "settings.workspace.pageMarginFillWidth"
-msgstr "Page margin with Fill width (px)"
-
-msgid "settings.workspace.pageMarginFillWidthDescription"
-msgstr "Used instead when a note has Fill width turned on."
-
-msgid "settings.workspace.lineSpacing"
-msgstr "Line spacing (%)"
-
-msgid "settings.workspace.lineSpacingDescription"
-msgstr "Distance between the lines inside a paragraph, as a percent of the letter size. Original: 178."
-
-msgid "settings.workspace.paragraphSpacing"
-msgstr "Paragraph spacing (px)"
-
-msgid "settings.workspace.paragraphSpacingDescription"
-msgstr "Space above and below each paragraph. Original: 4."
-
 msgid "settings.workspace.showRtlControls"
 msgstr "Show text direction controls in the editor toolbar"
 
@@ -627,6 +603,24 @@ msgstr "Custom font name"
 
 msgid "editor.customizations.widePage"
 msgstr "Fill width"
+
+msgid "editor.customizations.pageMargin"
+msgstr "Margin"
+
+msgid "editor.customizations.pageMarginFillWidth"
+msgstr "Margin (Fill width)"
+
+msgid "editor.customizations.paragraphSpacing"
+msgstr "Paragraph spacing"
+
+msgid "editor.customizations.lineSpacing"
+msgstr "Line spacing"
+
+msgid "editor.customizations.spacingAllNotes"
+msgstr "These three apply to all notes"
+
+msgid "editor.customizations.spacingReset"
+msgstr "Reset these three to the original values"
 
 msgid "editor.customizations.tooltip"
 msgstr "Customize page appearance"

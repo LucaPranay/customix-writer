@@ -19,6 +19,7 @@ import {
 } from "@/components/ui/tooltip";
 import { cn } from "@/lib/utils";
 import { useAppSelector } from "../store/hooks";
+import { PageSpacingSliders } from "./page-spacing-sliders";
 import { selectEditorCustomizations } from "./store/editor-selectors";
 import useStylePopover from "./use-style-popover";
 
@@ -164,6 +165,8 @@ export function StyleUI(props: {
         <label className="">{t("widePage")}</label>
         <Switch checked={widePage} onCheckedChange={setWide} />
       </div>
+      <hr className="opacity-50" />
+      <PageSpacingSliders fillWidth={!!widePage} />
     </div>
   );
 }

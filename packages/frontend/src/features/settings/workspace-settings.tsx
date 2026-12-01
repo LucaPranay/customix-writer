@@ -147,19 +147,6 @@ export default function WorkspaceSettings() {
     updateSettings({ editor: { codeIndentSize: val } });
   };
 
-  // custom: page margin and paragraph spacing
-  const setPageMargin = (val: number) => {
-    updateSettings({ editor: { pageMargin: val } });
-  };
-
-  const setPageMarginFillWidth = (val: number) => {
-    updateSettings({ editor: { pageMarginFillWidth: val } });
-  };
-
-  const setParagraphSpacing = (val: number) => {
-    updateSettings({ editor: { paragraphSpacing: val } });
-  };
-
   const toggleTextDirectionControls = (val: boolean) => {
     updateSettings({ editor: { showTextDirectionControls: val } });
   };
@@ -258,106 +245,6 @@ export default function WorkspaceSettings() {
         </div>
         <hr />
         <SpellcheckLanguagesRow />
-        <hr />
-        <div className="flex justify-between items-center">
-          <div className="flex flex-col gap-1">
-            <Label htmlFor="page-margin-input">
-              {t("settings.workspace.pageMargin")}
-            </Label>
-            <p className="text-sm text-foreground/70">
-              {t("settings.workspace.pageMarginDescription")}
-            </p>
-          </div>
-          <Input
-            id="page-margin-input"
-            type="number"
-            min={0}
-            max={400}
-            className="w-fit max-w-20 bg-secondary border-none top-highlight"
-            onChange={(e) => {
-              const val = parseInt(e.target.value, 10);
-              if (!Number.isNaN(val) && val >= 0 && val <= 400) {
-                setPageMargin(val);
-              }
-            }}
-            value={settings.editor.pageMargin}
-          />
-        </div>
-        <hr />
-        <div className="flex justify-between items-center">
-          <div className="flex flex-col gap-1">
-            <Label htmlFor="page-margin-fill-input">
-              {t("settings.workspace.pageMarginFillWidth")}
-            </Label>
-            <p className="text-sm text-foreground/70">
-              {t("settings.workspace.pageMarginFillWidthDescription")}
-            </p>
-          </div>
-          <Input
-            id="page-margin-fill-input"
-            type="number"
-            min={0}
-            max={400}
-            className="w-fit max-w-20 bg-secondary border-none top-highlight"
-            onChange={(e) => {
-              const val = parseInt(e.target.value, 10);
-              if (!Number.isNaN(val) && val >= 0 && val <= 400) {
-                setPageMarginFillWidth(val);
-              }
-            }}
-            value={settings.editor.pageMarginFillWidth}
-          />
-        </div>
-        <hr />
-        <div className="flex justify-between items-center">
-          <div className="flex flex-col gap-1">
-            <Label htmlFor="paragraph-spacing-input">
-              {t("settings.workspace.paragraphSpacing")}
-            </Label>
-            <p className="text-sm text-foreground/70">
-              {t("settings.workspace.paragraphSpacingDescription")}
-            </p>
-          </div>
-          <Input
-            id="paragraph-spacing-input"
-            type="number"
-            min={0}
-            max={100}
-            className="w-fit max-w-20 bg-secondary border-none top-highlight"
-            onChange={(e) => {
-              const val = parseInt(e.target.value, 10);
-              if (!Number.isNaN(val) && val >= 0 && val <= 100) {
-                setParagraphSpacing(val);
-              }
-            }}
-            value={settings.editor.paragraphSpacing}
-          />
-        </div>
-        <hr />
-        <div className="flex justify-between items-center">
-          <div className="flex flex-col gap-1">
-            <Label htmlFor="line-spacing-input">
-              {t("settings.workspace.lineSpacing")}
-            </Label>
-            <p className="text-sm text-foreground/70">
-              {t("settings.workspace.lineSpacingDescription")}
-            </p>
-          </div>
-          <Input
-            id="line-spacing-input"
-            type="number"
-            min={100}
-            max={400}
-            className="w-fit max-w-20 bg-secondary border-none top-highlight"
-            onChange={(e) => {
-              const val = parseInt(e.target.value, 10);
-              if (!Number.isNaN(val) && val >= 100 && val <= 400) {
-                updateSettings({ editor: { lineSpacing: val } });
-              }
-            }}
-            value={settings.editor.lineSpacing}
-          />
-        </div>
         <hr />
         <div className="flex justify-between items-center">
           <Label htmlFor="rtl-switch">

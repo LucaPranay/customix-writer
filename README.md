@@ -4,12 +4,14 @@ This is a modified copy of [Darkwrite](https://github.com/astudentinearth/darkwr
 
 ## What is different
 
-These four numbers and the language list are in Settings, under Workspace:
+Three sliders in the "Customize page appearance" menu (the brush button above a note). They apply to all notes, and the reset button puts the three back to the original values:
 
-- Page margin: distance between the text and the edge of the note, in pixels (original: 80).
-- Page margin with Fill width: the margin used when a note has Fill width turned on.
+- Margin: distance between the text and the edge of the note, in pixels (original: 80). It changes the margin that fits the Fill width switch above it: one margin for notes with Fill width off and a separate one for notes with Fill width on.
 - Paragraph spacing: space above and below each paragraph, in pixels (original: 4).
 - Line spacing: distance between the lines inside a paragraph, as a percent of the letter size (original: 178).
+
+In Settings, under Workspace:
+
 - Spell check languages: the languages used for the red underline, English first and the others in alphabetical order. On Windows a language works only if Windows has its spell checking installed. A word is underlined only if it is wrong in every chosen language.
 
 Other changes:

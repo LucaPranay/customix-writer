@@ -8,6 +8,7 @@ import "./css/editor.css";
 import "./css/lists.css";
 import "./css/text.css";
 import "./css/table.css";
+import "./css/toggle.css";
 import type { EditorContent } from "./types";
 
 export type DarkwriteEditorProps = IDarkwriteEditorContext;

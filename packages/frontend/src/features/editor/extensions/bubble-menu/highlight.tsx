@@ -10,6 +10,7 @@ import {
   PopoverTrigger,
 } from "@/components/ui";
 import { cn } from "@/lib/utils";
+import { rememberHighlightColor } from "../notion-shortcuts";
 
 export function HighlightColorSelector() {
   const colorVars = csshighlightColorVariables;
@@ -40,13 +41,14 @@ export function HighlightColorSelector() {
             variant={"ghost"}
             key={color}
             className="w-8 h-8 outline-primary hover:outline-2 hover:outline-solid"
-            onClick={() =>
+            onClick={() => {
+              rememberHighlightColor(`var(${color})`);
               editor
                 ?.chain()
                 .focus()
                 .setHighlight({ color: `var(${color})` })
-                .run()
-            }
+                .run();
+            }}
           />
         ))}
         <Button
@@ -67,6 +69,7 @@ export function HighlightColorSelector() {
             setCustomColorValue(val);
             let payload = val;
             if (val.length === 7) payload += "4D";
+            rememberHighlightColor(payload);
             editor?.chain().setHighlight({ color: payload }).run();
           }}
         />

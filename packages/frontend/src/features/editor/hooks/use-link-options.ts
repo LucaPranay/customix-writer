@@ -1,6 +1,6 @@
 import { DarkwriteResource, resourceRefToUrl } from "@darkwrite/common";
 import { useCurrentEditor } from "@tiptap/react";
-import { use, useRef, useState } from "react";
+import { use, useEffect, useEffectEvent, useRef, useState } from "react";
 import { DarkwriteEditorContext } from "../context";
 import { useFormattingState } from "./use-formatting-state";
 
@@ -36,6 +36,13 @@ export function useLinkOptions() {
     } else setQuery("");
     _setOpen(value);
   };
+
+  // custom: Ctrl+K with text selected opens the link box (see use-shortcuts.ts)
+  const openFromShortcut = useEffectEvent(() => setOpen(true));
+  useEffect(() => {
+    window.addEventListener("dw:open-link", openFromShortcut);
+    return () => window.removeEventListener("dw:open-link", openFromShortcut);
+  }, []);
 
   const setLink = () => {
     if (!urlRef.current) return;

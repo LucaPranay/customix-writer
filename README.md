@@ -21,11 +21,34 @@ Other changes:
 - Ctrl +, Ctrl - and Ctrl 0 zoom in, zoom out and reset. The number pad keys work too, and the zoom level is kept after a restart.
 - Fix for the error "Darkwrite failed to start ... EPERM ... rename '.version'", which could appear right after installing when a virus scanner held the file for a moment. File writes are now retried, and the version marker is not rewritten when it has not changed.
 - Pasting plain text that looks like Markdown turns it into real formatting at the cursor: headings, quotes, bullet, numbered and task lists, tables, code blocks and links. Text that already has formatting, for example copied from a web page, is pasted as before, and Ctrl+Shift+V keeps the Markdown signs visible.
+- Toggle lists (accordions): a title that opens and closes the content under it, also nested. Type `> ` and a space at the start of a line, choose "Toggle list" in the `/` menu, or press Ctrl+Shift+7. The open or closed state is saved in the note. In Markdown a toggle is written as `<details><summary>Title</summary> ... </details>`, which GitHub and Obsidian understand, and it is read back from the same form, including when pasted. A note with toggles does not open correctly in the official Darkwrite, which does not know them. The quote that `> ` used to make now starts with a double quote and a space, as in Notion, and stays in the formatting menu, the `/` menu and Markdown paste.
+- Notion-style shortcuts, see the next section.
 - Narrow windows: the window cannot be made narrower than its top bar needs, and the limit is smaller when the left sidebar is closed. In a narrow top bar the Reader mode and favourite buttons move into the three-line menu, so nothing runs under the Windows window buttons.
 - The update check and the bug report link point to this repository instead of the official one.
 - Lists in the settings are replaced as a whole instead of being merged by position, so a language that is switched off is really removed.
 
 Every changed line of code is marked with a `custom:` comment. The changes are a few commits on top of the official Darkwrite version 1.3.2-beta.1.
+
+## Notion-style shortcuts
+
+Shortcuts that work like in Notion (https://www.notion.com/help/keyboard-shortcuts), where the editor has the matching feature. Ctrl is the key on Windows.
+
+Typing at the start of a line:
+
+- `> ` and a space: toggle list. `" ` and a space: quote.
+- `[] ` and a space: to-do. `a. ` or `i. ` and a space: numbered list. `# `, `## `, `### `, `- `, `* `, `+ `, `1. ` and `---` as before.
+- `~text~`: strikethrough, next to the usual `~~text~~`.
+
+Keys:
+
+- Ctrl+Shift+0: text. Ctrl+Shift+1, 2, 3: headings. Ctrl+Shift+4: to-do list. Ctrl+Shift+5: bulleted list. Ctrl+Shift+6: numbered list. Ctrl+Shift+7: toggle list. Ctrl+Shift+8: code block.
+- Ctrl+Enter: check or uncheck a to-do, or open or close a toggle.
+- Ctrl+D: duplicate the block. Ctrl+Shift+Up and Ctrl+Shift+Down: move the block up or down (a list item moves inside its list).
+- Ctrl+K: with text selected, add a link; without a selection, search (as before).
+- Ctrl+Shift+H: apply the last highlight color. Ctrl+Shift+L: switch between dark and light mode. Ctrl+Shift+U: go up one level in the page tree.
+- Ctrl+[ and Ctrl+]: back and forward through the pages. Ctrl+N: new page. Ctrl+ plus and minus: zoom.
+
+Not included: comments, tabs, mentions, databases, selecting blocks with Esc, and Ctrl+Alt+T for opening all toggles. The last one is left out on purpose: on keyboards with an AltGr key, such as the Romanian one, Ctrl+Alt is how letters like "ț" are typed.
 
 ## Install on Windows
 

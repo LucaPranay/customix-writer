@@ -68,11 +68,21 @@ export function setupWindowEvents(window: Electron.BrowserWindow) {
     if (input.type !== "keyDown" || !(input.control || input.meta)) return;
     if (input.alt) return;
     const contents = window.webContents;
+    // custom: Ctrl+[ goes back and Ctrl+] goes forward, like in Notion
+    const bracketBack = input.code === "BracketLeft" || input.key === "[";
+    const bracketForward = input.code === "BracketRight" || input.key === "]";
+    if (!input.shift && (bracketBack || bracketForward)) {
+      event.preventDefault();
+      if (bracketBack) contents.navigationHistory.goBack();
+      else contents.navigationHistory.goForward();
+      return;
+    }
     const zoomIn =
       ["Equal", "NumpadAdd"].includes(input.code) || input.key === "+";
     const zoomOut =
       ["Minus", "NumpadSubtract"].includes(input.code) || input.key === "-";
-    const reset = ["Digit0", "Numpad0"].includes(input.code);
+    // Ctrl+Shift+0 is Notion's "turn into text", so it is left to the editor
+    const reset = ["Digit0", "Numpad0"].includes(input.code) && !input.shift;
     if (!zoomIn && !zoomOut && !reset) return;
     event.preventDefault();
     const level = contents.getZoomLevel();

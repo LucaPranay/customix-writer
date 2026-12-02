@@ -141,6 +141,19 @@ export default function EditorUtil(editor: Editor) {
       return editor.storage.characterCount.characters();
     },
     insertMarkdown(markdown: string) {
+      // custom: a file with toggle lists (<details>) is read with the editor's
+      // own Markdown reader, which understands them; other files keep the
+      // converter that was used before
+      if (/^<details[\s>]/im.test(markdown)) {
+        editor
+          .chain()
+          .focus()
+          .insertContentAt(editor.state.doc.content.size, markdown, {
+            contentType: "markdown",
+          })
+          .run();
+        return;
+      }
       const html = MarkdownConverter.convertMarkdownToHTML(markdown);
       editor
         .chain()

@@ -454,6 +454,12 @@ msgstr "Numbered list"
 msgid "editor.slashCommand.numberedListDescription"
 msgstr "List things away in an organized way."
 
+msgid "editor.slashCommand.toggle"
+msgstr "Toggle list"
+
+msgid "editor.slashCommand.toggleDescription"
+msgstr "A title that opens and closes the content under it."
+
 msgid "editor.slashCommand.quote"
 msgstr "Quote"
 

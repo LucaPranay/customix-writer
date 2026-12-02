@@ -15,6 +15,7 @@ const MARKDOWN_SIGNS = [
   /^ {0,3}(```|~~~)/m, // code block
   /\[[^\]\n]+\]\([^)\s]+\)/, // link
   TABLE_SEPARATOR, // table
+  /^<details[\s>]/im, // toggle list
 ];
 
 export const looksLikeMarkdown = (text: string) =>

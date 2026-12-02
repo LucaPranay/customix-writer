@@ -19,7 +19,9 @@ import { Block } from "../types";
 import { KeymapFixer } from "./keymap-patcher";
 import { LinkToPage } from "./link-to-page";
 import { MarkdownPaste } from "./markdown-paste";
+import { NotionShortcuts } from "./notion-shortcuts";
 import TableExtensions from "./table/table-extension";
+import { ToggleExtensions } from "./toggle";
 
 export const DefaultMarkdownOptions = {
   indentation: { style: "space" as const, size: 2 },
@@ -159,4 +161,6 @@ export const DefaultEditorExtensions = [
   ...TableExtensions,
   markdown,
   MarkdownPaste,
+  ...ToggleExtensions,
+  NotionShortcuts,
 ];

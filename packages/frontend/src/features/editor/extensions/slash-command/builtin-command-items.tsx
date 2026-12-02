@@ -1,6 +1,7 @@
 import type { i18n } from "i18next";
 import {
   CheckSquare,
+  ChevronRight,
   Code,
   Heading1,
   Heading2,
@@ -21,6 +22,7 @@ import { useTranslation } from "react-i18next";
 import { Block, type SlashCommandItem } from "../../types";
 import type { ImageExtensionConfig } from "../image/image-config";
 import { createImageNode } from "../image/image-upload-transaction";
+import { withToggle } from "../toggle";
 
 export const useSlashCommand = (
   imageUploadConfig: ImageExtensionConfig,
@@ -158,6 +160,16 @@ export const useSlashCommand = (
         icon: <ListOrdered size={18} />,
         command: ({ editor, range }) => {
           editor.chain().focus().deleteRange(range).toggleOrderedList().run();
+        },
+      },
+      {
+        id: "builtin.toggle",
+        title: t("toggle"),
+        description: t("toggleDescription"),
+        keywords: [t("toggle"), "toggle", "accordion", "collapse", "details"],
+        icon: <ChevronRight size={18} />,
+        command: ({ editor, range }) => {
+          withToggle(editor.chain().focus().deleteRange(range)).run();
         },
       },
       {

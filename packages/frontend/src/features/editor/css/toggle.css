@@ -1,0 +1,66 @@
+@import "tailwindcss";
+@reference "../../../globals.css";
+
+/* custom: toggle list (accordion), see extensions/toggle.ts */
+.ProseMirror [data-type="details"] {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.125rem;
+  margin: var(--dw-paragraph-spacing, 0.25rem) 0;
+
+  /* the arrow button */
+  > button {
+    all: unset;
+    cursor: pointer;
+    flex-shrink: 0;
+    box-sizing: border-box;
+    width: 1.5rem;
+    /* same height as the first line of the title */
+    height: calc(1.125rem * var(--dw-line-height, 1.7777778));
+    margin-top: var(--dw-paragraph-spacing, 0.25rem);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.375rem;
+    color: var(--dw-editor-foreground);
+    opacity: 0.65;
+
+    &:hover {
+      opacity: 1;
+      background: color-mix(in srgb, currentColor 14%, transparent);
+    }
+
+    &::before {
+      content: "";
+      width: 0.4rem;
+      height: 0.4rem;
+      border-right: 2px solid currentColor;
+      border-bottom: 2px solid currentColor;
+      transform: rotate(-45deg);
+      transition: transform 0.15s ease;
+    }
+  }
+
+  &.is-open > button::before {
+    transform: rotate(45deg);
+  }
+
+  > div {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  /* the title */
+  summary {
+    display: block;
+    list-style: none;
+    cursor: text;
+    margin: var(--dw-paragraph-spacing, 0.25rem) 0;
+    line-height: var(--dw-line-height, 1.7777778);
+  }
+
+  /* what is inside the toggle */
+  [data-type="detailsContent"] {
+    padding-left: 0.25rem;
+  }
+}

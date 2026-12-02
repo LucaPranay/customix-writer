@@ -7,6 +7,10 @@ import {
 } from "@darkwrite/common";
 import type { Editor } from "@tiptap/core";
 import {
+  AlignCenter,
+  AlignJustify,
+  AlignLeft,
+  AlignRight,
   ChevronLeft,
   ChevronRight,
   Copy,
@@ -24,6 +28,7 @@ import {
 } from "@/components/ui/popover";
 import { cn } from "@/lib/utils";
 import {
+  alignBlock,
   type Block,
   blockLabel,
   clearBlockStyle,
@@ -182,6 +187,27 @@ export function BlockMenu(props: {
                   className="grow rounded-md border border-border/50 py-1 text-sm hover:bg-secondary/60 outline-hidden"
                 >
                   {label}
+                </button>
+              ))}
+            </div>
+            {/* text alignment of the block */}
+            <div className="flex gap-1 px-1 pb-1.5">
+              {(
+                [
+                  ["left", AlignLeft],
+                  ["center", AlignCenter],
+                  ["right", AlignRight],
+                  ["justify", AlignJustify],
+                ] as const
+              ).map(([side, Icon]) => (
+                <button
+                  type="button"
+                  key={side}
+                  title={`Align ${side}`}
+                  onClick={() => run(() => alignBlock(editor, block, side))}
+                  className="grid h-8 grow place-content-center rounded-md border border-border/50 hover:bg-secondary/60 outline-hidden"
+                >
+                  <Icon size={16} />
                 </button>
               ))}
             </div>

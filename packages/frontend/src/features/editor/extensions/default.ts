@@ -4,6 +4,7 @@ import HorizontalRule from "@tiptap/extension-horizontal-rule";
 import { Link } from "@tiptap/extension-link";
 import { TaskItem } from "@tiptap/extension-task-item";
 import { TaskList } from "@tiptap/extension-task-list";
+import TextAlign from "@tiptap/extension-text-align";
 import { TextStyleKit } from "@tiptap/extension-text-style";
 import { Underline } from "@tiptap/extension-underline";
 import { CharacterCount } from "@tiptap/extensions";
@@ -142,6 +143,8 @@ export const codeBlock = (indentSize: number) =>
 
 const textStyle = TextStyleKit.configure({ color: { types: ["textStyle"] } });
 const hightlight = Highlight.configure({ multicolor: true });
+// custom: text alignment (left, centre, right, justify) for text lines and headings
+const textAlign = TextAlign.configure({ types: ["heading", "paragraph"] });
 const characterCount = CharacterCount.configure({});
 const fileLink = FileLinkExtension.configure();
 
@@ -165,4 +168,5 @@ export const DefaultEditorExtensions = [
   ...ToggleExtensions,
   NotionShortcuts,
   ListMarkerColor,
+  textAlign,
 ];

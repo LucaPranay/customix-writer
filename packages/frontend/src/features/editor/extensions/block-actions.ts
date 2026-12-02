@@ -211,3 +211,20 @@ export function colorBlock(
     ).run();
   }
 }
+
+/** Aligns the text of the whole block: left, centre, right or justified. */
+export function alignBlock(
+  editor: Editor,
+  target: Block,
+  value: "left" | "center" | "right" | "justify",
+) {
+  editor
+    .chain()
+    .focus()
+    .setTextSelection({
+      from: target.pos + 1,
+      to: target.pos + target.node.nodeSize - 1,
+    })
+    .setTextAlign(value)
+    .run();
+}

@@ -19,6 +19,7 @@ import {
   DetailsContent,
   DetailsSummary,
 } from "@tiptap/extension-details";
+import type { Node as PMNode } from "@tiptap/pm/model";
 import { TextSelection } from "@tiptap/pm/state";
 
 /**
@@ -192,10 +193,96 @@ const DetailsWithMarkdown = Details.configure({ persist: true }).extend({
   },
 });
 
+const isEmptyParagraph = (node: PMNode) =>
+  node.type.name === "paragraph" && node.content.size === 0;
+
+/** A toggle with no title whose content is only empty lines or empty toggles. */
+function isEmptyToggle(node: PMNode): boolean {
+  if (node.child(0).content.size > 0) return false;
+  let empty = true;
+  node.child(1).forEach((child) => {
+    if (
+      !(
+        isEmptyParagraph(child) ||
+        (child.type.name === "details" && isEmptyToggle(child))
+      )
+    ) {
+      empty = false;
+    }
+  });
+  return empty;
+}
+
 export const ToggleExtensions = [
   DetailsWithMarkdown,
   DetailsSummary,
   DetailsContent,
+  Extension.create({
+    name: "toggleKeys",
+    priority: 1000, // before the library's own Enter and Backspace for toggles
+    addKeyboardShortcuts() {
+      return {
+        // Enter in the title of an open toggle whose first line inside is
+        // empty goes into that line, instead of adding one more empty line
+        // (the library adds a new line above the old one, so each toggle
+        // created inside another one left an empty line below it).
+        Enter: ({ editor }) => {
+          const { $from } = editor.state.selection;
+          if ($from.parent.type.name !== "detailsSummary") return false;
+          const details = $from.node($from.depth - 1);
+          if (!details.attrs.open) return false;
+          const first = details.child(1).firstChild;
+          if (!first || !isEmptyParagraph(first)) return false;
+          // summary end, then into the content node, then into its first line
+          return editor.commands.setTextSelection($from.after() + 2);
+        },
+        // Backspace at the very start of a title:
+        // - an empty toggle (no title, only empty lines or empty toggles inside)
+        //   is deleted with everything inside it;
+        // - a toggle with content becomes a text line and its content stays,
+        //   without the empty lines left at the end of it.
+        Backspace: ({ editor }) => {
+          const { state } = editor;
+          const { selection } = state;
+          if (!selection.empty) return false;
+          const $a = selection.$anchor;
+          if (
+            $a.parent.type.name !== "detailsSummary" ||
+            $a.parentOffset !== 0
+          ) {
+            return false;
+          }
+          const depth = $a.depth - 1;
+          const details = $a.node(depth);
+          const start = $a.before(depth);
+          const end = $a.after(depth);
+          const { paragraph } = state.schema.nodes;
+          const tr = state.tr;
+          if (isEmptyToggle(details)) {
+            tr.replaceWith(start, end, paragraph.create());
+          } else {
+            const inside: PMNode[] = [];
+            details.child(1).forEach((child) => {
+              inside.push(child);
+            });
+            while (
+              inside.length > 0 &&
+              isEmptyParagraph(inside[inside.length - 1])
+            ) {
+              inside.pop();
+            }
+            tr.replaceWith(start, end, [
+              paragraph.create(null, details.child(0).content),
+              ...inside,
+            ]);
+          }
+          tr.setSelection(TextSelection.create(tr.doc, start + 1));
+          editor.view.dispatch(tr.scrollIntoView());
+          return true;
+        },
+      };
+    },
+  }),
   Extension.create({
     name: "toggleInputRules",
     priority: 1000, // before the built-in quote rule that also uses ">"

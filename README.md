@@ -31,6 +31,8 @@ Other changes:
 - The pin (always on top) and the window transparency slider (20 to 100 percent, at the top of the brush menu) are saved and applied at every start.
 - Cover picture: a "Reposition" button on the cover lets you drag the picture up or down; the position is saved per note as a percentage, so it keeps its place when the window width changes.
 - Text alignment: the block menu (click the six dots) has left, centre, right and justify buttons for text lines and headings. The alignment is saved in the note, but plain Markdown has no alignment, so an exported .md file or a copy of the text loses it.
+- Open file on the Home page: opens a Markdown, HTML or Darkwrite JSON file as a new note.
+- Toggle lists: the arrow sits right next to the six dots and the title is closer to it; spacing above, below and between title and content is tighter. The formatting bar wraps into two rows in a narrow window.
 - Notion-style shortcuts, see the next section. Ctrl+Enter checks a to-do, opens or closes a toggle, and does nothing on other blocks.
 - Narrow windows: the window cannot be made narrower than its top bar needs, and the limit is smaller when the left sidebar is closed. In a narrow top bar the Reader mode and favourite buttons move into the three-line menu, so nothing runs under the Windows window buttons.
 - The update check and the bug report link point to this repository instead of the official one.

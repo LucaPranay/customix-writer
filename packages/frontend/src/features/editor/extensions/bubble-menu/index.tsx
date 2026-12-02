@@ -39,7 +39,7 @@ export default function Bubble({ isDragging }: BubbleMenuProps) {
         placement: "top",
         flip: true,
         offset: 8,
-        shift: true,
+        shift: { padding: 8 },
         onShow() {
           document
             .querySelector(".bubble-menu")
@@ -71,7 +71,7 @@ export default function Bubble({ isDragging }: BubbleMenuProps) {
     >
       <div
         data-animation="slide"
-        className="flex w-fit h-fit max-w-[90vw] top-highlight overflow-hidden gap-1 bubble-menu rounded-xl border border-border
+        className="flex flex-wrap items-center w-fit h-fit max-w-[calc(100vw-3rem)] top-highlight overflow-hidden gap-1 bubble-menu rounded-xl border border-border
               glass shadow-xl p-1 slide-in-from-top-1 transition-[opacity,transform,translate,scale,rotate]"
       >
         <FormattingButtons />

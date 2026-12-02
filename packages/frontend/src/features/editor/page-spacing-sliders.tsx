@@ -147,7 +147,7 @@ export function WindowTransparencySlider() {
     <SliderRow
       id="window-opacity-slider"
       label="Window transparency"
-      value={settings.windowOpacity}
+      value={settings.windowOpacity ?? 100}
       min={20}
       max={100}
       unit="%"

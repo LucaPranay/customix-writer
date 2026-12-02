@@ -3,6 +3,7 @@ import { useCurrentEditor } from "@tiptap/react";
 import { BubbleMenu } from "@tiptap/react/menus";
 import type { RefObject } from "react";
 import { Block } from "../../types";
+import { blockMenuState } from "../block-actions";
 import { TextColorSelector } from "./color";
 import { FormattingButtons } from "./formatting";
 import { HeadingSelector } from "./heading";
@@ -26,6 +27,7 @@ export default function Bubble({ isDragging }: BubbleMenuProps) {
         if (
           !editor.isEditable ||
           isDragging.current ||
+          blockMenuState.open ||
           state.selection instanceof CellSelection ||
           editor.isActive(Block.Image) ||
           editor.isActive(Block.LinkToPage) ||

@@ -34,6 +34,10 @@ const ImageAttributes: Attributes = {
   widthPercent: {
     default: 100,
   },
+  // custom: where the picture sits in the line: left, center or right
+  align: {
+    default: "center",
+  },
 };
 
 export default ImageAttributes;

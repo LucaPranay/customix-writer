@@ -1,5 +1,11 @@
 import { NodeViewWrapper, type ReactNodeViewProps } from "@tiptap/react";
-import { Download, RotateCcw } from "lucide-react";
+import {
+  AlignCenter,
+  AlignLeft,
+  AlignRight,
+  Download,
+  RotateCcw,
+} from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { DarkwriteAPIClient } from "@/api/api-client";
@@ -26,6 +32,7 @@ export type DarkwriteImageAttributes = {
   embedId: string | null;
   pendingId: string | null;
   widthPercent: number;
+  align?: "left" | "center" | "right";
 };
 
 export type DarkwriteImageViewProps = ReactNodeViewProps & {
@@ -37,6 +44,7 @@ export type DarkwriteImageViewProps = ReactNodeViewProps & {
 
 export const DarkwriteImageView = (props: DarkwriteImageViewProps) => {
   const { embedId } = props.node.attrs;
+  const align = props.node.attrs.align ?? "center";
   const { t } = useTranslation();
   const source = useEmbedSource(embedId ?? "");
   const editable = useAppSelector(selectEditorEditable);
@@ -118,7 +126,17 @@ export const DarkwriteImageView = (props: DarkwriteImageViewProps) => {
   };
 
   return (
-    <NodeViewWrapper className="dwimage flex justify-center h-fit py-2 w-full">
+    <NodeViewWrapper
+      className="dwimage flex h-fit py-2 w-full"
+      style={{
+        justifyContent:
+          align === "left"
+            ? "flex-start"
+            : align === "right"
+              ? "flex-end"
+              : "center",
+      }}
+    >
       <div
         data-drag-handle=""
         ref={containerRef}
@@ -162,6 +180,35 @@ export const DarkwriteImageView = (props: DarkwriteImageViewProps) => {
               </ContextMenuItem>
             </ContextMenuContent>
           </ContextMenu>
+        )}
+        {editable && embedId != null && source !== "" && (
+          // custom: left / centre / right buttons, shown when the mouse is over the picture
+          <div
+            contentEditable={false}
+            className="absolute top-2 left-1/2 -translate-x-1/2 z-10 flex gap-0.5 rounded-md border border-border bg-view-2/90 p-0.5 shadow-sm shadow-black/40 opacity-0 pointer-events-none group-hover:opacity-100 group-hover:pointer-events-auto transition-opacity"
+          >
+            {(
+              [
+                ["left", AlignLeft],
+                ["center", AlignCenter],
+                ["right", AlignRight],
+              ] as const
+            ).map(([side, Icon]) => (
+              <button
+                type="button"
+                key={side}
+                title={`Align ${side}`}
+                onMouseDown={(e) => e.preventDefault()}
+                onClick={() => props.updateAttributes({ align: side })}
+                className={cn(
+                  "grid h-7 w-7 place-content-center rounded hover:bg-secondary/70",
+                  align === side && "bg-secondary",
+                )}
+              >
+                <Icon size={16} />
+              </button>
+            ))}
+          </div>
         )}
         {editable && (
           <>

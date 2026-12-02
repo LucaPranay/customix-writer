@@ -93,7 +93,9 @@ function modifyBlock(editor: Editor) {
   const details = findParentNode((n) => n.type.name === "details")(
     editor.state.selection,
   );
-  if (!details) return false;
+  // custom: on any other block Ctrl+Enter does nothing, as in Notion (it no
+  // longer adds a line break like Shift+Enter)
+  if (!details) return true;
   const closing = Boolean(details.node.attrs.open);
   return editor
     .chain()

@@ -44,7 +44,10 @@ export default function StylePopover({ id }: { id: string }) {
         </PopoverTrigger>
         <TooltipContent>{t("editor.customizations.tooltip")}</TooltipContent>
       </Tooltip>
-      <PopoverContent className="w-fit h-fit p-2 mr-2 bg-view-2/80 top-highlight">
+      <PopoverContent
+        collisionPadding={8}
+        className="w-fit h-fit p-2 mr-2 bg-view-2/80 top-highlight max-w-[calc(100vw-1rem)] max-h-[calc(100vh-4rem)] overflow-y-auto"
+      >
         <StyleUI customizations={customizations} noteId={id} />
       </PopoverContent>
     </Popover>
@@ -64,10 +67,10 @@ export function StyleUI(props: {
   return (
     // custom: fixed width, so the menu does not change size when the Fill
     // width switch turns the longer Margin label on or off
-    <div className="flex flex-col gap-2 w-[22.5rem]">
+    <div className="flex flex-col gap-2 w-[min(22.5rem,calc(100vw-2.5rem))]">
       {/* custom: transparency of the whole window, above the fonts */}
       <WindowTransparencySlider />
-      <div className="grid gap-1 grid-cols-[1fr_1fr_1fr_1fr] grid-rows-1  [&>button]:h-fit [&>button]:flex [&>button]:flex-col [&>button]:gap-1 [&>button]:rounded-xl [&>button]:w-20">
+      <div className="grid gap-1 grid-cols-[1fr_1fr_1fr_1fr] grid-rows-1  [&>button]:h-fit [&>button]:flex [&>button]:flex-col [&>button]:gap-1 [&>button]:rounded-xl [&>button]:w-full [&>button]:min-w-0">
         <Button
           onClick={() => setFont(FontStyle.SANS)}
           variant={"ghost"}

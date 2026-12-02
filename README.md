@@ -38,7 +38,7 @@ Other changes:
 - The update check and the bug report link point to this repository instead of the official one.
 - Lists in the settings are replaced as a whole instead of being merged by position, so a language that is switched off is really removed.
 
-Every changed line of code is marked with a `custom:` comment. The changes are a few commits on top of the official Darkwrite version 1.3.2-beta.1.
+Every changed line of code is marked with a `custom:` comment. The changes sit on top of the official Darkwrite version 1.3.2-beta.1.
 
 ## Notion-style shortcuts
 
@@ -63,13 +63,26 @@ Not included: comments, tabs, mentions, databases, selecting blocks with Esc, an
 
 ## Install on Windows
 
-Download `Customix Writer-Installer.exe` from the Releases page and run it. The installer is not signed, so Windows shows an unknown publisher warning.
+Download `Customix.Writer-Installer.exe` (GitHub shows the spaces in the name as dots) from the Releases page and run it. The installer is not signed, so Windows shows an unknown publisher warning.
 
 Customix Writer keeps its notes in `%APPDATA%\Customix Writer`, a separate folder from the official Darkwrite (`%APPDATA%\Darkwrite`), and the two programs can be installed side by side. To move your notes from Darkwrite, close it and copy the whole folder `%APPDATA%\Darkwrite` to `%APPDATA%\Customix Writer` before the first start. Keep a separate backup copy as well.
 
 ## Versions
 
 Customix Writer has its own version numbers. 1.3.3 is the first release with a plain number and is the same program as the earlier test releases, which are named 1.3.2-beta.1.luca.1 to 1.3.2-beta.1.luca.9 after the Darkwrite version they started from.
+
+Release history of the features above:
+
+- 1.3.3: first plain version number.
+- 1.4.0: toggle lists.
+- 1.5.0: block menu on the six dots.
+- 1.6.0: picture alignment, scroll strip colour.
+- 1.7.0: always-on-top pin button.
+- 1.9.0: saved pin, window transparency slider, cover reposition.
+- 1.10.0: text alignment.
+- 1.11.x: Open file on the Home page, tighter toggle spacing, formatting bar wraps in narrow windows. The latest version is 1.11.7.
+
+Each release on the Releases page has the installer attached.
 
 ## License
 

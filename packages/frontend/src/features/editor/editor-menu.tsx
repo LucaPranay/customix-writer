@@ -6,6 +6,7 @@ import {
   IconLayoutSidebar,
   IconMarkdown,
   IconMenu2,
+  IconPin,
   IconStar,
 } from "@tabler/icons-react";
 import {
@@ -38,6 +39,7 @@ import { useLocalStore } from "@/context/local-state";
 import { useAppDispatch, useAppSelector } from "@/features/store/hooks";
 import { cn } from "@/lib/utils";
 import { PageSizeChooser } from "../export/page-size-chooser";
+import { setPinned, usePinned } from "../layout/always-on-top";
 import type { BarMode } from "../layout/use-narrow-window";
 import { goBack, goForward } from "../navigation/navigator";
 import { useNoteById } from "../note/hooks/use-note-by-id";
@@ -54,6 +56,7 @@ function EditorMenuContent({
   mode?: BarMode;
 }) {
   const compact = mode !== "full";
+  const pinned = usePinned();
   const tiny = mode === "tiny";
   const historyIndex: number = window.history.state?.idx ?? 0;
   const canGoBack = historyIndex > 0;
@@ -106,6 +109,10 @@ function EditorMenuContent({
           >
             <IconBook size={18} />
             {t("editor.menu.readerMode")}
+          </DropdownMenuSwitchItem>
+          <DropdownMenuSwitchItem checked={pinned} onCheckedChange={setPinned}>
+            <IconPin size={18} />
+            Always on top
           </DropdownMenuSwitchItem>
           {note && (
             <DropdownMenuItem

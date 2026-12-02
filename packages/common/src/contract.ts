@@ -185,6 +185,8 @@ export type DarkwriteIPCBridge = {
   showAppMenu: () => NoReturn;
   /** custom: smallest width the window may be squeezed to, in pixels */
   setMinWindowWidth: (width: number) => NoReturn;
+  /** custom: keeps the window above all other windows (the pin button) */
+  setAlwaysOnTop: (on: boolean) => NoReturn;
 };
 
 export interface WindowEvents {

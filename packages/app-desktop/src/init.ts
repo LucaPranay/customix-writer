@@ -156,6 +156,10 @@ export async function init() {
     }),
     // custom: the window cannot be squeezed below this width (it is wider
     // while the left sidebar is open than when it is closed)
+    setAlwaysOnTop: handler((on: boolean) => {
+      win?.setAlwaysOnTop(Boolean(on));
+      return okAsync();
+    }),
     setMinWindowWidth: handler((width: number) => {
       if (win && Number.isFinite(width)) {
         const [, minHeight] = win.getMinimumSize();

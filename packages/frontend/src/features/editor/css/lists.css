@@ -11,7 +11,7 @@ ul[data-type="taskList"] li > label input[type="checkbox"] {
   width: 1.2em;
   height: 1.2em;
   position: relative;
-  top: 8px;
+  top: 0;
   border: 1px solid var(--dw-editor-foreground);
   border-radius: 4px;
   margin-right: 0.05rem;
@@ -43,10 +43,22 @@ ul[data-type="taskList"] li > label input[type="checkbox"] {
   }
 }
 
+/* custom: the label is as tall as the first text line, so the box sits at the
+   middle of that line whatever the line spacing is */
+ul[data-type="taskList"] li > label {
+  display: flex;
+  align-items: center;
+  height: calc(var(--dw-line-height, 1.78) * 1.125rem);
+}
+
 ul[data-type="taskList"] {
   @apply pl-0;
   & li {
-    @apply my-1;
+    margin-block: calc(var(--dw-paragraph-spacing, 4px) + 0.25rem);
+  }
+  /* custom: the text starts at the top of the item, like the box */
+  & li p {
+    margin-block: 0;
   }
 }
 

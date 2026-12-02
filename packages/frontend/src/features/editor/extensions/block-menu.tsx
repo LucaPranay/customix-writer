@@ -153,9 +153,9 @@ export function BlockMenu(props: {
         />
       </PopoverAnchor>
       <PopoverContent
-        side="right"
+        side="bottom"
         align="start"
-        sideOffset={6}
+        sideOffset={4}
         onCloseAutoFocus={(event) => event.preventDefault()}
         className={cn("w-60 p-1.5 bg-view-2/90 top-highlight")}
       >
@@ -163,6 +163,27 @@ export function BlockMenu(props: {
           <>
             <div className="px-2 pb-1 pt-0.5 text-xs text-muted-foreground">
               {blockLabel(block)}
+            </div>
+            {/* one-click block types: text and headings */}
+            <div className="flex gap-1 px-1 pb-1.5">
+              {(
+                [
+                  ["paragraph", "Text"],
+                  ["h1", "H1"],
+                  ["h2", "H2"],
+                  ["h3", "H3"],
+                ] as const
+              ).map(([kind, label]) => (
+                <button
+                  type="button"
+                  key={kind}
+                  title={TURN_INTO.find((i) => i.kind === kind)?.label}
+                  onClick={() => run(() => turnInto(editor, block, kind))}
+                  className="grow rounded-md border border-border/50 py-1 text-sm hover:bg-secondary/60 outline-hidden"
+                >
+                  {label}
+                </button>
+              ))}
             </div>
             <Row
               icon={<Repeat size={16} />}

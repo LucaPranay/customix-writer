@@ -2,7 +2,7 @@ import type { Editor } from "@tiptap/core";
 import DragHandle from "@tiptap/extension-drag-handle-react";
 import { useCurrentEditor } from "@tiptap/react";
 import { type RefObject, useRef, useState } from "react";
-import { type Block, blockMenuState, resolveBlock } from "./block-actions";
+import { type Block, resolveBlock } from "./block-actions";
 import { BlockMenu } from "./block-menu";
 
 export type DragHandleExtensionProps = {
@@ -95,7 +95,6 @@ export function DragHandleExtension({ isDragging }: DragHandleExtensionProps) {
             const handle =
               (event.currentTarget.closest(".drag-handle") as HTMLElement) ??
               event.currentTarget;
-            blockMenuState.open = true;
             editor.chain().setNodeSelection(block.pos).run();
             setMenu({ block, rect: handle.getBoundingClientRect() });
           }}
@@ -106,10 +105,7 @@ export function DragHandleExtension({ isDragging }: DragHandleExtensionProps) {
           editor={editor}
           block={menu.block}
           rect={menu.rect}
-          onClose={() => {
-            blockMenuState.open = false;
-            setMenu(null);
-          }}
+          onClose={() => setMenu(null)}
         />
       )}
     </>

@@ -7,9 +7,6 @@ import type { Node as PMNode } from "@tiptap/pm/model";
 import { Selection } from "@tiptap/pm/state";
 import { withToggle } from "./toggle";
 
-/** True while the block menu is open, so the formatting bar stays hidden. */
-export const blockMenuState = { open: false };
-
 export type Block = { pos: number; node: PMNode };
 
 const LIST_ITEMS = ["listItem", "taskItem"];

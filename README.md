@@ -26,6 +26,7 @@ Other changes:
 - Bullets and numbers of a list take the colour of the first line's text.
 - Pictures can be placed left, centre or right: buttons appear on the picture when the mouse is over it.
 - The scroll strip at the right edge uses the same background colour as the note, and the formatting bar stays hidden while the block menu is open.
+- The block menu opens below the line (the formatting bar stays visible) and has one-click Text, H1, H2 and H3 buttons. The to-do box sits at the middle of its line.
 - Notion-style shortcuts, see the next section. Ctrl+Enter checks a to-do, opens or closes a toggle, and does nothing on other blocks.
 - Narrow windows: the window cannot be made narrower than its top bar needs, and the limit is smaller when the left sidebar is closed. In a narrow top bar the Reader mode and favourite buttons move into the three-line menu, so nothing runs under the Windows window buttons.
 - The update check and the bug report link point to this repository instead of the official one.

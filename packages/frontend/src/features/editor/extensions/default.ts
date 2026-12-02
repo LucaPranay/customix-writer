@@ -18,6 +18,7 @@ import lowlight from "../lowlight";
 import { Block } from "../types";
 import { KeymapFixer } from "./keymap-patcher";
 import { LinkToPage } from "./link-to-page";
+import { ListMarkerColor } from "./list-marker-color";
 import { MarkdownPaste } from "./markdown-paste";
 import { NotionShortcuts } from "./notion-shortcuts";
 import TableExtensions from "./table/table-extension";
@@ -163,4 +164,5 @@ export const DefaultEditorExtensions = [
   MarkdownPaste,
   ...ToggleExtensions,
   NotionShortcuts,
+  ListMarkerColor,
 ];

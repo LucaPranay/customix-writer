@@ -64,3 +64,8 @@
     padding-left: 0.25rem;
   }
 }
+
+/* custom: bullets and numbers follow the colour of the first line's text */
+.ProseMirror li::marker {
+  color: var(--marker-color, var(--dw-editor-foreground));
+}

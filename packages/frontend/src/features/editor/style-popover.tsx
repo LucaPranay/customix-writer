@@ -19,7 +19,10 @@ import {
 } from "@/components/ui/tooltip";
 import { cn } from "@/lib/utils";
 import { useAppSelector } from "../store/hooks";
-import { PageSpacingSliders } from "./page-spacing-sliders";
+import {
+  PageSpacingSliders,
+  WindowTransparencySlider,
+} from "./page-spacing-sliders";
 import { selectEditorCustomizations } from "./store/editor-selectors";
 import useStylePopover from "./use-style-popover";
 
@@ -62,6 +65,8 @@ export function StyleUI(props: {
     // custom: fixed width, so the menu does not change size when the Fill
     // width switch turns the longer Margin label on or off
     <div className="flex flex-col gap-2 w-[22.5rem]">
+      {/* custom: transparency of the whole window, above the fonts */}
+      <WindowTransparencySlider />
       <div className="grid gap-1 grid-cols-[1fr_1fr_1fr_1fr] grid-rows-1  [&>button]:h-fit [&>button]:flex [&>button]:flex-col [&>button]:gap-1 [&>button]:rounded-xl [&>button]:w-20">
         <Button
           onClick={() => setFont(FontStyle.SANS)}

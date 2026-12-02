@@ -1,36 +1,39 @@
-// custom: a pin button that keeps the window above all other windows.
+// custom: a pin button that keeps the window above all other windows, and the
+// window transparency. Both are saved in the settings and applied at start.
 import { IconPin } from "@tabler/icons-react";
-import { useSyncExternalStore } from "react";
+import { useEffect } from "react";
 import { HeaderbarButton } from "@/components/headerbar-button";
 import { TextTooltip } from "@/components/ui/tooltip";
+import { useEditorSettings } from "@/features/settings/hooks/use-settings";
+import { useSettingsActions } from "@/features/settings/store/settings-actions";
 import { cn } from "@/lib/utils";
 
-let pinned = false;
-// a reloaded window starts unpinned, so the button and the window agree
-window.api?.setAlwaysOnTop?.(false);
-const listeners = new Set<() => void>();
-
-export function setPinned(value: boolean) {
-  pinned = value;
-  window.api?.setAlwaysOnTop?.(value);
-  for (const listener of listeners) listener();
+/** Sends the saved pin and transparency to the window; mounted once. */
+export function WindowSettingsApplier() {
+  const { alwaysOnTop, windowOpacity } = useEditorSettings();
+  useEffect(() => {
+    window.api?.setAlwaysOnTop?.(Boolean(alwaysOnTop));
+  }, [alwaysOnTop]);
+  useEffect(() => {
+    window.api?.setWindowOpacity?.(windowOpacity ?? 100);
+  }, [windowOpacity]);
+  return null;
 }
 
-export function usePinned() {
-  return useSyncExternalStore(
-    (listener) => {
-      listeners.add(listener);
-      return () => listeners.delete(listener);
-    },
-    () => pinned,
-  );
+export function usePinned(): [boolean, (value: boolean) => void] {
+  const { alwaysOnTop } = useEditorSettings();
+  const { updateSettings } = useSettingsActions();
+  return [
+    Boolean(alwaysOnTop),
+    (value) => updateSettings({ editor: { alwaysOnTop: value } }),
+  ];
 }
 
 export default function AlwaysOnTopToggle() {
-  const on = usePinned();
+  const [on, setOn] = usePinned();
   return (
     <TextTooltip text={on ? "Not always on top" : "Always on top"}>
-      <HeaderbarButton onClick={() => setPinned(!on)}>
+      <HeaderbarButton onClick={() => setOn(!on)}>
         <IconPin size={20} className={cn(on && "text-primary")} />
       </HeaderbarButton>
     </TextTooltip>

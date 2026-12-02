@@ -17,6 +17,7 @@ import MoveNoteDialog from "../note/components/move-note-dialog";
 import { useNoteFromURL } from "../note/hooks/use-note-from-url";
 import SearchDialog from "../search/search-dialog";
 import { ClearTrashDialog } from "../trash/components/clear-trash-dialog";
+import { WindowSettingsApplier } from "./always-on-top";
 import { useClampedSidebarWidth } from "./hooks/use-sidebar-width-range";
 import { useWindowControlsOverlay } from "./hooks/use-window-controls-overlay";
 import SidebarResizeHandle from "./sidebar-resize-handle";
@@ -43,6 +44,7 @@ export function Layout() {
           <NativeContextMenuProvider />
           <AppMenuHandler />
           <NavigationHelper />
+          <WindowSettingsApplier />
           <Sidebar></Sidebar>
           <SidebarResizeHandle />
           <div className="h-full flex flex-col grow flex-1 overflow-hidden">

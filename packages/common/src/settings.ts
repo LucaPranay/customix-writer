@@ -43,6 +43,10 @@ export const DEFAULT_EDITOR_SETTINGS = {
   lineSpacing: 178 as number,
   /** custom: extra space between letters, in hundredths of the font size (0 = as before) */
   characterSpacing: 0 as number,
+  /** custom: the window stays above all other windows */
+  alwaysOnTop: false as boolean,
+  /** custom: transparency of the whole window, 20 to 100 percent (100 = solid) */
+  windowOpacity: 100 as number,
 };
 
 export const DEFAULT_CLIENT_SETTINGS = {

@@ -138,3 +138,23 @@ export function PageSpacingSliders({ fillWidth }: { fillWidth: boolean }) {
     </div>
   );
 }
+
+// custom: transparency of the whole window; sits at the top of the appearance menu
+export function WindowTransparencySlider() {
+  const settings = useEditorSettings();
+  const { updateSettingsDebounced } = useSettingsActions();
+  return (
+    <SliderRow
+      id="window-opacity-slider"
+      label="Window transparency"
+      value={settings.windowOpacity}
+      min={20}
+      max={100}
+      unit="%"
+      format={(value) => `${value}% visible`}
+      onChange={(value) =>
+        updateSettingsDebounced({ editor: { windowOpacity: value } })
+      }
+    />
+  );
+}

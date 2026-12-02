@@ -28,6 +28,8 @@ Other changes:
 - The scroll strip at the right edge uses the same background colour as the note, and the formatting bar stays hidden while the block menu is open.
 - The block menu opens below the line (the formatting bar stays visible) and has one-click Text, H1, H2 and H3 buttons. The to-do box sits at the middle of its line.
 - A pin button in the top bar (and an entry in the three-line menu in a narrow window) keeps the window above all other windows. It starts off after every launch.
+- The pin (always on top) and the window transparency slider (20 to 100 percent, at the top of the brush menu) are saved and applied at every start.
+- Cover picture: a "Reposition" button on the cover lets you drag the picture up or down; the position is saved per note as a percentage, so it keeps its place when the window width changes.
 - Notion-style shortcuts, see the next section. Ctrl+Enter checks a to-do, opens or closes a toggle, and does nothing on other blocks.
 - Narrow windows: the window cannot be made narrower than its top bar needs, and the limit is smaller when the left sidebar is closed. In a narrow top bar the Reader mode and favourite buttons move into the three-line menu, so nothing runs under the Windows window buttons.
 - The update check and the bug report link point to this repository instead of the official one.

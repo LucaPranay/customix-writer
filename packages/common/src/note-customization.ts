@@ -25,6 +25,8 @@ export interface NoteCustomization {
    * */
   coverImageSource?: string | null;
   widePage?: boolean;
+  /** custom: how far down the cover picture is shown, 0 (top) to 100 (bottom) percent; 50 = centred */
+  coverPositionY?: number;
 }
 
 export function getDefaultNoteCustomization(): NoteCustomization {

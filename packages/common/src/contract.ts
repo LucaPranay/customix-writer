@@ -187,6 +187,8 @@ export type DarkwriteIPCBridge = {
   setMinWindowWidth: (width: number) => NoReturn;
   /** custom: keeps the window above all other windows (the pin button) */
   setAlwaysOnTop: (on: boolean) => NoReturn;
+  /** custom: transparency of the whole window, 20 to 100 percent */
+  setWindowOpacity: (percent: number) => NoReturn;
 };
 
 export interface WindowEvents {

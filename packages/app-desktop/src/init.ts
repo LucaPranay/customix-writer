@@ -157,7 +157,15 @@ export async function init() {
     // custom: the window cannot be squeezed below this width (it is wider
     // while the left sidebar is open than when it is closed)
     setAlwaysOnTop: handler((on: boolean) => {
-      win?.setAlwaysOnTop(Boolean(on));
+      // switching off first makes Windows take the new state also right after a start
+      win?.setAlwaysOnTop(false);
+      if (on) win?.setAlwaysOnTop(true, "floating");
+      return okAsync();
+    }),
+    setWindowOpacity: handler((percent: number) => {
+      if (win && Number.isFinite(percent)) {
+        win.setOpacity(Math.min(100, Math.max(20, percent)) / 100);
+      }
       return okAsync();
     }),
     setMinWindowWidth: handler((width: number) => {

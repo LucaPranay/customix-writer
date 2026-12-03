@@ -5,10 +5,10 @@
     "email": "burak.yn.dev@gmail.com"
   },
   "description": "Write without distractions.",
-  "homepage": "https://darkwrite.app",
+  "homepage": "https://github.com/LucaPranay/customix-writer",
   "productName": "Customix Writer",
   "private": true,
-  "version": "1.11.7",
+  "version": "1.12.1",
   "type": "module",
   "license": "AGPL-3.0-or-later",
   "main": "dist-electron/main.js",

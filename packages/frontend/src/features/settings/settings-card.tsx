@@ -10,7 +10,8 @@ export default function SettingsCard({
   return (
     <div
       className={cn(
-        "flex flex-col w-160 bg-view-2/75 p-4 gap-4 rounded-lg drop-shadow-sm top-highlight",
+        // custom: 640px wide when there is room, otherwise as wide as the dialog
+        "flex flex-col w-160 max-w-full min-w-0 bg-view-2/75 p-4 gap-4 rounded-lg drop-shadow-sm top-highlight",
         className,
       )}
     >

@@ -1,8 +1,10 @@
 # Customix Writer
 
-Customix Writer is a notes app for Windows, based on [Darkwrite](https://github.com/astudentinearth/darkwrite) by astudentinearth (version 1.3.2-beta.1). It adds settings for margins, spacing, spell check languages and zoom, and it pastes Markdown as formatted text. It is not the official Darkwrite, and the author of Darkwrite has not reviewed these changes. The original README follows below.
+Customix Writer is a notes app for Windows, based on [Darkwrite](https://github.com/astudentinearth/darkwrite) by astudentinearth (version 1.3.2-beta.1). It adds settings for margins, spacing, spell check languages and zoom, and it pastes Markdown as formatted text. It is not the official Darkwrite, and the author of Darkwrite has not reviewed these changes. The original README follows below, with its links to the official Darkwrite site.
 
-## What is different
+## Features
+
+Everything here is added to, or changed from, the official Darkwrite 1.3.2-beta.1. In the program, About > Website and the Help menu lead to this page.
 
 Four sliders in the "Customize page appearance" menu (the brush button above a note). They apply to all notes, and the reset button puts the four back to their default values:
 
@@ -18,7 +20,7 @@ In Settings, under Workspace:
 
 Other changes:
 
-- Ctrl +, Ctrl - and Ctrl 0 zoom in, zoom out and reset. The number pad keys work too, and the zoom level is kept after a restart.
+- Text zoom: Ctrl +, Ctrl -, Ctrl 0 (reset) and Ctrl with the mouse wheel zoom the note text only, from 50% to 300% in steps of 10%. The sidebar, the top bar, menus and buttons keep their size, which the official Darkwrite does not do (it zooms the whole window). The note title, headings, tables, the six-dots handle and the toggle arrow follow the text. The number pad keys work too. The same zoom is a slider, "Text size (zoom)", with a reset button, in the brush menu above a note. The level is kept after a restart.
 - Fix for the error "Darkwrite failed to start ... EPERM ... rename '.version'", which could appear right after installing when a virus scanner held the file for a moment. File writes are now retried, and the version marker is not rewritten when it has not changed.
 - Pasting plain text that looks like Markdown turns it into real formatting at the cursor: headings, quotes, bullet, numbered and task lists, tables, code blocks and links. Text that already has formatting, for example copied from a web page, is pasted as before, and Ctrl+Shift+V keeps the Markdown signs visible.
 - Toggle lists (accordions): a title that opens and closes the content under it, also nested. Type `> ` and a space at the start of a line, choose "Toggle list" in the `/` menu, or press Ctrl+Shift+7. The open or closed state is saved in the note. In Markdown a toggle is written as `<details><summary>Title</summary> ... </details>`, which GitHub and Obsidian understand, and it is read back from the same form, including when pasted. A note with toggles does not open correctly in the official Darkwrite, which does not know them. The quote that `> ` used to make now starts with a double quote and a space, as in Notion, and stays in the formatting menu, the `/` menu and Markdown paste.
@@ -35,7 +37,9 @@ Other changes:
 - Toggle lists: the arrow sits right next to the six dots and the title is closer to it; spacing above, below and between title and content is tighter. The formatting bar wraps into two rows in a narrow window.
 - Notion-style shortcuts, see the next section. Ctrl+Enter checks a to-do, opens or closes a toggle, and does nothing on other blocks.
 - Narrow windows: the window cannot be made narrower than its top bar needs, and the limit is smaller when the left sidebar is closed. In a narrow top bar the Reader mode and favourite buttons move into the three-line menu, so nothing runs under the Windows window buttons.
-- The update check and the bug report link point to this repository instead of the official one.
+- The update check, the bug report link, and the About and Help links point to this repository instead of the official one. About keeps the credit "Based on Darkwrite by astudentinearth".
+- The six-dots handle sits 3 px away from the text: to the left of left-to-right text and to the right of right-to-left text.
+- The Settings window shrinks with a narrow program window instead of running past its edge.
 - Lists in the settings are replaced as a whole instead of being merged by position, so a language that is switched off is really removed.
 
 Every changed line of code is marked with a `custom:` comment. The changes sit on top of the official Darkwrite version 1.3.2-beta.1.
@@ -57,7 +61,7 @@ Keys:
 - Ctrl+D: duplicate the block. Ctrl+Shift+Up and Ctrl+Shift+Down: move the block up or down (a list item moves inside its list).
 - Ctrl+K: with text selected, add a link; without a selection, search (as before).
 - Ctrl+Shift+H: apply the last highlight color. Ctrl+Shift+L: switch between dark and light mode. Ctrl+Shift+U: go up one level in the page tree.
-- Ctrl+[ and Ctrl+]: back and forward through the pages. Ctrl+N: new page. Ctrl+ plus and minus: zoom.
+- Ctrl+[ and Ctrl+]: back and forward through the pages. Ctrl+N: new page. Ctrl plus, minus, 0 and mouse wheel: zoom the text.
 
 Not included: comments, tabs, mentions, databases, selecting blocks with Esc, and Ctrl+Alt+T for opening all toggles. The last one is left out on purpose: on keyboards with an AltGr key, such as the Romanian one, Ctrl+Alt is how letters like "ț" are typed.
 
@@ -80,9 +84,19 @@ Release history of the features above:
 - 1.7.0: always-on-top pin button.
 - 1.9.0: saved pin, window transparency slider, cover reposition.
 - 1.10.0: text alignment.
-- 1.11.x: Open file on the Home page, tighter toggle spacing, formatting bar wraps in narrow windows. The latest version is 1.11.7.
+- 1.11.x: Open file on the Home page, tighter toggle spacing, formatting bar wraps in narrow windows.
+- 1.12.x: zoom that changes only the note text (with a slider), the six-dots handle and toggle arrow that follow the text size, a narrow Settings window, links to this repository instead of the official site, Privacy section. The latest version is 1.12.1.
 
 Each release on the Releases page has the installer attached.
+
+## Privacy
+
+Customix Writer has no account and no tracking. Your notes, pictures and settings stay in `%APPDATA%\Customix Writer` on your PC. The code has no analytics or crash reporting (checked in the source). It contacts the internet in only two cases:
+
+- The update check, once at start, asks `api.github.com` for the latest release of this repository. Turn it off in Settings > Workspace with "Check for updates on startup".
+- A spell check language downloads its dictionary the first time you use it.
+
+Links you click and web addresses you put into notes open in your browser or load from their own sites, as in any notes app.
 
 ## License
 

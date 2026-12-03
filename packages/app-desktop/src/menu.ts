@@ -62,7 +62,17 @@ function buildTemplate(): ElectronMenuItem[] {
       ],
     },
     {
+      // custom: the ready-made View menu has Zoom In / Zoom Out items that would
+      // scale the whole window. Zoom now only scales the note text (Ctrl +, Ctrl -,
+      // Ctrl 0, Ctrl + mouse wheel, or the slider in the brush menu).
       role: "viewMenu",
+      submenu: [
+        { role: "reload" },
+        { role: "forceReload" },
+        { role: "toggleDevTools" },
+        { type: "separator" },
+        { role: "togglefullscreen" },
+      ],
     },
     {
       label: t("menu.history"),

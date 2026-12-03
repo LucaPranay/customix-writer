@@ -21,6 +21,7 @@ import { cn } from "@/lib/utils";
 import { useAppSelector } from "../store/hooks";
 import {
   PageSpacingSliders,
+  TextZoomSlider,
   WindowTransparencySlider,
 } from "./page-spacing-sliders";
 import { selectEditorCustomizations } from "./store/editor-selectors";
@@ -70,6 +71,8 @@ export function StyleUI(props: {
     <div className="flex flex-col gap-2 w-[min(22.5rem,calc(100vw-2.5rem))]">
       {/* custom: transparency of the whole window, above the fonts */}
       <WindowTransparencySlider />
+      {/* custom: text zoom, same as Ctrl +, Ctrl - and Ctrl + mouse wheel */}
+      <TextZoomSlider />
       <div className="grid gap-1 grid-cols-[1fr_1fr_1fr_1fr] grid-rows-1  [&>button]:h-fit [&>button]:flex [&>button]:flex-col [&>button]:gap-1 [&>button]:rounded-xl [&>button]:w-full [&>button]:min-w-0">
         <Button
           onClick={() => setFont(FontStyle.SANS)}

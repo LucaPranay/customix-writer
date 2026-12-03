@@ -95,7 +95,7 @@ function SpellcheckLanguagesRow() {
   };
   return (
     <div className="flex justify-between items-center gap-4">
-      <div className="flex flex-col gap-1">
+      <div className="flex flex-col gap-1 min-w-0">
         <Label>Spell check languages</Label>
         <p className="text-sm text-foreground/70">
           A word is underlined only if it is wrong in every chosen language. A
@@ -105,8 +105,15 @@ function SpellcheckLanguagesRow() {
       </div>
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
-          <Button variant="secondary" className="max-w-56 truncate">
-            {selected.map(languageName).join(", ")}
+          {/* custom: the list ends with "…" instead of being cut at both ends */}
+          <Button
+            variant="secondary"
+            className="max-w-56 min-w-0 shrink"
+            title={selected.map(languageName).join(", ")}
+          >
+            <span className="truncate">
+              {selected.map(languageName).join(", ")}
+            </span>
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent className="max-h-80 overflow-y-auto">

@@ -21,6 +21,12 @@
   color: var(--dw-editor-foreground);
 }
 
+/* custom: text zoom (Ctrl +/-/wheel). prose-lg is 1.125rem; everything else in
+   the note is in em, so it follows. Only the note text grows, not the window. */
+.ProseMirror.prose {
+  font-size: calc(1.125rem * var(--dw-text-zoom, 1));
+}
+
 .ProseMirror p.is-editor-empty:first-child::before {
   content: attr(data-placeholder);
   float: left;

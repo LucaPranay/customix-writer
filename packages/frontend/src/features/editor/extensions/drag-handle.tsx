@@ -1,7 +1,8 @@
 import type { Editor } from "@tiptap/core";
 import DragHandle from "@tiptap/extension-drag-handle-react";
 import { useCurrentEditor } from "@tiptap/react";
-import { type RefObject, useRef, useState } from "react";
+import { type RefObject, useEffect, useRef, useState } from "react";
+import { useTextZoom } from "../text-zoom";
 import { type Block, resolveBlock } from "./block-actions";
 import { BlockMenu } from "./block-menu";
 
@@ -42,6 +43,36 @@ function firstLineMiddle(editor: Editor, pos: number): number | null {
   );
 }
 
+/**
+ * custom: places the handle at the middle of the first line of the block and
+ * keeps it 3 px away from the text: to the left of left-to-right text, and to
+ * the right of right-to-left text (Arabic, Hebrew...), where the text starts at
+ * the right edge of the block.
+ */
+function placeHandle(editor: Editor, pos: number) {
+  const handle = document.querySelector<HTMLElement>(".drag-handle");
+  const middle = pos >= 0 ? firstLineMiddle(editor, pos) : null;
+  if (!handle || middle === null) return;
+  handle.style.setProperty(
+    "--handle-shift",
+    `${middle - handle.offsetHeight / 2}px`,
+  );
+  const dom = editor.view.nodeDOM(pos);
+  const rtl =
+    dom instanceof HTMLElement && getComputedStyle(dom).direction === "rtl";
+  if (!rtl) {
+    handle.style.setProperty("--handle-nudge", "-3px");
+    return;
+  }
+  // the library puts the handle at the left edge of the block: measure it
+  // without the nudge, then move it to the right edge of the block
+  handle.style.setProperty("--handle-nudge", "0px");
+  const base = handle.getBoundingClientRect();
+  const blockRight = (dom as HTMLElement).getBoundingClientRect().right;
+  const target = Math.min(blockRight + 3, window.innerWidth - base.width - 2);
+  handle.style.setProperty("--handle-nudge", `${target - base.left}px`);
+}
+
 export function DragHandleExtension({ isDragging }: DragHandleExtensionProps) {
   const { editor } = useCurrentEditor();
   // the block the handle points at right now
@@ -50,6 +81,17 @@ export function DragHandleExtension({ isDragging }: DragHandleExtensionProps) {
   const [menu, setMenu] = useState<{ block: Block; rect: DOMRect } | null>(
     null,
   );
+  // custom: when the text zoom changes, the middle of the first line moves, so
+  // the handle is re-centred on the block it points at
+  const zoom = useTextZoom();
+  // biome-ignore lint/correctness/useExhaustiveDependencies: zoom is the trigger
+  useEffect(() => {
+    if (!editor) return;
+    const frame = requestAnimationFrame(() =>
+      placeHandle(editor, pointedPos.current),
+    );
+    return () => cancelAnimationFrame(frame);
+  }, [zoom, editor]);
   if (!editor) return null;
 
   return (
@@ -67,14 +109,7 @@ export function DragHandleExtension({ isDragging }: DragHandleExtensionProps) {
           pointedPos.current = pos;
           // custom: move the handle down so it sits at the middle of the first
           // line of the block (the library puts it at the top of the block)
-          const handle = document.querySelector<HTMLElement>(".drag-handle");
-          const middle = pos >= 0 ? firstLineMiddle(editor, pos) : null;
-          if (handle && middle !== null) {
-            handle.style.setProperty(
-              "--handle-shift",
-              `${middle - handle.offsetHeight / 2}px`,
-            );
-          }
+          placeHandle(editor, pos);
         }}
         onElementDragStart={() => {
           isDragging.current = true;

@@ -1,8 +1,8 @@
 {
   "preloadScriptPath": "preload.js",
   "webcontentsUrl": "../dist/index.html",
-  "websiteUrl": "https://darkwrite.app",
-  "documentationUrl": "https://darkwrite.app/docs",
+  "websiteUrl": "https://github.com/LucaPranay/customix-writer",
+  "documentationUrl": "https://github.com/LucaPranay/customix-writer#features",
   "reportBugsUrl": "https://github.com/LucaPranay/customix-writer/issues",
   "icons": {
     "development": "../resources/darkwrite_icon.png"

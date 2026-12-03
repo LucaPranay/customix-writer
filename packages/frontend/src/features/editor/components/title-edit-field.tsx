@@ -18,7 +18,7 @@ export function TitleEditField() {
 
   return (
     <DynamicTextarea
-      className="text-4xl font-semibold box-border h-auto overflow-hidden resize-none grow outline-hidden block"
+      className="text-[length:calc(2.25rem*var(--dw-text-zoom,1))] leading-[1.1111111] font-semibold box-border h-auto overflow-hidden resize-none grow outline-hidden block"
       defaultValue={title}
       preventNewline
       placeholder={t("defaults.pageTitle")}

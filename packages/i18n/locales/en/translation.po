@@ -861,10 +861,10 @@ msgid "menu.help.reportBugs"
 msgstr "Report issue"
 
 msgid "menu.help.website"
-msgstr "Visit Darkwrite website"
+msgstr "Customix Writer on GitHub"
 
 msgid "menu.help.documentation"
-msgstr "Darkwrite documentation"
+msgstr "Customix Writer features"
 
 msgid "note.property.type.text"
 msgstr "Text"

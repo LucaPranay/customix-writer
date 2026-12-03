@@ -5,6 +5,8 @@ import { DarkwriteAPIClient } from "./api/api-client";
 import Onboarding from "./features/onboarding/onboarding";
 import "./globals.css";
 import "./i18n";
+// custom: text-only zoom (Ctrl +, Ctrl -, Ctrl 0, Ctrl + mouse wheel)
+import "./features/editor/text-zoom";
 import { okAsync } from "neverthrow";
 import { flushPendingEditorSaves } from "./features/editor/store/editor-middleware";
 import {

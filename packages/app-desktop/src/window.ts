@@ -77,19 +77,16 @@ export function setupWindowEvents(window: Electron.BrowserWindow) {
       else contents.navigationHistory.goForward();
       return;
     }
-    const zoomIn =
-      ["Equal", "NumpadAdd"].includes(input.code) || input.key === "+";
-    const zoomOut =
-      ["Minus", "NumpadSubtract"].includes(input.code) || input.key === "-";
-    // Ctrl+Shift+0 is Notion's "turn into text", so it is left to the editor
-    const reset = ["Digit0", "Numpad0"].includes(input.code) && !input.shift;
-    if (!zoomIn && !zoomOut && !reset) return;
-    event.preventDefault();
-    const level = contents.getZoomLevel();
-    if (reset) contents.setZoomLevel(0);
-    else if (zoomIn) contents.setZoomLevel(Math.min(level + 0.5, 5));
-    else contents.setZoomLevel(Math.max(level - 0.5, -5));
+    // Zoom keys (Ctrl +, Ctrl -, Ctrl 0) are handled in the page itself
+    // (frontend text-zoom.ts), so they scale the note text only.
   });
+
+  // custom: the window itself is never zoomed any more, only the note text.
+  // Older versions saved a window zoom level; this clears it.
+  window.webContents.on("dom-ready", () => {
+    window.webContents.setZoomLevel(0);
+  });
+  window.webContents.setVisualZoomLevelLimits(1, 1);
 
   window.webContents.on("context-menu", (_event, params) => {
     const data: NativeContextMenuData = {

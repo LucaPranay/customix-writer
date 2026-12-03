@@ -8,6 +8,13 @@ import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
 import { useEditorSettings } from "@/features/settings/hooks/use-settings";
 import { useSettingsActions } from "@/features/settings/store/settings-actions";
+import {
+  resetTextZoom,
+  setTextZoom,
+  TEXT_ZOOM_MAX,
+  TEXT_ZOOM_MIN,
+  useTextZoom,
+} from "./text-zoom";
 
 function SliderRow(props: {
   id: string;
@@ -135,6 +142,35 @@ export function PageSpacingSliders({ fillWidth }: { fillWidth: boolean }) {
           <RotateCcw size={18} />
         </Button>
       </div>
+    </div>
+  );
+}
+
+// custom: text zoom slider; same zoom as Ctrl +, Ctrl - and Ctrl + mouse wheel.
+// It scales the note text only, and the reset button goes back to 100%.
+export function TextZoomSlider() {
+  const percent = useTextZoom();
+  return (
+    <div className="flex items-end gap-1">
+      <div className="grow">
+        <SliderRow
+          id="text-zoom-slider"
+          label="Text size (zoom)"
+          value={percent}
+          min={TEXT_ZOOM_MIN}
+          max={TEXT_ZOOM_MAX}
+          unit="%"
+          onChange={setTextZoom}
+        />
+      </div>
+      <Button
+        className="w-8 h-8 p-0 mb-0.5 shrink-0"
+        variant="outline"
+        onClick={resetTextZoom}
+        title="Back to 100%"
+      >
+        <RotateCcw size={18} />
+      </Button>
     </div>
   );
 }

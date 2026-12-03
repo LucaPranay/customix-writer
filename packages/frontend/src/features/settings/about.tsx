@@ -65,7 +65,7 @@ export default function About() {
         {data?.os} | Electron {data?.electronVersion} | Node {data?.nodeVersion}{" "}
         | {data?.isPackaged ? "Packaged" : "Unpackaged"}
       </span>
-      <div className="gap-2 text-center grid w-120 grid-cols-[1fr_1fr] items-center mt-4">
+      <div className="gap-2 text-center grid w-120 max-w-full grid-cols-[1fr_1fr] items-center mt-4">
         {updateData ? (
           <div className="bg-view-2 top-highlight col-span-2 rounded-lg px-3 py-2 flex justify-between items-center">
             {!updateData.updateAvailable ? (
@@ -99,15 +99,15 @@ export default function About() {
           <Code2 size={18} />
           {t("settings.about.sourceCode")}
         </AboutButton>
-        <AboutButton href="https://darkwrite.app">
+        <AboutButton href="https://github.com/LucaPranay/customix-writer#readme">
           <ArrowUpRightFromSquare size={18} />
           {t("settings.about.website")}
         </AboutButton>
-        <AboutButton href="https://darkwrite.app/privacy">
+        <AboutButton href="https://github.com/LucaPranay/customix-writer#privacy">
           <Lock size={18} />
           {t("settings.about.privacy")}
         </AboutButton>
-        <AboutButton href="https://github.com/astudentinearth/darkwrite/blob/dev/LICENSE">
+        <AboutButton href="https://github.com/LucaPranay/customix-writer/blob/main/LICENSE">
           <Scale size={18} />
           {t("settings.about.license")}
         </AboutButton>

@@ -26,7 +26,8 @@ export function SettingsTabView() {
   const { t } = useTranslation();
   return (
     <Tabs className="h-full flex flex-col">
-      <TabsList className="bg-transparent w-full gap-1">
+      {/* custom: tabs wrap onto a second line in a very narrow window */}
+      <TabsList className="bg-transparent w-full gap-1 flex-wrap h-auto">
         {Object.keys(TAB_TITLES).map((key) => {
           const TabIcon = TAB_ICONS[key as SETTINGS_PAGE];
           return (
@@ -48,7 +49,7 @@ export function SettingsTabView() {
           <TabsContent
             key={key}
             value={key}
-            className="w-full h-full overflow-y-auto scroll-view pb-8"
+            className="w-full h-full min-w-0 overflow-x-hidden overflow-y-auto scroll-view pb-8"
           >
             <Page />
           </TabsContent>

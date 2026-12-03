@@ -71,7 +71,7 @@
     margin-bottom: 0;
     border-collapse: collapse;
     table-layout: fixed;
-    font-size: 18px;
+    font-size: calc(18px * var(--dw-text-zoom, 1));
 
     &.resize-cursor {
       cursor: col-resize !important;

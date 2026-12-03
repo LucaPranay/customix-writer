@@ -66,7 +66,7 @@ export function ThemeChooser() {
 
   return (
     <>
-      <div className="flex w-160 gap-2 items-center">
+      <div className="flex w-160 max-w-full min-w-0 gap-2 items-center">
         <Button variant={"secondary"} onClick={importTheme} size="sm">
           <IconPlus size={18} />
           {t("settings.appearance.importTooltip")}

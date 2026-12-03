@@ -81,8 +81,15 @@ export function BlockMenu(props: {
     action();
   };
 
-  // custom: in a narrow window the formatting bar can end up under the open
-  // menu. While the two touch each other the bar is hidden (see editor.css).
+  // custom: low on the screen the menu opens upwards, where the formatting bar
+  // is. Then the menu is moved above the bar (the anchor grows to include it).
+  // What still touches after that hides the bar (see editor.css).
+  const [anchor, setAnchor] = useState({
+    left: rect.left,
+    top: rect.top,
+    width: rect.width,
+    height: rect.height,
+  });
   useEffect(() => {
     const bar = () => document.querySelector(".bubble-menu-wrapper");
     const check = () => {
@@ -91,6 +98,22 @@ export function BlockMenu(props: {
       if (!menu || !wrapper) return;
       const m = menu.getBoundingClientRect();
       const b = wrapper.getBoundingClientRect();
+      if (
+        menu.getAttribute("data-side") === "top" &&
+        b.height > 0 &&
+        b.top < rect.top - 2
+      ) {
+        setAnchor((current) =>
+          Math.abs(current.top - b.top) < 1
+            ? current
+            : {
+                left: rect.left,
+                top: b.top,
+                width: rect.width,
+                height: rect.bottom - b.top,
+              },
+        );
+      }
       const overlap =
         m.left < b.right &&
         m.right > b.left &&
@@ -174,10 +197,10 @@ export function BlockMenu(props: {
         <span
           style={{
             position: "fixed",
-            left: rect.left,
-            top: rect.top,
-            width: rect.width,
-            height: rect.height,
+            left: anchor.left,
+            top: anchor.top,
+            width: anchor.width,
+            height: anchor.height,
             pointerEvents: "none",
           }}
         />

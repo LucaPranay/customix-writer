@@ -91,7 +91,9 @@ Release history of the features above:
 - 1.12.x: zoom that changes only the note text (with a slider), the six-dots handle and toggle arrow that follow the text size, a narrow Settings window, links to this repository instead of the official site, Privacy section.
 - 1.12.2: the formatting bar stays above the six-dots handle, and is hidden while it would overlap the open block menu in a narrow window.
 - 1.12.3: "Add to dictionary" in the right-click menu of a misspelled word.
-- 1.13.0: focus mode (blurred and darkened screen behind the window), and a list of the words in your dictionary with a button to take them out. The latest version is 1.13.0.
+- 1.13.0: focus mode (blurred and darkened screen behind the window), and a list of the words in your dictionary with a button to take them out.
+- 1.13.1 and 1.13.2: the focus mode icon, a square with one even sine wave on the diagonal.
+- 1.13.4: after a click on the six-dots handle the formatting bar fades in once instead of twice, and low on the screen the block menu opens above the formatting bar instead of hiding it. The latest version is 1.13.4.
 
 Each release on the Releases page has the installer attached.
 

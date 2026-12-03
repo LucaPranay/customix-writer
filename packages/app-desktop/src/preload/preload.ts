@@ -68,6 +68,8 @@ const events: WindowEvents = {
   menu: {
     onCreateNote: (callback: () => void) =>
       ipcRenderer.on(AppMenuEvent.CREATE_NEW_NOTE, () => callback()),
+    onOpenShortcuts: (callback: () => void) =>
+      ipcRenderer.on(AppMenuEvent.OPEN_SHORTCUTS, () => callback()),
   },
 };
 

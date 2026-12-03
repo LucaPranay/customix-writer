@@ -26,6 +26,7 @@ import {
   PopoverAnchor,
   PopoverContent,
 } from "@/components/ui/popover";
+import { TURN_INTO_SHORTCUTS } from "@/features/help/shortcuts";
 import { cn } from "@/lib/utils";
 import {
   alignBlock,
@@ -55,7 +56,7 @@ function Row(props: {
       className="flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-left hover:bg-secondary/60 focus-visible:bg-secondary/60 outline-hidden"
     >
       <span className="flex w-5 justify-center opacity-80">{props.icon}</span>
-      <span className="grow">{props.label}</span>
+      <span className="grow whitespace-nowrap">{props.label}</span>
       {props.hint && (
         <span className="text-sm text-muted-foreground">{props.hint}</span>
       )}
@@ -230,7 +231,10 @@ export function BlockMenu(props: {
         sideOffset={4}
         onCloseAutoFocus={(event) => event.preventDefault()}
         data-block-menu=""
-        className={cn("w-60 p-1.5 bg-view-2/90 top-highlight")}
+        collisionPadding={8}
+        className={cn(
+          "w-[17.5rem] p-1.5 bg-view-2/90 top-highlight overflow-y-auto scroll-view max-h-(--radix-popover-content-available-height)",
+        )}
       >
         {page === "root" && (
           <>
@@ -250,7 +254,7 @@ export function BlockMenu(props: {
                 <button
                   type="button"
                   key={kind}
-                  title={TURN_INTO.find((i) => i.kind === kind)?.label}
+                  title={`${TURN_INTO.find((i) => i.kind === kind)?.label} (${TURN_INTO_SHORTCUTS[kind]})`}
                   onClick={() => run(() => turnInto(editor, block, kind))}
                   className="grow rounded-md border border-border/50 py-1 text-sm hover:bg-secondary/60 outline-hidden"
                 >
@@ -324,6 +328,7 @@ export function BlockMenu(props: {
               <Row
                 key={item.kind}
                 label={item.label}
+                hint={TURN_INTO_SHORTCUTS[item.kind]}
                 onSelect={() => run(() => turnInto(editor, block, item.kind))}
               />
             ))}

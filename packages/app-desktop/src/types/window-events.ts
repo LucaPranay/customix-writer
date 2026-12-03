@@ -15,5 +15,7 @@ export const WindowEvent = {
 
 export const AppMenuEvent = {
   OPEN_SETTINGS: "menu:open-settings",
+  /** custom: Help > Keyboard shortcuts */
+  OPEN_SHORTCUTS: "menu:open-shortcuts",
   CREATE_NEW_NOTE: "menu:create-new-note",
 } as const;

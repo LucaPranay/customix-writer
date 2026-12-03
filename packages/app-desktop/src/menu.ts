@@ -100,6 +100,16 @@ function buildTemplate(): ElectronMenuItem[] {
       role: "help",
       submenu: [
         {
+          // custom: the list of all keyboard shortcuts
+          label: "Keyboard shortcuts",
+          accelerator: "F1",
+          click(_menuItem, window) {
+            if (window instanceof BrowserWindow) {
+              window.webContents.send(AppMenuEvent.OPEN_SHORTCUTS);
+            }
+          },
+        },
+        {
           label: t("menu.help.website"),
           click: () => shell.openExternal(meta.websiteUrl),
         },

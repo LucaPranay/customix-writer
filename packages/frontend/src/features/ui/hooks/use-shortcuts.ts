@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { toggleSidebar } from "@/context/local-state";
+import { openShortcuts } from "@/features/help/shortcuts";
 import { toggleFocusMode } from "@/features/layout/focus-mode";
 import {
   getCurrentNoteIdFromPath,
@@ -37,7 +38,11 @@ export const useShortcuts = () => {
         (e.metaKey || e.ctrlKey) &&
         e.shiftKey &&
         !e.altKey;
-      if (cmd("k")) {
+      if (e.key === "F1") {
+        // custom: F1 opens the list of keyboard shortcuts
+        e.preventDefault();
+        openShortcuts();
+      } else if (cmd("k")) {
         // custom: like in Notion, Ctrl+K with text selected makes a link;
         // without a selection it opens the search
         if (hasEditorSelection()) {

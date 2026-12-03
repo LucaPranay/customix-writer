@@ -212,5 +212,7 @@ export interface WindowEvents {
   onFocusModeChange: (callback: (on: boolean) => void) => void;
   menu: {
     onCreateNote: (callback: () => void) => void;
+    /** custom: Help > Keyboard shortcuts */
+    onOpenShortcuts: (callback: () => void) => void;
   };
 }

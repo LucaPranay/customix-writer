@@ -3,6 +3,7 @@ import {
   IconArrowLeft,
   IconArrowRight,
   IconBook,
+  IconKeyboard,
   IconLayoutSidebar,
   IconMarkdown,
   IconMenu2,
@@ -39,6 +40,7 @@ import { useLocalStore } from "@/context/local-state";
 import { useAppDispatch, useAppSelector } from "@/features/store/hooks";
 import { cn } from "@/lib/utils";
 import { PageSizeChooser } from "../export/page-size-chooser";
+import { openShortcuts } from "../help/shortcuts";
 import { usePinned } from "../layout/always-on-top";
 import {
   IconFocusWave,
@@ -219,6 +221,12 @@ function EditorMenuContent({
         {isTrashed
           ? t("sidebar.trash.restore")
           : t("sidebar.notes.contextmenu.trash")}
+      </DropdownMenuItem>
+      <DropdownMenuSeparator />
+      <DropdownMenuItem onSelect={openShortcuts}>
+        <IconKeyboard size={18} />
+        Keyboard shortcuts
+        <span className="ml-auto text-xs text-muted-foreground">F1</span>
       </DropdownMenuItem>
       <DropdownMenuSeparator />
       <div className="text-muted-foreground text-sm px-3 py-1">

@@ -12,6 +12,7 @@ import { AppMenuHandler } from "../app-menu/app-menu-handler";
 import { NativeContextMenuProvider } from "../context-menu/native-context-menu";
 import { EditorCenterView } from "../editor/components/center-view";
 import { EditorContext } from "../editor/store/editor-context";
+import ShortcutsDialog from "../help/shortcuts-dialog";
 import NavigationHelper from "../navigation/navigation-helper";
 import MoveNoteDialog from "../note/components/move-note-dialog";
 import { useNoteFromURL } from "../note/hooks/use-note-from-url";
@@ -56,6 +57,7 @@ export function Layout() {
               )}
             >
               <SearchDialog />
+              <ShortcutsDialog />
               <MoveNoteDialog />
               <ClearTrashDialog />
               <EditorCenterView />

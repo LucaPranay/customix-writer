@@ -1,4 +1,5 @@
 import { EventBus } from "@darkwrite/common";
+import { openShortcuts } from "../help/shortcuts";
 
 export enum AppMenuBusEvent {
   CREATE_NOTE = "create-note",
@@ -15,5 +16,6 @@ export function setupAppMenuEvents() {
     window.events.menu.onCreateNote(() => {
       AppMenuBus.emit(AppMenuBusEvent.CREATE_NOTE, undefined);
     });
+    window.events.menu.onOpenShortcuts?.(() => openShortcuts());
   }
 }

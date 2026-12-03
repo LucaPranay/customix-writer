@@ -48,7 +48,10 @@ export function IconFocusWave({
       aria-hidden="true"
     >
       <rect x="3" y="3" width="18" height="18" rx="2" />
-      <path d="M4 12 q2 -5 4 0 t4 0 t4 0 t4 0" transform="rotate(-45 12 12)" />
+      <path
+        d="M4 12 q2.7 -6 5.3 0 t5.3 0 t5.4 0"
+        transform="rotate(-45 12 12)"
+      />
     </svg>
   );
 }

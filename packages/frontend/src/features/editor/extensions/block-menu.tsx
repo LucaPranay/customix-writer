@@ -68,6 +68,10 @@ function Divider() {
   return <hr className="my-1 opacity-30" />;
 }
 
+/** custom: height of the menu, and the room the formatting bar needs above a block */
+const MENU_HEIGHT = 345;
+const BAR_SPACE = 58;
+
 export function BlockMenu(props: {
   editor: Editor;
   block: Block;
@@ -84,12 +88,27 @@ export function BlockMenu(props: {
   // custom: low on the screen the menu opens upwards, where the formatting bar
   // is. Then the menu is moved above the bar (the anchor grows to include it).
   // What still touches after that hides the bar (see editor.css).
-  const [anchor, setAnchor] = useState({
-    left: rect.left,
-    top: rect.top,
-    width: rect.width,
-    height: rect.height,
-  });
+  // The place is worked out before the first draw, so the menu does not jump
+  // when the bar shows up: when there is no room below the block, the menu goes
+  // above it from the start, with room left for the bar.
+  const goesUp =
+    window.innerHeight - rect.bottom < MENU_HEIGHT + 12 &&
+    rect.top > MENU_HEIGHT + BAR_SPACE;
+  const [anchor, setAnchor] = useState(() =>
+    goesUp
+      ? {
+          left: rect.left,
+          top: rect.top - BAR_SPACE,
+          width: rect.width,
+          height: BAR_SPACE + rect.height,
+        }
+      : {
+          left: rect.left,
+          top: rect.top,
+          width: rect.width,
+          height: rect.height,
+        },
+  );
   useEffect(() => {
     const bar = () => document.querySelector(".bubble-menu-wrapper");
     const check = () => {
@@ -206,7 +225,7 @@ export function BlockMenu(props: {
         />
       </PopoverAnchor>
       <PopoverContent
-        side="bottom"
+        side={goesUp ? "top" : "bottom"}
         align="start"
         sideOffset={4}
         onCloseAutoFocus={(event) => event.preventDefault()}

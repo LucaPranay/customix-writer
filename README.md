@@ -93,7 +93,8 @@ Release history of the features above:
 - 1.12.3: "Add to dictionary" in the right-click menu of a misspelled word.
 - 1.13.0: focus mode (blurred and darkened screen behind the window), and a list of the words in your dictionary with a button to take them out.
 - 1.13.1 and 1.13.2: the focus mode icon, a square with one even sine wave on the diagonal.
-- 1.13.4: after a click on the six-dots handle the formatting bar fades in once instead of twice, and low on the screen the block menu opens above the formatting bar instead of hiding it. The latest version is 1.13.4.
+- 1.13.4: after a click on the six-dots handle the formatting bar fades in once instead of twice, and low on the screen the block menu opens above the formatting bar instead of hiding it.
+- 1.13.5: the real cause of the formatting bar being drawn twice after a click on the six-dots handle: the handle code registered itself again on every click and rebuilt the bar. The bar now appears once and smoothly, and the block menu knows from the start whether it opens above or below the line. The latest version is 1.13.5.
 
 Each release on the Releases page has the installer attached.
 

@@ -1,7 +1,13 @@
 import type { Editor } from "@tiptap/core";
 import DragHandle from "@tiptap/extension-drag-handle-react";
 import { useCurrentEditor } from "@tiptap/react";
-import { type RefObject, useEffect, useRef, useState } from "react";
+import {
+  type RefObject,
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
 import { useTextZoom } from "../text-zoom";
 import { type Block, resolveBlock } from "./block-actions";
 import { BlockMenu } from "./block-menu";
@@ -73,6 +79,14 @@ function placeHandle(editor: Editor, pos: number) {
   handle.style.setProperty("--handle-nudge", `${target - base.left}px`);
 }
 
+const NESTED_OPTIONS = {
+  edgeDetection: {
+    edges: ["left", "top"] as ("left" | "top")[],
+    threshold: 4,
+    strength: 0,
+  },
+};
+
 export function DragHandleExtension({ isDragging }: DragHandleExtensionProps) {
   const { editor } = useCurrentEditor();
   // the block the handle points at right now
@@ -92,31 +106,36 @@ export function DragHandleExtension({ isDragging }: DragHandleExtensionProps) {
     );
     return () => cancelAnimationFrame(frame);
   }, [zoom, editor]);
+  // custom: these three functions must be the same on every render. The handle
+  // library removes and registers its editor plugin again whenever one of them
+  // changes, and that rebuilds every other plugin view too: the formatting bar
+  // was taken out of the page and put back (drawn twice) on each click on the
+  // handle, because the click re-renders this component.
+  const onNodeChange = useCallback(
+    ({ pos }: { pos: number }) => {
+      pointedPos.current = pos;
+      // custom: move the handle down so it sits at the middle of the first
+      // line of the block (the library puts it at the top of the block)
+      if (editor) placeHandle(editor, pos);
+    },
+    [editor],
+  );
+  const onElementDragStart = useCallback(() => {
+    isDragging.current = true;
+  }, [isDragging]);
+  const onElementDragEnd = useCallback(() => {
+    isDragging.current = false;
+  }, [isDragging]);
   if (!editor) return null;
 
   return (
     <>
       <DragHandle
         editor={editor}
-        nested={{
-          edgeDetection: {
-            edges: ["left", "top"],
-            threshold: 4,
-            strength: 0,
-          },
-        }}
-        onNodeChange={({ pos }) => {
-          pointedPos.current = pos;
-          // custom: move the handle down so it sits at the middle of the first
-          // line of the block (the library puts it at the top of the block)
-          placeHandle(editor, pos);
-        }}
-        onElementDragStart={() => {
-          isDragging.current = true;
-        }}
-        onElementDragEnd={() => {
-          isDragging.current = false;
-        }}
+        nested={NESTED_OPTIONS}
+        onNodeChange={onNodeChange}
+        onElementDragStart={onElementDragStart}
+        onElementDragEnd={onElementDragEnd}
       >
         {/* a click (not a drag) on the handle opens the block menu */}
         <div

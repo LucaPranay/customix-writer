@@ -85,7 +85,8 @@ Release history of the features above:
 - 1.9.0: saved pin, window transparency slider, cover reposition.
 - 1.10.0: text alignment.
 - 1.11.x: Open file on the Home page, tighter toggle spacing, formatting bar wraps in narrow windows.
-- 1.12.x: zoom that changes only the note text (with a slider), the six-dots handle and toggle arrow that follow the text size, a narrow Settings window, links to this repository instead of the official site, Privacy section. The latest version is 1.12.1.
+- 1.12.x: zoom that changes only the note text (with a slider), the six-dots handle and toggle arrow that follow the text size, a narrow Settings window, links to this repository instead of the official site, Privacy section.
+- 1.12.2: the formatting bar stays above the six-dots handle, and is hidden while it would overlap the open block menu in a narrow window. The latest version is 1.12.2.
 
 Each release on the Releases page has the installer attached.
 

@@ -49,6 +49,7 @@ export default function TableMenu() {
     <BubbleMenu
       editor={editor}
       pluginKey={"tableMenu"}
+      className="table-menu-wrapper"
       shouldShow={({ editor, state }) => {
         if (!editor.isEditable || !editor.isActive("table")) return false;
         if (state.selection.empty || state.selection instanceof CellSelection)

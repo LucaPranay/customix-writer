@@ -81,6 +81,31 @@ export function BlockMenu(props: {
     action();
   };
 
+  // custom: in a narrow window the formatting bar can end up under the open
+  // menu. While the two touch each other the bar is hidden (see editor.css).
+  useEffect(() => {
+    const bar = () => document.querySelector(".bubble-menu-wrapper");
+    const check = () => {
+      const menu = document.querySelector("[data-block-menu]");
+      const wrapper = bar();
+      if (!menu || !wrapper) return;
+      const m = menu.getBoundingClientRect();
+      const b = wrapper.getBoundingClientRect();
+      const overlap =
+        m.left < b.right &&
+        m.right > b.left &&
+        m.top < b.bottom &&
+        m.bottom > b.top;
+      wrapper.toggleAttribute("data-menu-overlap", overlap);
+    };
+    check();
+    const timer = window.setInterval(check, 150);
+    return () => {
+      window.clearInterval(timer);
+      bar()?.removeAttribute("data-menu-overlap");
+    };
+  }, []);
+
   // keys work while the menu is open, as in Notion and Anytype: Delete (or
   // Backspace) deletes the block, Ctrl+D duplicates it, Escape closes the menu.
   // Listened to on the whole window, because the focus may stay in the note.
@@ -162,6 +187,7 @@ export function BlockMenu(props: {
         align="start"
         sideOffset={4}
         onCloseAutoFocus={(event) => event.preventDefault()}
+        data-block-menu=""
         className={cn("w-60 p-1.5 bg-view-2/90 top-highlight")}
       >
         {page === "root" && (

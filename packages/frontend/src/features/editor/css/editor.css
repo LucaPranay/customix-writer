@@ -171,6 +171,17 @@ hr.ProseMirror-selectednode {
   @apply bg-primary/20;
 }
 
+/* custom: above the six-dots handle (z-index 35), below dialogs and menus */
+.bubble-menu-wrapper,
+.table-menu-wrapper {
+  z-index: 40;
+}
+
+.bubble-menu-wrapper[data-menu-overlap] {
+  /* custom: hidden while it would overlap the open block menu */
+  visibility: hidden !important;
+}
+
 .bubble-menu-wrapper {
   /* no transition — newly appeared or hidden */
 }

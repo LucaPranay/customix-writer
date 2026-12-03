@@ -25,7 +25,7 @@ function wire() {
   window.events?.onFocusModeChange?.((value) => setOn(value));
 }
 
-/** custom: the focus mode icon: a square with a sine wave across its diagonal */
+/** custom: the focus mode icon: a square with one full sine wave across its diagonal */
 export function IconFocusWave({
   size = 20,
   className,
@@ -49,7 +49,7 @@ export function IconFocusWave({
     >
       <rect x="3" y="3" width="18" height="18" rx="2" />
       <path
-        d="M4 12 q2.7 -6 5.3 0 t5.3 0 t5.4 0"
+        d="M3.00 12.00 L3.75 11.12 L4.50 10.30 L5.25 9.60 L6.00 9.06 L6.75 8.72 L7.50 8.60 L8.25 8.72 L9.00 9.06 L9.75 9.60 L10.50 10.30 L11.25 11.12 L12.00 12.00 L12.75 12.88 L13.50 13.70 L14.25 14.40 L15.00 14.94 L15.75 15.28 L16.50 15.40 L17.25 15.28 L18.00 14.94 L18.75 14.40 L19.50 13.70 L20.25 12.88 L21.00 12.00"
         transform="rotate(-45 12 12)"
       />
     </svg>

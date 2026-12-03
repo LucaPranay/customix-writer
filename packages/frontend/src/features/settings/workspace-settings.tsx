@@ -1,7 +1,7 @@
 import type { Workspace } from "@darkwrite/common";
 import { IconEdit } from "@tabler/icons-react";
-import { Archive, FolderDown, Languages } from "lucide-react";
-import { useState } from "react";
+import { Archive, FolderDown, Languages, X } from "lucide-react";
+import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
   Button,
@@ -82,6 +82,57 @@ const SPELLCHECK_LANGUAGES = [
     languageName(a).localeCompare(languageName(b), "en"),
   ),
 ];
+
+/** custom: the words added with "Add to dictionary", each with a button to take it out */
+function CustomDictionaryRow() {
+  const [words, setWords] = useState<string[] | null>(null);
+  const load = () => {
+    const request = window.api?.listDictionaryWords?.() as unknown as
+      | Promise<{ isOk: boolean; value?: string[] }>
+      | undefined;
+    request
+      ?.then((result) => setWords(result.isOk ? (result.value ?? []) : []))
+      .catch(() => setWords([]));
+  };
+  // biome-ignore lint/correctness/useExhaustiveDependencies: loaded once, when the page opens
+  useEffect(load, []);
+  const remove = (word: string) => {
+    setWords((current) => (current ?? []).filter((w) => w !== word));
+    window.api?.removeWordFromDictionary?.(word);
+  };
+  return (
+    <div className="flex flex-col gap-2">
+      <Label>My dictionary</Label>
+      <p className="text-sm text-foreground/70">
+        Words you added with right-click &gt; Add to dictionary. Click the x
+        next to a word to take it out again.
+      </p>
+      {words === null ? null : words.length === 0 ? (
+        <p className="text-sm text-foreground/70">No words yet.</p>
+      ) : (
+        <div className="flex flex-wrap gap-1.5 max-h-40 overflow-y-auto">
+          {words.map((word) => (
+            <span
+              key={word}
+              className="flex items-center gap-1 rounded-md bg-secondary/50 pl-2 pr-1 py-0.5 text-sm"
+            >
+              {word}
+              <button
+                type="button"
+                className="rounded p-0.5 hover:bg-secondary"
+                title={`Remove "${word}" from the dictionary`}
+                aria-label={`Remove "${word}" from the dictionary`}
+                onClick={() => remove(word)}
+              >
+                <X size={14} />
+              </button>
+            </span>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
 
 function SpellcheckLanguagesRow() {
   const settings = useSettings();
@@ -252,6 +303,7 @@ export default function WorkspaceSettings() {
         </div>
         <hr />
         <SpellcheckLanguagesRow />
+        <CustomDictionaryRow />
         <hr />
         <div className="flex justify-between items-center gap-4">
           <div className="flex flex-col gap-1">

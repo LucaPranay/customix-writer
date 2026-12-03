@@ -40,6 +40,11 @@ import { useAppDispatch, useAppSelector } from "@/features/store/hooks";
 import { cn } from "@/lib/utils";
 import { PageSizeChooser } from "../export/page-size-chooser";
 import { usePinned } from "../layout/always-on-top";
+import {
+  IconFocusWave,
+  useFocusMode,
+  useToggleFocusMode,
+} from "../layout/focus-mode";
 import type { BarMode } from "../layout/use-narrow-window";
 import { goBack, goForward } from "../navigation/navigator";
 import { useNoteById } from "../note/hooks/use-note-by-id";
@@ -57,6 +62,8 @@ function EditorMenuContent({
 }) {
   const compact = mode !== "full";
   const [pinned, setPinned] = usePinned();
+  const focusActive = useFocusMode();
+  const toggleFocus = useToggleFocusMode();
   const tiny = mode === "tiny";
   const historyIndex: number = window.history.state?.idx ?? 0;
   const canGoBack = historyIndex > 0;
@@ -113,6 +120,13 @@ function EditorMenuContent({
           <DropdownMenuSwitchItem checked={pinned} onCheckedChange={setPinned}>
             <IconPin size={18} />
             Always on top
+          </DropdownMenuSwitchItem>
+          <DropdownMenuSwitchItem
+            checked={focusActive}
+            onCheckedChange={toggleFocus}
+          >
+            <IconFocusWave size={18} />
+            Focus mode
           </DropdownMenuSwitchItem>
           {note && (
             <DropdownMenuItem

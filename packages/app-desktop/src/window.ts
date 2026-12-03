@@ -5,6 +5,7 @@ import type {
   NativeContextMenuData,
 } from "@darkwrite/common";
 import type { BrowserWindowConstructorOptions } from "electron";
+import { attachFocusMode } from "./focus-mode";
 import { isDev } from "./lib/dev";
 import metadata from "./metadata.json";
 import { WindowEvent } from "./types/window-events";
@@ -54,6 +55,7 @@ export function constructWindow(
 }
 
 export function setupWindowEvents(window: Electron.BrowserWindow) {
+  attachFocusMode(window);
   window.on("enter-full-screen", () => {
     window.webContents.send(WindowEvent.ENTER_FULLSCREEN);
   });

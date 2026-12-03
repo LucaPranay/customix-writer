@@ -10,13 +10,18 @@ import { cn } from "@/lib/utils";
 
 /** Sends the saved pin and transparency to the window; mounted once. */
 export function WindowSettingsApplier() {
-  const { alwaysOnTop, windowOpacity } = useEditorSettings();
+  const { alwaysOnTop, windowOpacity, focusBlur, focusDim } =
+    useEditorSettings();
   useEffect(() => {
     window.api?.setAlwaysOnTop?.(Boolean(alwaysOnTop));
   }, [alwaysOnTop]);
   useEffect(() => {
     window.api?.setWindowOpacity?.(windowOpacity ?? 100);
   }, [windowOpacity]);
+  // custom: the blur and darkness of the focus mode change live
+  useEffect(() => {
+    window.api?.setFocusLook?.(focusBlur ?? 20, focusDim ?? 40);
+  }, [focusBlur, focusDim]);
   return null;
 }
 

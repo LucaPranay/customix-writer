@@ -22,6 +22,8 @@ Other changes:
 
 - Text zoom: Ctrl +, Ctrl -, Ctrl 0 (reset) and Ctrl with the mouse wheel zoom the note text only, from 50% to 300% in steps of 10%. The sidebar, the top bar, menus and buttons keep their size, which the official Darkwrite does not do (it zooms the whole window). The note title, headings, tables, the six-dots handle and the toggle arrow follow the text. The number pad keys work too. The same zoom is a slider, "Text size (zoom)", with a reset button, in the brush menu above a note. The level is kept after a restart.
 - Add to dictionary: right-click a word with a red underline and choose "Add to dictionary". The word is remembered after a restart and is no longer underlined.
+- Focus mode: a button in the top bar (a square with a wave), Ctrl+Shift+F, or Settings > Appearance blurs and darkens everything on the screen except the Customix window. The blur (0 to 60 px) and the darkness (0 to 90%) are sliders in Settings and change while the mode is on. It is a picture of the screen taken when the mode starts, so what moves behind the window stands still, and the window flickers for a moment while the picture is taken. The mode ends with a click on the blur, when you leave the window (Alt+Tab, the Windows key), or when the window is minimised or closed. It works on every screen.
+- My dictionary: Settings > Workspace lists the words you added with "Add to dictionary", each with an x that takes it out again.
 - Fix for the error "Darkwrite failed to start ... EPERM ... rename '.version'", which could appear right after installing when a virus scanner held the file for a moment. File writes are now retried, and the version marker is not rewritten when it has not changed.
 - Pasting plain text that looks like Markdown turns it into real formatting at the cursor: headings, quotes, bullet, numbered and task lists, tables, code blocks and links. Text that already has formatting, for example copied from a web page, is pasted as before, and Ctrl+Shift+V keeps the Markdown signs visible.
 - Toggle lists (accordions): a title that opens and closes the content under it, also nested. Type `> ` and a space at the start of a line, choose "Toggle list" in the `/` menu, or press Ctrl+Shift+7. The open or closed state is saved in the note. In Markdown a toggle is written as `<details><summary>Title</summary> ... </details>`, which GitHub and Obsidian understand, and it is read back from the same form, including when pasted. A note with toggles does not open correctly in the official Darkwrite, which does not know them. The quote that `> ` used to make now starts with a double quote and a space, as in Notion, and stays in the formatting menu, the `/` menu and Markdown paste.
@@ -88,7 +90,8 @@ Release history of the features above:
 - 1.11.x: Open file on the Home page, tighter toggle spacing, formatting bar wraps in narrow windows.
 - 1.12.x: zoom that changes only the note text (with a slider), the six-dots handle and toggle arrow that follow the text size, a narrow Settings window, links to this repository instead of the official site, Privacy section.
 - 1.12.2: the formatting bar stays above the six-dots handle, and is hidden while it would overlap the open block menu in a narrow window.
-- 1.12.3: "Add to dictionary" in the right-click menu of a misspelled word. The latest version is 1.12.3.
+- 1.12.3: "Add to dictionary" in the right-click menu of a misspelled word.
+- 1.13.0: focus mode (blurred and darkened screen behind the window), and a list of the words in your dictionary with a button to take them out. The latest version is 1.13.0.
 
 Each release on the Releases page has the installer attached.
 

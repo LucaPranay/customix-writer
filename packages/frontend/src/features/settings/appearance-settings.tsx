@@ -1,3 +1,4 @@
+import { FocusModeSettings } from "./focus-settings";
 import FontSettings from "./font-settings";
 import { ThemeChooser } from "./theme-chooser";
 import ThemeModeToggle from "./theme-mode-toggle";
@@ -10,6 +11,7 @@ export default function AppearanceSettings() {
       <ThemeChooser />
       <FontSettings />
       <WindowFrameSettings />
+      <FocusModeSettings />
     </div>
   );
 }

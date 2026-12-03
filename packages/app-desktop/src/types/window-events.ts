@@ -9,6 +9,8 @@ export const WindowEvent = {
   EXIT_FULLSCREEN: "exit-full-screen",
   CONTEXT_MENU: "context-menu",
   FILE_LINK_CREATED: "file-link-created",
+  /** custom: focus mode (blurred screen behind the window) was switched on or off */
+  FOCUS_MODE: "focus-mode",
 } as const;
 
 export const AppMenuEvent = {

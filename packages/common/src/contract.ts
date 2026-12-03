@@ -189,6 +189,14 @@ export type DarkwriteIPCBridge = {
   setAlwaysOnTop: (on: boolean) => NoReturn;
   /** custom: transparency of the whole window, 20 to 100 percent */
   setWindowOpacity: (percent: number) => NoReturn;
+  /** custom: focus mode, a blurred and darkened picture of the screens behind the window */
+  setFocusMode: (on: boolean, blur: number, dim: number) => NoReturn;
+  /** custom: blur in px and darkness in percent of the focus mode picture */
+  setFocusLook: (blur: number, dim: number) => NoReturn;
+  /** custom: the words the user added to the spell check dictionary */
+  listDictionaryWords: () => ApiResult<string[]>;
+  /** custom: takes a word out of the spell check dictionary of the user */
+  removeWordFromDictionary: (word: string) => NoReturn;
   /** custom: adds a word to the spell check dictionary of the user (kept after a restart) */
   addWordToDictionary: (word: string) => NoReturn;
 };
@@ -200,6 +208,8 @@ export interface WindowEvents {
   /** Fired whenever a file link is created in any window, so every
    * window can keep its in-memory file link list in sync. */
   onFileLinkCreated: (callback: (link: FileLinkMetadata) => void) => void;
+  /** custom: fired when focus mode starts or ends (it also ends by itself) */
+  onFocusModeChange: (callback: (on: boolean) => void) => void;
   menu: {
     onCreateNote: (callback: () => void) => void;
   };

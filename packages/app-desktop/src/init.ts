@@ -1,6 +1,7 @@
 import path, { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import {
+  buildDwError,
   type DarkwriteIPCBridge,
   type DarkwriteUserSettings,
   type DwError,
@@ -8,7 +9,7 @@ import {
 } from "@darkwrite/common";
 import { app, BrowserWindow, dialog, protocol, shell } from "electron";
 import log from "electron-log/main.js";
-import { okAsync } from "neverthrow";
+import { okAsync, ResultAsync } from "neverthrow";
 import { embedProtocolHandler } from "@/embed/embed-protocol-handler";
 import { BackupApiBridge } from "./api/backup.electron";
 import { setupCsp } from "./csp";
@@ -16,6 +17,7 @@ import { db, initDatabase, migrateDatabaseOrExit } from "./db";
 import { initDevtools } from "./debug/server";
 import { EmbedAPI } from "./embed/embed.handler";
 import { EmbedService } from "./embed/embed.service";
+import { setFocusLook, setFocusMode } from "./focus-mode";
 import { initI18n, setLanguage } from "./i18n";
 import { setupAPI } from "./ipc/api";
 import { SettingsAPI } from "./ipc/settings.handler";
@@ -165,6 +167,33 @@ export async function init() {
     setWindowOpacity: handler((percent: number) => {
       if (win && Number.isFinite(percent)) {
         win.setOpacity(Math.min(100, Math.max(20, percent)) / 100);
+      }
+      return okAsync();
+    }),
+    // custom: focus mode (see focus-mode.ts)
+    setFocusMode: handler((on: boolean, blur: number, dim: number) => {
+      setFocusLook(blur, dim);
+      // runs on its own: the picture takes a moment, the page is told when it is on
+      if (win) void setFocusMode(win, Boolean(on));
+      return okAsync();
+    }),
+    setFocusLook: handler((blur: number, dim: number) => {
+      setFocusLook(blur, dim);
+      return okAsync();
+    }),
+    // custom: the words of the user dictionary, and taking one out again
+    listDictionaryWords: handler(() =>
+      ResultAsync.fromPromise(
+        win
+          ? win.webContents.session.listWordsInSpellCheckerDictionary()
+          : Promise.resolve([] as string[]),
+        (e) => buildDwError("Could not read the dictionary.", String(e)),
+      ),
+    ),
+    removeWordFromDictionary: handler((word: string) => {
+      const clean = typeof word === "string" ? word.trim() : "";
+      if (win && clean) {
+        win.webContents.session.removeWordFromSpellCheckerDictionary(clean);
       }
       return okAsync();
     }),

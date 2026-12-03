@@ -47,6 +47,10 @@ export const DEFAULT_EDITOR_SETTINGS = {
   alwaysOnTop: false as boolean,
   /** custom: transparency of the whole window, 20 to 100 percent (100 = solid) */
   windowOpacity: 100 as number,
+  /** custom: focus mode: blur of the screen behind the window, in px */
+  focusBlur: 20 as number,
+  /** custom: focus mode: how dark the screen behind the window is, in percent */
+  focusDim: 40 as number,
 };
 
 export const DEFAULT_CLIENT_SETTINGS = {

@@ -16,7 +16,7 @@ import {
   useTextZoom,
 } from "./text-zoom";
 
-function SliderRow(props: {
+export function SliderRow(props: {
   id: string;
   label: ReactNode;
   value: number;

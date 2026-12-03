@@ -189,6 +189,8 @@ export type DarkwriteIPCBridge = {
   setAlwaysOnTop: (on: boolean) => NoReturn;
   /** custom: transparency of the whole window, 20 to 100 percent */
   setWindowOpacity: (percent: number) => NoReturn;
+  /** custom: adds a word to the spell check dictionary of the user (kept after a restart) */
+  addWordToDictionary: (word: string) => NoReturn;
 };
 
 export interface WindowEvents {

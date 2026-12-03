@@ -827,6 +827,9 @@ msgstr "Paste without formatting"
 msgid "ui.contextmenu.fixSpelling"
 msgstr "Fix spelling"
 
+msgid "ui.contextmenu.addToDictionary"
+msgstr "Add to dictionary"
+
 msgid "ui.showInFolder"
 msgstr "Reval in file manager"
 

@@ -168,6 +168,13 @@ export async function init() {
       }
       return okAsync();
     }),
+    // custom: "Add to dictionary" in the right-click menu of a misspelled word
+    addWordToDictionary: handler((word: string) => {
+      const clean = typeof word === "string" ? word.trim() : "";
+      if (win && clean)
+        win.webContents.session.addWordToSpellCheckerDictionary(clean);
+      return okAsync();
+    }),
     setMinWindowWidth: handler((width: number) => {
       if (win && Number.isFinite(width)) {
         const [, minHeight] = win.getMinimumSize();

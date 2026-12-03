@@ -102,6 +102,7 @@ export function setupWindowEvents(window: Electron.BrowserWindow) {
       x: params.x,
       y: params.y,
       spellingSuggestions: params.dictionarySuggestions,
+      misspelledWord: params.misspelledWord,
     };
 
     window.webContents.send(WindowEvent.CONTEXT_MENU, data);

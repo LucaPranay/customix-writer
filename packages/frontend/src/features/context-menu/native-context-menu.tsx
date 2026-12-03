@@ -1,5 +1,5 @@
 import type { ContextMenuEditActions } from "@darkwrite/common";
-import { SpellCheck } from "lucide-react";
+import { BookPlus, SpellCheck } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import {
   ContextMenu,
@@ -21,9 +21,15 @@ export function NativeContextMenuProvider() {
 type SpellingOptionsProps = {
   suggestions: string[];
   callback: (suggestion: string) => void;
+  /** custom: the misspelled word, for "Add to dictionary" */
+  misspelledWord?: string;
 };
 
-function SpellingOptions({ suggestions, callback }: SpellingOptionsProps) {
+function SpellingOptions({
+  suggestions,
+  callback,
+  misspelledWord,
+}: SpellingOptionsProps) {
   const { t } = useTranslation("translation", { keyPrefix: "ui.contextmenu" });
 
   return (
@@ -37,6 +43,14 @@ function SpellingOptions({ suggestions, callback }: SpellingOptionsProps) {
           {suggestion}
         </ContextMenuItem>
       ))}
+      {misspelledWord ? (
+        <ContextMenuItem
+          onSelect={() => window.api?.addWordToDictionary?.(misspelledWord)}
+        >
+          <BookPlus size={16} />
+          {t("addToDictionary")}
+        </ContextMenuItem>
+      ) : null}
     </>
   );
 }
@@ -95,11 +109,12 @@ export function NativeContextMenu() {
         ref={triggerRef}
       />
       <ContextMenuContent className="empty:hidden">
-        {menuData?.spellingSuggestions?.length ? (
+        {menuData?.spellingSuggestions?.length || menuData?.misspelledWord ? (
           <>
             <SpellingOptions
-              suggestions={menuData.spellingSuggestions}
+              suggestions={menuData.spellingSuggestions ?? []}
               callback={changeSpelling}
+              misspelledWord={menuData.misspelledWord}
             />
             <ContextMenuSeparator />
           </>

@@ -11,6 +11,8 @@ export const WindowEvent = {
   FILE_LINK_CREATED: "file-link-created",
   /** custom: focus mode (blurred screen behind the window) was switched on or off */
   FOCUS_MODE: "focus-mode",
+  /** custom: a .md file is waiting to be shown (opened from Windows) */
+  EXTERNAL_FILE: "external-file",
 } as const;
 
 export const AppMenuEvent = {

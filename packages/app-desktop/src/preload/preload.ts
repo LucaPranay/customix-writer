@@ -65,6 +65,8 @@ const events: WindowEvents = {
     ipcRenderer.on(WindowEvent.FILE_LINK_CREATED, (_, link) => callback(link)),
   onFocusModeChange: (callback: (on: boolean) => void) =>
     ipcRenderer.on(WindowEvent.FOCUS_MODE, (_, on) => callback(Boolean(on))),
+  onExternalFile: (callback: () => void) =>
+    ipcRenderer.on(WindowEvent.EXTERNAL_FILE, () => callback()),
   menu: {
     onCreateNote: (callback: () => void) =>
       ipcRenderer.on(AppMenuEvent.CREATE_NEW_NOTE, () => callback()),

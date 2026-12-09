@@ -3,6 +3,7 @@ import {
   IconArrowLeft,
   IconArrowRight,
   IconBook,
+  IconDeviceFloppy,
   IconKeyboard,
   IconLayoutSidebar,
   IconMarkdown,
@@ -40,6 +41,7 @@ import { useLocalStore } from "@/context/local-state";
 import { useAppDispatch, useAppSelector } from "@/features/store/hooks";
 import { cn } from "@/lib/utils";
 import { PageSizeChooser } from "../export/page-size-chooser";
+import { useNoteSource, useSaveNoteAs } from "../external-file/actions";
 import { openShortcuts } from "../help/shortcuts";
 import { usePinned } from "../layout/always-on-top";
 import {
@@ -80,6 +82,8 @@ function EditorMenuContent({
   const { actions, isTrashed, wordCount, canUndo, canRedo } =
     useEditorMenu(noteId);
   const { t } = useTranslation();
+  const source = useNoteSource(noteId);
+  const saveAs = useSaveNoteAs(noteId);
 
   return (
     <DropdownMenuContent className="mr-2 top-highlight bg-view-2/85">
@@ -194,6 +198,13 @@ function EditorMenuContent({
         <Upload size={18} />
         {t("editor.menu.import")}
       </DropdownMenuItem>
+      {/* custom: only for a note copied from a .md file */}
+      {source && (
+        <DropdownMenuItem onSelect={() => saveAs(source)}>
+          <IconDeviceFloppy size={18} />
+          Save As (.md file)
+        </DropdownMenuItem>
+      )}
       <DropdownMenuSeparator />
       <DropdownMenuItem
         disabled={!editable || !canUndo}

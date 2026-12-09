@@ -12,6 +12,7 @@ import { AppMenuHandler } from "../app-menu/app-menu-handler";
 import { NativeContextMenuProvider } from "../context-menu/native-context-menu";
 import { EditorCenterView } from "../editor/components/center-view";
 import { EditorContext } from "../editor/store/editor-context";
+import { ExternalFileListener } from "../external-file/external-file-listener";
 import ShortcutsDialog from "../help/shortcuts-dialog";
 import NavigationHelper from "../navigation/navigation-helper";
 import MoveNoteDialog from "../note/components/move-note-dialog";
@@ -45,6 +46,8 @@ export function Layout() {
           <NativeContextMenuProvider />
           <AppMenuHandler />
           <NavigationHelper />
+          {/* custom: shows a .md file opened from Windows */}
+          <ExternalFileListener />
           <WindowSettingsApplier />
           <Sidebar></Sidebar>
           <SidebarResizeHandle />

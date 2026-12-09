@@ -3,6 +3,7 @@ import { HashRouter, Route, Routes } from "react-router-dom";
 import { Layout } from "@/features/layout";
 import { EditorErrorBoundary } from "./features/editor/components/editor-error-boundary";
 import { EditorViewRouteHandler } from "./features/editor/editor-view";
+import ExternalFileView from "./features/external-file/external-file-view";
 import HomePage from "./features/home/home-page";
 import type { AppStore } from "./features/store/redux";
 import { noteLoader } from "./lib/note-loader";
@@ -25,6 +26,15 @@ function App({ store }: { store: AppStore }) {
                 }
               ></Route>
               <Route path="settings" element={<></>}></Route>
+              {/* custom: a .md file opened from Windows, read only */}
+              <Route
+                path="file"
+                element={
+                  <EditorErrorBoundary>
+                    <ExternalFileView />
+                  </EditorErrorBoundary>
+                }
+              ></Route>
             </Route>
           </Routes>
         </HashRouter>

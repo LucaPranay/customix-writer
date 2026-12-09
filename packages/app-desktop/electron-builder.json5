@@ -47,6 +47,8 @@
     perMachine: false,
     allowToChangeInstallationDirectory: true,
     deleteAppDataOnUninstall: false,
+    // custom: adds "Open with" for .md files without taking over the default
+    include: "resources/installer.nsh",
   },
   linux: {
     target: ["AppImage", "deb"],

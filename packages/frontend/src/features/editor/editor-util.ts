@@ -1,6 +1,6 @@
-import { MarkdownConverter } from "@darkwrite/common";
 import type { Editor } from "@tiptap/core";
 import { useCurrentEditor } from "@tiptap/react";
+import { frontmatterBlock, splitFrontmatter } from "../export/frontmatter";
 import { UtilityNodes } from "./node-types";
 import type { FormattingState } from "./store/editor-slice";
 import {
@@ -141,24 +141,23 @@ export default function EditorUtil(editor: Editor) {
       return editor.storage.characterCount.characters();
     },
     insertMarkdown(markdown: string) {
-      // custom: a file with toggle lists (<details>) is read with the editor's
-      // own Markdown reader, which understands them; other files keep the
-      // converter that was used before
-      if (/^<details[\s>]/im.test(markdown)) {
-        editor
-          .chain()
-          .focus()
-          .insertContentAt(editor.state.doc.content.size, markdown, {
-            contentType: "markdown",
-          })
-          .run();
-        return;
-      }
-      const html = MarkdownConverter.convertMarkdownToHTML(markdown);
+      // custom: the editor's own Markdown reader (it understands tables,
+      // checkboxes and toggle lists), the same as for a file opened from Windows
+      const { frontmatter, body } = splitFrontmatter(markdown);
+      const parsed = editor.markdown?.parse(body).content ?? [];
+      const end = editor.state.doc.content.size;
+      const empty = editor.isEmpty;
+      // an empty note is filled from the top, so the --- block stays first and
+      // is saved as one again; further down it is an ordinary code block
+      const block = frontmatter === null ? [] : [frontmatterBlock(frontmatter)];
+      if (block[0] && !empty) block[0].attrs = { language: "yaml" };
       editor
         .chain()
         .focus()
-        .insertContentAt(editor.state.doc.content.size, html)
+        .insertContentAt(empty ? { from: 0, to: end } : end, [
+          ...block,
+          ...parsed,
+        ])
         .run();
     },
 

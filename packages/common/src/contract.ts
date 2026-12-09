@@ -171,7 +171,34 @@ export interface DesktopEmbedAPI {
   download: (id: string) => NoReturn;
 }
 
+/** custom: a .md file handed to the program by Windows ("Open with") */
+export type ExternalFile = {
+  path: string;
+  /** file name without the extension */
+  name: string;
+  content: string;
+  /** the note already made from exactly this content, if there is one */
+  copyNoteId: string | null;
+};
+
+/** custom: the .md file a note was copied from */
+export type ExternalSource = { path: string; crlf: boolean };
+
+export interface IExternalFileAPI {
+  /** the file waiting to be shown, if any; it is handed out only once */
+  takePending: () => ApiResult<ExternalFile | null>;
+  rememberCopy: (path: string, content: string, noteId: string) => NoReturn;
+  getSource: (noteId: string) => ApiResult<ExternalSource | null>;
+  /** asks where to save; the suggested name never is the original one */
+  saveAs: (
+    content: string,
+    sourcePath: string,
+  ) => ApiResult<string | undefined>;
+}
+
 export type DarkwriteIPCBridge = {
+  /** custom: opening .md files from Windows */
+  externalFile: IExternalFileAPI;
   note: INoteAPI;
   workspace: IWorkspaceAPI;
   embed: DesktopEmbedAPI;
@@ -210,6 +237,8 @@ export interface WindowEvents {
   onFileLinkCreated: (callback: (link: FileLinkMetadata) => void) => void;
   /** custom: fired when focus mode starts or ends (it also ends by itself) */
   onFocusModeChange: (callback: (on: boolean) => void) => void;
+  /** custom: a .md file was opened while the program was already running */
+  onExternalFile: (callback: () => void) => void;
   menu: {
     onCreateNote: (callback: () => void) => void;
     /** custom: Help > Keyboard shortcuts */

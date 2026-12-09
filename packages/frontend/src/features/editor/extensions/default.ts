@@ -1,3 +1,8 @@
+import {
+  Extension,
+  type MarkdownParseHelpers,
+  type MarkdownToken,
+} from "@tiptap/core";
 import CodeBlockLowlight from "@tiptap/extension-code-block-lowlight";
 import Highlight from "@tiptap/extension-highlight";
 import HorizontalRule from "@tiptap/extension-horizontal-rule";
@@ -31,7 +36,47 @@ export const DefaultMarkdownOptions = {
 
 const markdown = Markdown.configure(DefaultMarkdownOptions);
 
-export const starterKit = StarterKit.configure({
+// custom: a backslash before a sign (as in C:\folder\.hidden) was dropped
+// together with the sign; both are kept as they are written
+const markdownEscape = Extension.create({
+  name: "markdownEscape",
+  markdownTokenName: "escape",
+  parseMarkdown: (token) => ({ type: "text", text: token.raw ?? "" }),
+});
+
+// custom: the numbered list's own Markdown reader cut the first letters off a
+// continued line; it is switched off and the standard reader does the job
+const StarterKitStandardLists = StarterKit.extend({
+  addExtensions() {
+    return (this.parent?.() ?? []).map((extension) =>
+      extension.name === "orderedList"
+        ? extension.extend({
+            // read like a bulleted list, so bold and `code` inside it work
+            parseMarkdown: (
+              token: MarkdownToken,
+              helpers: MarkdownParseHelpers,
+            ) => {
+              if (token.type !== "list" || !token.ordered) return [];
+              const start = Number(token.start) || 1;
+              return {
+                type: "orderedList",
+                attrs: start === 1 ? undefined : { start },
+                content: helpers.parseChildren(token.items ?? []),
+              };
+            },
+            markdownTokenizer: {
+              name: "orderedList",
+              level: "block",
+              start: () => -1,
+              tokenize: () => undefined,
+            },
+          })
+        : extension,
+    );
+  },
+});
+
+export const starterKit = StarterKitStandardLists.configure({
   bulletList: {
     HTMLAttributes: {
       class: cn("list-disc list-outside leading-3 -mt-2"),
@@ -164,6 +209,7 @@ export const DefaultEditorExtensions = [
   fileLink,
   ...TableExtensions,
   markdown,
+  markdownEscape,
   MarkdownPaste,
   ...ToggleExtensions,
   NotionShortcuts,

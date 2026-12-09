@@ -146,8 +146,20 @@ export const DarkwriteImageView = (props: DarkwriteImageViewProps) => {
           (menuOpen || props.selected) && "bg-primary/20 rounded-sm",
         )}
       >
-        {embedId == null || source === "" ? (
-          <span className="opacity-50">Loading image...</span>
+        {embedId == null && props.node.attrs.src?.startsWith("data:image/") ? (
+          // custom: a picture written inside the .md file itself
+          <img
+            className="h-auto p-0 my-0!"
+            src={props.node.attrs.src}
+            alt={props.node.attrs.alt ?? ""}
+          />
+        ) : embedId == null || source === "" ? (
+          <span className="opacity-50 break-all">
+            {/* custom: a picture named in a .md file is not loaded; say so */}
+            {embedId == null && props.node.attrs.src
+              ? `Picture not shown: ${props.node.attrs.src}`
+              : "Loading image..."}
+          </span>
         ) : (
           <ContextMenu onOpenChange={setMenuOpen}>
             <ContextMenuTrigger asChild className="h-fit">

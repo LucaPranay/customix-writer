@@ -34,6 +34,8 @@ export class DarkwriteAPIClient {
   static backup: typeof window.api.backup;
   static fileLink: IFileLinkAPI;
   static checkUpdate: CheckUpdateFn;
+  /** custom: opening .md files from Windows */
+  static externalFile: typeof window.api.externalFile;
 
   static initialize() {
     const api = resultHydrationMiddleware(window.api);
@@ -47,5 +49,6 @@ export class DarkwriteAPIClient {
     DarkwriteAPIClient.backup = api.backup;
     DarkwriteAPIClient.fileLink = api.fileLink;
     DarkwriteAPIClient.checkUpdate = api.checkUpdate;
+    DarkwriteAPIClient.externalFile = api.externalFile;
   }
 }

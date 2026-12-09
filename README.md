@@ -38,6 +38,7 @@ Other changes:
 - Cover picture: a "Reposition" button on the cover lets you drag the picture up or down; the position is saved per note as a percentage, so it keeps its place when the window width changes.
 - Text alignment: the block menu (click the six dots) has left, centre, right and justify buttons for text lines and headings. The alignment is saved in the note, but plain Markdown has no alignment, so an exported .md file or a copy of the text loses it.
 - Open file on the Home page: opens a Markdown, HTML or Darkwrite JSON file as a new note.
+- Markdown files from Windows: Customix Writer appears under "Open with" for `.md` and `.markdown` files (the default program is not changed). The file is shown read only; nothing is saved and the file is not touched. The book button in the top bar makes a copy as a note, named after the file; opening the same unchanged file again leads to that copy. "Save As (.md file)" writes Markdown outside the program and suggests a new name, so the original is not overwritten by accident. The block between `---` lines at the top of a file is kept as written. Saving back may re-align tables, add or remove blank lines, indent lists inside lists by 4 spaces, move a continued line of a numbered item to the start of the line, write `_italic_` as `*italic*` and write codes such as `&gt;` as the sign itself. Long lines with unusual combinations of underscores or double backticks can come out changed, so keep the original. Colours and alignment cannot be written in Markdown. Pictures added in the program are saved inside the file; pictures that a file only names by address are not displayed yet.
 - Toggle lists: the arrow sits right next to the six dots and the title is closer to it; spacing above, below and between title and content is tighter. The formatting bar wraps into two rows in a narrow window.
 - Notion-style shortcuts, see the next section. Ctrl+Enter checks a to-do, opens or closes a toggle, and does nothing on other blocks.
 - Narrow windows: the window cannot be made narrower than its top bar needs, and the limit is smaller when the left sidebar is closed. In a narrow top bar the Reader mode and favourite buttons move into the three-line menu, so nothing runs under the Windows window buttons.
@@ -96,7 +97,8 @@ Release history of the features above:
 - 1.13.1 and 1.13.2: the focus mode icon, a square with one even sine wave on the diagonal.
 - 1.13.4: after a click on the six-dots handle the formatting bar fades in once instead of twice, and low on the screen the block menu opens above the formatting bar instead of hiding it.
 - 1.13.5: the real cause of the formatting bar being drawn twice after a click on the six-dots handle: the handle code registered itself again on every click and rebuilt the bar. The bar now appears once and smoothly, and the block menu knows from the start whether it opens above or below the line.
-- 1.14.0: the Keyboard shortcuts window (F1) and the shortcut hints in the block menu. The latest version is 1.14.0.
+- 1.14.0: the Keyboard shortcuts window (F1) and the shortcut hints in the block menu.
+- 1.15.0: opening Markdown files from Windows ("Open with"), read only until you edit a copy, and Save As. Better Markdown reading and writing: tables, checkboxes, pictures, backslashes and lists inside numbered lists are kept. The latest version is 1.15.0.
 
 Each release on the Releases page has the installer attached.
 

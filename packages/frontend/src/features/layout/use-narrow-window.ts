@@ -41,7 +41,8 @@ export function useBarMode(ref: RefObject<HTMLElement | null>) {
   return mode;
 }
 
-export function useMinimumWindowWidth() {
+/** @param extraTiny more room the top bar needs when the sidebar is closed */
+export function useMinimumWindowWidth(extraTiny = 0) {
   const isSidebarCollapsed = useLocalStore((s) => s.isSidebarCollapsed);
   const sidebarWidth = useLocalStore((s) => s.sidebarWidth);
   useEffect(() => {
@@ -58,7 +59,9 @@ export function useMinimumWindowWidth() {
       ? Math.max(0, window.innerWidth - overlay.getTitlebarAreaRect().right)
       : 0;
     const sidebar = isSidebarCollapsed ? 0 : sidebarWidth + 1;
-    const bar = isSidebarCollapsed ? MINIMUM_BAR_WIDTH_TINY : MINIMUM_BAR_WIDTH;
+    const bar = isSidebarCollapsed
+      ? MINIMUM_BAR_WIDTH_TINY + extraTiny
+      : MINIMUM_BAR_WIDTH;
     window.api?.setMinWindowWidth?.(Math.round(windowButtons + sidebar + bar));
-  }, [isSidebarCollapsed, sidebarWidth]);
+  }, [isSidebarCollapsed, sidebarWidth, extraTiny]);
 }

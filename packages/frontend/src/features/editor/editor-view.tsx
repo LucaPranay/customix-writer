@@ -72,7 +72,7 @@ export function EditorViewport({
 }
 
 /** custom: publishes the page margin and paragraph spacing settings as CSS variables */
-function usePageSpacingVariables(noteId: string) {
+export function usePageSpacingVariables(noteId: string) {
   const { paragraphSpacing, lineSpacing, characterSpacing } =
     useEditorSettings();
   const fillWidth = useAppSelector(

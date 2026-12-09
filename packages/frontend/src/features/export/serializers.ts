@@ -10,6 +10,12 @@ import {
   ImageExtension,
 } from "@/features/editor/extensions";
 import { Block, type EditorContent } from "@/features/editor/types";
+import {
+  FRONTMATTER_LANGUAGE,
+  frontmatterBlock,
+  splitFrontmatter,
+  tidyMarkdown,
+} from "./frontmatter";
 
 const defaultExtensions = [
   ...DefaultEditorExtensions,
@@ -62,14 +68,49 @@ export const generateHTML = (content: EditorContent) => {
   return tiptapHTML(safeDocument(content), defaultExtensions);
 };
 
-export const generateMarkdown = (note: Note, content: EditorContent) => {
-  const markdownSerializer = new MarkdownManager({
-    extensions: defaultExtensions,
-    ...DefaultMarkdownOptions,
-  });
-  const mdBody = markdownSerializer.serialize(safeDocument(content));
+// custom: one reader and one writer for the whole session; each new one adds
+// its rules once more to the shared Markdown library, which grows slower
+const managers = new Map<number, MarkdownManager>();
+const markdownManager = (size = DefaultMarkdownOptions.indentation.size) => {
+  let manager = managers.get(size);
+  if (!manager) {
+    manager = new MarkdownManager({
+      extensions: defaultExtensions,
+      indentation: { style: "space", size },
+    });
+    managers.set(size, manager);
+  }
+  return manager;
+};
 
-  const mdFrontmatter =
+/** custom: reads a Markdown file into editor content */
+export const markdownToDocument = (markdown: string): EditorContent => {
+  const { frontmatter, body } = splitFrontmatter(markdown);
+  const doc = markdownManager().parse(body) as EditorContent;
+  if (frontmatter === null) return safeDocument(doc);
+  return {
+    type: "doc",
+    content: [frontmatterBlock(frontmatter), ...(doc.content ?? [])],
+  };
+};
+
+export const generateMarkdown = (note: Note, content: EditorContent) => {
+  const doc = safeDocument(content);
+  // the --- block goes back to the top, also if something was typed above it
+  const ownBlock = doc.content?.find(
+    (node) =>
+      node.type === Block.CodeBlock &&
+      node.attrs?.language === FRONTMATTER_LANGUAGE,
+  );
+  const kept = ownBlock
+    ? (ownBlock.content?.map((c) => c.text ?? "").join("") ?? "")
+    : null;
+  if (ownBlock) doc.content = doc.content?.filter((node) => node !== ownBlock);
+
+  // 4 spaces: with 2, a list inside a numbered list is no longer inside it
+  const mdBody = tidyMarkdown(markdownManager(4).serialize(doc));
+
+  const mdProperties =
     note.propertyOrder.length > 0
       ? MarkdownConverter.propertiesToFrontmatter(
           note.properties,
@@ -77,5 +118,10 @@ export const generateMarkdown = (note: Note, content: EditorContent) => {
         )
       : "";
 
-  return mdFrontmatter + mdBody;
+  if (kept === null) return mdProperties + mdBody;
+
+  // properties added in the program go at the end of the kept block
+  const added = mdProperties.replace(/^---\n/, "").replace(/---\n$/, "");
+  const block = [kept, added.trimEnd()].filter(Boolean).join("\n");
+  return `---\n${block}\n---\n\n${mdBody}`;
 };

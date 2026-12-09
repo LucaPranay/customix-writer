@@ -17,6 +17,7 @@ import { db, initDatabase, migrateDatabaseOrExit } from "./db";
 import { initDevtools } from "./debug/server";
 import { EmbedAPI } from "./embed/embed.handler";
 import { EmbedService } from "./embed/embed.service";
+import { ExternalFileAPI } from "./external-file/external-file.handler";
 import { setFocusLook, setFocusMode } from "./focus-mode";
 import { initI18n, setLanguage } from "./i18n";
 import { setupAPI } from "./ipc/api";
@@ -138,6 +139,8 @@ export async function init() {
   const noteService = NoteService(db, documentService);
 
   const apiBridge: HandlerImplements<DarkwriteIPCBridge> = {
+    // custom: opening .md files from Windows
+    externalFile: ExternalFileAPI(join(Paths.DATA_DIR, "external-files.json")),
     theme: ThemeAPI(themeService),
     desktop: DesktopApiBridge,
     fileLink: FileLinkAPI(fileLinkService),

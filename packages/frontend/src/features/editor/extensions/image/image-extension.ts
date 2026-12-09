@@ -11,6 +11,20 @@ import { DarkwriteImageView } from "./image-view";
 export const ImageExtension = (config: ImageExtensionConfig) =>
   Image.extend({
     name: Block.Image,
+    // custom: ![name](address) of a Markdown file becomes this picture node;
+    // without this the picture was turned into plain text and lost
+    markdownTokenName: "image",
+    parseMarkdown: (token, helpers) =>
+      helpers.createNode(Block.Image, {
+        src: token.href,
+        alt: token.text,
+        title: token.title,
+      }),
+    renderMarkdown: (node) => {
+      const { src, alt, title } = node.attrs ?? {};
+      const name = title ? ` "${title}"` : "";
+      return `![${alt ?? ""}](${src ?? ""}${name})`;
+    },
     addAttributes() {
       return { ...this.parent?.(), ...ImageAttributes };
     },

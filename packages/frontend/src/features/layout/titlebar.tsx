@@ -1,9 +1,12 @@
 import { IconLayoutSidebar } from "@tabler/icons-react";
 import { useRef } from "react";
 import { useTranslation } from "react-i18next";
+import { useLocation } from "react-router-dom";
 import { HeaderbarButton } from "@/components/headerbar-button";
 import { TextTooltip } from "@/components/ui/tooltip";
 import { useLocalStore } from "@/context/local-state";
+import { EXTERNAL_FILE_ROUTE } from "@/features/external-file/store";
+import { ExternalFileToolbar } from "@/features/external-file/toolbar";
 import { useNoteFromURL } from "@/features/note/hooks/use-note-from-url";
 import { cn } from "@/lib/utils";
 import { useLayoutStore } from "./layout-store";
@@ -23,11 +26,13 @@ export function Titlebar() {
     useLocalStore.setState({ isSidebarCollapsed: false });
   };
   const noteId = useNoteFromURL();
+  const { pathname } = useLocation();
   // custom: narrow window handling
   const barRef = useRef<HTMLDivElement>(null);
   const barMode = useBarMode(barRef);
   const tiny = barMode === "tiny";
-  useMinimumWindowWidth();
+  // the screen of a .md file keeps the sidebar button next to its two buttons
+  useMinimumWindowWidth(pathname === EXTERNAL_FILE_ROUTE ? 12 : 0);
   const overlayStyle = wco.visible
     ? {
         width: isSidebarCollapsed ? wco.right : wco.right - (sidebarWidth + 1),
@@ -64,6 +69,8 @@ export function Titlebar() {
       {!tiny && (noteId ? <NoteDropdown id={noteId} /> : <PageTitle />)}
       <div className="grow"></div>
       {noteId && <Toolbar noteId={noteId} mode={barMode} />}
+      {/* custom: read/write switch and Save As for a .md file */}
+      {pathname === EXTERNAL_FILE_ROUTE && <ExternalFileToolbar />}
     </div>
   );
 }

@@ -1,21 +1,17 @@
-// custom: what can be done with a .md file: edit a copy of it, save Markdown
-// outside the program
+// custom: what can be done with a .md file: edit a copy of it, write the file
+// somewhere else, and learn how the original is doing
 import type { ExternalSource } from "@darkwrite/common";
 import { useEffect, useRef, useState } from "react";
 import { DarkwriteAPIClient } from "@/api/api-client";
-import { ensureNoteContent } from "@/features/editor/store/editor.thunk";
 import { useEditorActions } from "@/features/editor/store/editor-actions";
-import {
-  generateMarkdown,
-  hydrateImages,
-  markdownToDocument,
-} from "@/features/export/serializers";
+import { showExportToast } from "@/features/export/export-toast";
+import { markdownToDocument } from "@/features/export/serializers";
 import { navigateToNote } from "@/features/navigation/navigator";
 import { createNote } from "@/features/note/store/note.thunk";
 import { selectNoteById } from "@/features/note/store/note-selectors";
 import notify from "@/features/notifications/notify";
 import { useAppDispatch, useAppStore } from "@/features/store/hooks";
-import { useExternalFile } from "./store";
+import { EXTERNAL_FILE_ROUTE, useExternalFile } from "./store";
 
 /** Switches from reading the file to writing in a note made from it. */
 export function useEditCopy() {
@@ -66,6 +62,7 @@ export function useEditCopy() {
         noteId,
       );
       useExternalFile.setState({ file: { ...file, copyNoteId: noteId } });
+      useExternalFile.getState().addCopy(noteId);
     }
 
     setEditable(true);
@@ -83,22 +80,34 @@ export function useEditCopy() {
   };
 }
 
-async function saveOutside(content: string, sourcePath: string) {
-  const saved = await DarkwriteAPIClient.externalFile.saveAs(
-    content,
-    sourcePath,
-  );
-  if (saved.isErr()) notify.error("Could not save the file.");
-  else if (saved.value) notify.success(`Saved: ${saved.value}`);
-}
-
-/** Save As while reading: the file exactly as it is. */
-export function saveShownFile() {
+/** Writes the file shown read only to another place, exactly as it is. */
+export async function exportShownFile() {
   const file = useExternalFile.getState().file;
-  if (file) saveOutside(file.content, file.path);
+  if (!file) return;
+  const saved = await DarkwriteAPIClient.externalFile.saveAs(
+    file.content,
+    file.path,
+  );
+  if (saved.isErr()) notify.error("Could not write the file.");
+  else if (saved.value) showExportToast(saved.value);
 }
 
-/** The .md file this note was copied from, if it was. */
+/** Opens the file again by its path, read only, as it is now. */
+export async function openFileAgain(
+  path: string,
+  navigate: (to: string) => void,
+) {
+  const read = await DarkwriteAPIClient.externalFile.read(path);
+  if (read.isErr()) {
+    notify.error("Could not open the file.");
+    return false;
+  }
+  useExternalFile.getState().setFile(read.value);
+  navigate(EXTERNAL_FILE_ROUTE);
+  return true;
+}
+
+/** The .md file this note was copied from, if it was, and how it is today. */
 export function useNoteSource(noteId: string) {
   const [source, setSource] = useState<ExternalSource | null>(null);
   useEffect(() => {
@@ -112,26 +121,4 @@ export function useNoteSource(noteId: string) {
     };
   }, [noteId]);
   return source;
-}
-
-/** Save As for a note: its present content as a Markdown file. */
-export function useSaveNoteAs(noteId: string) {
-  const dispatch = useAppDispatch();
-  const store = useAppStore();
-  return async (source: ExternalSource) => {
-    const note = selectNoteById(store.getState(), noteId);
-    if (!note) return;
-    const content =
-      store.getState().editor.docs[noteId]?.contents ??
-      (await dispatch(ensureNoteContent(noteId)).unwrapOr(null))?.contents;
-    if (!content) {
-      notify.error("Could not save the file.");
-      return;
-    }
-    // pictures added in the program travel inside the file
-    const withPictures = (await hydrateImages(content)) ?? content;
-    let markdown = `${generateMarkdown(note, withPictures).trimEnd()}\n`;
-    if (source.crlf) markdown = markdown.replace(/\n/g, "\r\n");
-    await saveOutside(markdown, source.path);
-  };
 }

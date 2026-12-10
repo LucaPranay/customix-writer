@@ -17,6 +17,7 @@ import {
 } from "@/features/editor/extensions";
 import { TextDirection } from "@/features/editor/types";
 import { markdownToDocument } from "@/features/export/serializers";
+import { ShowFileLink } from "./file-notice";
 import { useExternalFile } from "./store";
 import "@/features/editor/css/editor.css";
 import "@/features/editor/css/lists.css";
@@ -66,9 +67,13 @@ function ReadOnlyDocument({ file }: { file: ExternalFile }) {
             <h1 className="text-4xl font-bold font-title break-words">
               {file.name}
             </h1>
-            <p className="text-sm opacity-60 break-all">
-              Read only · {file.path}
+            <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm select-none">
+              <span className="opacity-70">
+                File on your computer · read only · nothing is changed
+              </span>
+              <ShowFileLink path={file.path} />
             </p>
+            <p className="text-xs opacity-50 break-all">{file.path}</p>
           </div>
           <Tiptap editor={editor}>
             <Tiptap.Content />

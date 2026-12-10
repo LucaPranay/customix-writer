@@ -1,7 +1,7 @@
 import EditorMenu from "../editor/editor-menu";
 import ReaderModeToggle from "../editor/reader-mode-toggle";
 import StylePopover from "../editor/style-popover";
-import { SaveNoteAsButton } from "../external-file/toolbar";
+import { ExportNoteButton } from "../external-file/toolbar";
 import AlwaysOnTopToggle from "./always-on-top";
 import FavoriteToggle from "./favorite-toggle";
 import FocusModeToggle from "./focus-mode";
@@ -19,7 +19,7 @@ export default function Toolbar({
     <div className="flex gap-1">
       {mode === "full" && <ReaderModeToggle />}
       {/* custom: only for a note copied from a .md file */}
-      {mode === "full" && <SaveNoteAsButton noteId={noteId} />}
+      {mode === "full" && <ExportNoteButton noteId={noteId} />}
       {mode === "full" && <FavoriteToggle id={noteId} />}
       {mode === "full" && <AlwaysOnTopToggle />}
       {mode === "full" && <FocusModeToggle />}

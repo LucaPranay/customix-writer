@@ -1,4 +1,5 @@
-// custom: shows the file Windows handed to the program, at start or later
+// custom: shows the file Windows handed to the program, at start or later, and
+// learns which notes were copied from a .md file
 import { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { DarkwriteAPIClient } from "@/api/api-client";
@@ -15,6 +16,9 @@ export function ExternalFileListener() {
       navigate(EXTERNAL_FILE_ROUTE);
     };
     load();
+    DarkwriteAPIClient.externalFile.listSources().map((ids) => {
+      useExternalFile.getState().setCopies(ids);
+    });
     return onExternalFile(load);
   }, [navigate]);
 

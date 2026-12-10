@@ -1,17 +1,17 @@
 import type { PageSize, ThemeSettings } from "@darkwrite/common";
-import { dwErrAsync, FontStyle } from "@darkwrite/common";
+import { buildDwError, dwErrAsync, FontStyle } from "@darkwrite/common";
 import { ResultAsync } from "neverthrow";
 import { useMemo } from "react";
 import { DarkwriteAPIClient } from "@/api/api-client";
 import type { EditorContent } from "@/features/editor/types";
 import { HtmlDocumentBuilder } from "@/features/export/html-document-builder";
+import { exportNoteAsMarkdown } from "../external-file/markdown-export";
 import { resolveDocument, resolveNote } from "../note/store/fetcher";
 import { selectNoteById } from "../note/store/note-selectors";
 import { getSettingsActions } from "../settings/store/settings-actions";
 import { useAppStore } from "../store/hooks";
 import type { AppStore } from "../store/types";
 import { showExportToast } from "./export-toast";
-import { generateMarkdown } from "./serializers";
 
 export async function documentBodyToHTML(
   content: EditorContent,
@@ -100,18 +100,21 @@ export function getNoteExporter(store: AppStore) {
       .andTee(showExportToast);
   }
 
+  // custom: asks first only when a .md file would lose something (colours,
+  // alignment), keeps pictures inside the file, and for a copy of a .md file
+  // suggests the folder of the original
   const exportMarkdown = (noteId: string) => {
     const note = selectNoteById(store.getState(), noteId);
     if (!note) return dwErrAsync("Note not found.");
     return resolveDocument(noteId)
       .andThen((content) =>
-        DarkwriteAPIClient.note.export(
-          generateMarkdown(note, content.contents),
-          "md",
-          selectNoteById(store.getState(), noteId)?.title,
+        ResultAsync.fromPromise(exportNoteAsMarkdown(note, content), (e) =>
+          buildDwError("Could not export the note.", String(e)),
         ),
       )
-      .andTee(showExportToast);
+      .andTee((path) => {
+        if (path) showExportToast(path);
+      });
   };
 
   return {

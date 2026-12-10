@@ -181,14 +181,34 @@ export type ExternalFile = {
   copyNoteId: string | null;
 };
 
-/** custom: the .md file a note was copied from */
-export type ExternalSource = { path: string; crlf: boolean };
+/** custom: the .md file a note was copied from, and how it is today */
+export type ExternalSource = {
+  path: string;
+  /** file name without the extension */
+  name: string;
+  crlf: boolean;
+  /** same as when the copy was made, changed since, or no longer there */
+  status: "same" | "changed" | "missing";
+  /** when the file was last changed (ISO), if it is still there */
+  changedAt: string | null;
+};
+
+/** custom: what the "Open file" button of the Home page brings back */
+export type ExternalPick =
+  | { kind: "markdown"; file: ExternalFile }
+  | { kind: "other"; name: string; type: "html" | "json"; content: string };
 
 export interface IExternalFileAPI {
   /** the file waiting to be shown, if any; it is handed out only once */
   takePending: () => ApiResult<ExternalFile | null>;
   rememberCopy: (path: string, content: string, noteId: string) => NoReturn;
   getSource: (noteId: string) => ApiResult<ExternalSource | null>;
+  /** the ids of all notes that were copied from a .md file */
+  listSources: () => ApiResult<string[]>;
+  /** reads a .md file again, by its path */
+  read: (path: string) => ApiResult<ExternalFile>;
+  /** the "Open file" dialog; null when it is cancelled */
+  pick: () => ApiResult<ExternalPick | null>;
   /** asks where to save; the suggested name never is the original one */
   saveAs: (
     content: string,

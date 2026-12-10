@@ -1,7 +1,12 @@
 import { FileUp, SquarePen } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { useNavigate } from "react-router-dom";
 import { DarkwriteAPIClient } from "@/api/api-client";
 import { Button } from "@/components/ui";
+import {
+  EXTERNAL_FILE_ROUTE,
+  useExternalFile,
+} from "@/features/external-file/store";
 import { useAppDispatch } from "@/features/store/hooks";
 import ConstrainedWidth from "../editor/constrained-width";
 import { insertImported } from "../note/hooks/use-note-import";
@@ -11,6 +16,7 @@ import RecentNotes from "./recents";
 export default function HomePage() {
   const { t } = useTranslation();
   const dispatch = useAppDispatch();
+  const navigate = useNavigate();
   return (
     <div className="flex items-center flex-col px-24 editor-fade-in min-h-full relative p-12">
       <ConstrainedWidth className="flex flex-col gap-6">
@@ -19,13 +25,28 @@ export default function HomePage() {
             {t("home.welcome")}
           </h1>
           <div className="flex gap-2">
-            {/* custom: open a Markdown, HTML or Darkwrite JSON file as a new note */}
+            {/* custom: a Markdown file opens read only, like "Open with" in
+                Windows; an HTML or Customix JSON file becomes a note named after it */}
             <Button
               onClick={async () => {
-                const imported = await DarkwriteAPIClient.note.import();
-                if (imported.isErr()) return;
+                const picked = await DarkwriteAPIClient.externalFile.pick();
+                if (picked.isErr() || !picked.value) return;
+                if (picked.value.kind === "markdown") {
+                  useExternalFile.getState().setFile(picked.value.file);
+                  navigate(EXTERNAL_FILE_ROUTE);
+                  return;
+                }
+                const imported = {
+                  value: {
+                    content: [picked.value.content],
+                    type: picked.value.type,
+                  },
+                };
                 const created = await dispatch(
-                  createNote({ navigateAfter: true }),
+                  createNote({
+                    navigateAfter: true,
+                    overrides: { title: picked.value.name },
+                  }),
                 );
                 if (created.isErr()) return;
                 const noteId = created.value.id;

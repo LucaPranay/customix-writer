@@ -3,6 +3,7 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui";
 import { getNoteIcon } from "@/lib/utils";
+import { MdMark } from "../external-file/md-mark";
 import { navigateToNote } from "../navigation/navigator";
 import { NoteContextMenuContainer } from "../note/note-context-menu";
 import useRecents from "./use-recents";
@@ -73,6 +74,7 @@ export default function RecentNotes() {
             <span className="w-full overflow-hidden text-ellipsis whitespace-nowrap text-start">
               {note.title || t("defaults.pageTitle")}
             </span>
+            <MdMark noteId={note.id} />
             {/* custom: the date of the last change tells apart notes without a title */}
             <span className="shrink-0 text-xs opacity-60 tabular-nums">
               {changed(note.modifiedAt)}

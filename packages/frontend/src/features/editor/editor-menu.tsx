@@ -3,7 +3,6 @@ import {
   IconArrowLeft,
   IconArrowRight,
   IconBook,
-  IconDeviceFloppy,
   IconKeyboard,
   IconLayoutSidebar,
   IconMarkdown,
@@ -41,7 +40,6 @@ import { useLocalStore } from "@/context/local-state";
 import { useAppDispatch, useAppSelector } from "@/features/store/hooks";
 import { cn } from "@/lib/utils";
 import { PageSizeChooser } from "../export/page-size-chooser";
-import { useNoteSource, useSaveNoteAs } from "../external-file/actions";
 import { openShortcuts } from "../help/shortcuts";
 import { usePinned } from "../layout/always-on-top";
 import {
@@ -56,6 +54,17 @@ import { reorderFavorite, unfavorite } from "../note/store/note.thunk";
 import useEditorMenu from "./hooks/use-editor-menu";
 import { useEditorActions } from "./store/editor-actions";
 import { selectEditorEditable } from "./store/editor-selectors";
+
+function ExportChoice({ name, keeps }: { name: string; keeps: string }) {
+  return (
+    <span className="flex flex-col">
+      <span>{name}</span>
+      <span className="max-w-60 whitespace-normal text-xs opacity-60">
+        {keeps}
+      </span>
+    </span>
+  );
+}
 
 function EditorMenuContent({
   noteId,
@@ -82,8 +91,6 @@ function EditorMenuContent({
   const { actions, isTrashed, wordCount, canUndo, canRedo } =
     useEditorMenu(noteId);
   const { t } = useTranslation();
-  const source = useNoteSource(noteId);
-  const saveAs = useSaveNoteAs(noteId);
 
   return (
     <DropdownMenuContent className="mr-2 top-highlight bg-view-2/85">
@@ -174,22 +181,32 @@ function EditorMenuContent({
           {t("editor.menu.export")}
         </DropdownMenuSubTrigger>
         <DropdownMenuSubContent className="bg-view-2 top-highlight">
-          <DropdownMenuItem onSelect={actions.exportHTML}>
-            <FileCode size={18} />
-            {t("editor.menu.htmlExport")}
+          {/* custom: each kind says in one line what it keeps */}
+          <DropdownMenuItem onSelect={actions.exportMarkdown}>
+            <IconMarkdown size={18} />
+            <ExportChoice
+              name="Markdown (.md)"
+              keeps="Plain text that works anywhere. Colours and alignment are not kept."
+            />
           </DropdownMenuItem>
           <DropdownMenuItem onSelect={actions.exportJSON}>
             <FileText size={18} />
-            {t("editor.menu.jsonExport")}
+            <ExportChoice
+              name="Customix format (.json)"
+              keeps="Keeps everything. Only Customix can read it."
+            />
           </DropdownMenuItem>
-          <DropdownMenuItem onSelect={actions.exportMarkdown}>
-            <IconMarkdown size={18} />
-            Markdown
+          <DropdownMenuItem onSelect={actions.exportHTML}>
+            <FileCode size={18} />
+            <ExportChoice
+              name="HTML page"
+              keeps="A web page that keeps the look."
+            />
           </DropdownMenuItem>
           <DropdownMenuSeparator />
           <DropdownMenuItem onSelect={actions.exportPDF}>
             <FileText size={18} />
-            PDF
+            <ExportChoice name="PDF" keeps="A document to print or send." />
           </DropdownMenuItem>
           <PageSizeChooser className="bg-view-1 top-highlight mt-1" />
         </DropdownMenuSubContent>
@@ -198,13 +215,6 @@ function EditorMenuContent({
         <Upload size={18} />
         {t("editor.menu.import")}
       </DropdownMenuItem>
-      {/* custom: only for a note copied from a .md file */}
-      {source && (
-        <DropdownMenuItem onSelect={() => saveAs(source)}>
-          <IconDeviceFloppy size={18} />
-          Save As (.md file)
-        </DropdownMenuItem>
-      )}
       <DropdownMenuSeparator />
       <DropdownMenuItem
         disabled={!editable || !canUndo}

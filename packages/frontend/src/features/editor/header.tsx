@@ -8,6 +8,7 @@ import { AddRemoveIconButton } from "@/features/editor/components/add-remove-ico
 import useEditorCover from "@/features/editor/hooks/use-editor-cover";
 import { EditorContext } from "@/features/editor/store/editor-context";
 import { cn, fromUnicode } from "@/lib/utils";
+import { FileCopyNotice } from "../external-file/file-notice";
 import { selectNotePropertyNames } from "../note/store/note-selectors";
 import { useAppSelector } from "../store/hooks";
 import { CreatePropertyDropdown } from "./components/create-property-dropdown";
@@ -112,6 +113,7 @@ export default function EditorHeader({
         usePageMargin
       >
         <NoteMetadataEditors />
+        <FileCopyNotice />
         <NotePropertyEditor />
         <TrashBanner />
       </ConstrainedWidth>

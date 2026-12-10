@@ -3,6 +3,7 @@ import type React from "react";
 import { useTranslation } from "react-i18next";
 import { TextTooltip } from "@/components/ui/tooltip";
 import { DropPosition } from "@/features/dnd/proximity-dnd";
+import { MdMark } from "@/features/external-file/md-mark";
 import { navigateToNote } from "@/features/navigation/navigator";
 import { appSessionSlice } from "@/features/session/session-slice";
 import { useAppDispatch } from "@/features/store/hooks";
@@ -154,9 +155,13 @@ export function NoteItem({ item, className, ...props }: NoteItemProps) {
             {getNoteIcon(note.icon, "size-4")}
           </span>
         </button>
-        <NoteTitle className="flex-1 truncate text-left select-none opacity-75 group-hover:opacity-100">
-          {note.title}
-        </NoteTitle>{" "}
+        <span className="flex min-w-0 items-center gap-1.5">
+          <NoteTitle className="flex-1 truncate text-left select-none opacity-75 group-hover:opacity-100">
+            {note.title}
+          </NoteTitle>
+          {/* custom: marks a note that was copied from a .md file */}
+          <MdMark noteId={item.id} />
+        </span>{" "}
         <TextTooltip text={t("sidebar.notes.contextmenu.newSubpage")}>
           <button
             onClick={() => {

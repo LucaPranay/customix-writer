@@ -12,6 +12,7 @@ import { AppMenuHandler } from "../app-menu/app-menu-handler";
 import { NativeContextMenuProvider } from "../context-menu/native-context-menu";
 import { EditorCenterView } from "../editor/components/center-view";
 import { EditorContext } from "../editor/store/editor-context";
+import { ExportWarningDialog } from "../external-file/export-warning";
 import { ExternalFileListener } from "../external-file/external-file-listener";
 import ShortcutsDialog from "../help/shortcuts-dialog";
 import NavigationHelper from "../navigation/navigation-helper";
@@ -48,6 +49,7 @@ export function Layout() {
           <NavigationHelper />
           {/* custom: shows a .md file opened from Windows */}
           <ExternalFileListener />
+          <ExportWarningDialog />
           <WindowSettingsApplier />
           <Sidebar></Sidebar>
           <SidebarResizeHandle />

@@ -1,3 +1,4 @@
+import { Star } from "lucide-react";
 import { memo, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import {
@@ -31,6 +32,14 @@ const SearchItem = memo(function ({ noteId }: { noteId: string }) {
     >
       <span>{getNoteIcon(note.icon)}</span>
       <NoteTitle>{note.title}</NoteTitle>
+      {/* custom: a starred note shows its star here too */}
+      {note.isFavorite && (
+        <Star
+          size={14}
+          aria-label="Starred"
+          className="ml-auto text-star fill-star"
+        />
+      )}
     </CommandItem>
   );
 });

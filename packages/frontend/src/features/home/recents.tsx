@@ -64,7 +64,7 @@ export default function RecentNotes() {
           >
             <Star
               size={14}
-              className={onlyStarred ? "fill-yellow-400 text-yellow-400" : ""}
+              className={onlyStarred ? "text-star fill-star" : ""}
             />
             Starred
           </button>
@@ -103,7 +103,7 @@ export default function RecentNotes() {
               <Star
                 size={14}
                 aria-label="Starred"
-                className="shrink-0 fill-yellow-400 text-yellow-400"
+                className="shrink-0 text-star fill-star"
               />
             )}
             <MdMark noteId={note.id} />

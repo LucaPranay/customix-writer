@@ -52,7 +52,7 @@ export default function ShortcutsDialog() {
       <DialogContent className="max-w-[min(56rem,calc(100vw-2rem))]! w-full h-[80vh] p-4 glass border-border/50 top-highlight flex flex-col outline-none">
         <DialogTitle className="text-lg">Keyboard shortcuts</DialogTitle>
         <DialogDescription className="sr-only">
-          All keyboard shortcuts of Customix Writer
+          All keyboard shortcuts of Flowy Writer
         </DialogDescription>
         <div className="overflow-y-auto overflow-x-hidden scroll-view grow pr-1 grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-5 items-start content-start">
           {SHORTCUT_GROUPS.map((group) => (

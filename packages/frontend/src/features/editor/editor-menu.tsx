@@ -192,8 +192,8 @@ function EditorMenuContent({
           <DropdownMenuItem onSelect={actions.exportJSON}>
             <FileText size={18} />
             <ExportChoice
-              name="Customix format (.json)"
-              keeps="Keeps everything. Only Customix can read it."
+              name="Flowy Writer format (.json)"
+              keeps="Keeps everything. Only Flowy Writer can read it."
             />
           </DropdownMenuItem>
           <DropdownMenuItem onSelect={actions.exportHTML}>

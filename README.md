@@ -1,6 +1,8 @@
-# Customix Writer
+# Flowy Writer
 
-Customix Writer is a notes app for Windows, based on [Darkwrite](https://github.com/astudentinearth/darkwrite) by astudentinearth (version 1.3.2-beta.1). It adds settings for margins, spacing, spell check languages and zoom, and it pastes Markdown as formatted text. It is not the official Darkwrite, and the author of Darkwrite has not reviewed these changes. The original README follows below, with its links to the official Darkwrite site.
+Called Customix Writer up to version 1.16.1. At its first start Flowy Writer copies the notes and settings from the old program; the old folder is left as it is.
+
+Flowy Writer is a notes app for Windows, based on [Darkwrite](https://github.com/astudentinearth/darkwrite) by astudentinearth (version 1.3.2-beta.1). It adds settings for margins, spacing, spell check languages and zoom, and it pastes Markdown as formatted text. It is not the official Darkwrite, and the author of Darkwrite has not reviewed these changes. The original README follows below, with its links to the official Darkwrite site.
 
 ## Features
 
@@ -22,7 +24,7 @@ Other changes:
 
 - Text zoom: Ctrl +, Ctrl -, Ctrl 0 (reset) and Ctrl with the mouse wheel zoom the note text only, from 50% to 300% in steps of 10%. The sidebar, the top bar, menus and buttons keep their size, which the official Darkwrite does not do (it zooms the whole window). The note title, headings, tables, the six-dots handle and the toggle arrow follow the text. The number pad keys work too. The same zoom is a slider, "Text size (zoom)", with a reset button, in the brush menu above a note. The level is kept after a restart.
 - Add to dictionary: right-click a word with a red underline and choose "Add to dictionary". The word is remembered after a restart and is no longer underlined.
-- Focus mode: a button in the top bar (a square with a wave), Ctrl+Shift+F, or Settings > Appearance blurs and darkens everything on the screen except the Customix window. The blur (0 to 60 px) and the darkness (0 to 90%) are sliders in Settings and change while the mode is on. It is a picture of the screen taken when the mode starts, so what moves behind the window stands still, and the window flickers for a moment while the picture is taken. The mode ends with a click on the blur, when you leave the window (Alt+Tab, the Windows key), or when the window is minimised or closed. It works on every screen.
+- Focus mode: a button in the top bar (a square with a wave), Ctrl+Shift+F, or Settings > Appearance blurs and darkens everything on the screen except the Flowy Writer window. The blur (0 to 60 px) and the darkness (0 to 90%) are sliders in Settings and change while the mode is on. It is a picture of the screen taken when the mode starts, so what moves behind the window stands still, and the window flickers for a moment while the picture is taken. The mode ends with a click on the blur, when you leave the window (Alt+Tab, the Windows key), or when the window is minimised or closed. It works on every screen.
 - Keyboard shortcuts: F1, Help > Keyboard shortcuts, or the three-line menu opens a window that lists every shortcut (pages and window, text, blocks, the Markdown you can type at the start of a line, and the block menu). The block menu (click the six dots) also shows the shortcut next to each block type, as in Notion.
 - My dictionary: Settings > Workspace lists the words you added with "Add to dictionary", each with an x that takes it out again.
 - Fix for the error "Darkwrite failed to start ... EPERM ... rename '.version'", which could appear right after installing when a virus scanner held the file for a moment. File writes are now retried, and the version marker is not rewritten when it has not changed.
@@ -40,8 +42,8 @@ Other changes:
 - Open file on the Home page: opens a Markdown, HTML or Darkwrite JSON file as a new note.
 - All notes on Home: the list on the Home page shows every note, newest first, with the date of the last change and a box that narrows it by title (the official program shows only the 5 newest). The empty search window shows all notes too, and "All notes" in the left bar is open at every start.
 - Rename: "Rename" in the right-click menu of a note (Home list and left bar) changes only the title. The "last changed" time on Home updates at each edit, so an edited note moves to the top at once.
-- Notes and .md files, kept apart in plain words: a note is saved by the program on its own; a .md file is a file on disk. Opening a file ("Open with" or "Open file" on Home) shows it read only, with the file name as title and a line that says so. The book button makes an editable copy in Customix; the copy has a line under its title ("Copy of X.md, the original file is not changed", "Show file", and a notice when the original was changed or is gone, with "Open it") and a small .md mark in the lists. "Export" has one menu with a line on what each kind keeps (Markdown, Customix .json, HTML, PDF); before a .md export the program says how many places lose colour, alignment or picture size, and only when something is lost.
-- Markdown files from Windows: Customix Writer appears under "Open with" for `.md` and `.markdown` files (the default program is not changed). The file is shown read only; nothing is saved and the file is not touched. The book button in the top bar makes a copy as a note, named after the file; opening the same unchanged file again leads to that copy. "Save As (.md file)" writes Markdown outside the program and suggests a new name, so the original is not overwritten by accident. The block between `---` lines at the top of a file is kept as written. Saving back may re-align tables, add or remove blank lines, indent lists inside lists by 4 spaces, move a continued line of a numbered item to the start of the line, write `_italic_` as `*italic*` and write codes such as `&gt;` as the sign itself. Long lines with unusual combinations of underscores or double backticks can come out changed, so keep the original. Colours and alignment cannot be written in Markdown. Pictures added in the program are saved inside the file; pictures that a file only names by address are not displayed yet.
+- Notes and .md files, kept apart in plain words: a note is saved by the program on its own; a .md file is a file on disk. Opening a file ("Open with" or "Open file" on Home) shows it read only, with the file name as title and a line that says so. The book button makes an editable copy in Flowy Writer; the copy has a line under its title ("Copy of X.md, the original file is not changed", "Show file", and a notice when the original was changed or is gone, with "Open it") and a small .md mark in the lists. "Export" has one menu with a line on what each kind keeps (Markdown, Flowy Writer .json, HTML, PDF); before a .md export the program says how many places lose colour, alignment or picture size, and only when something is lost.
+- Markdown files from Windows: Flowy Writer appears under "Open with" for `.md` and `.markdown` files (the default program is not changed). The file is shown read only; nothing is saved and the file is not touched. The book button in the top bar makes a copy as a note, named after the file; opening the same unchanged file again leads to that copy. "Save As (.md file)" writes Markdown outside the program and suggests a new name, so the original is not overwritten by accident. The block between `---` lines at the top of a file is kept as written. Saving back may re-align tables, add or remove blank lines, indent lists inside lists by 4 spaces, move a continued line of a numbered item to the start of the line, write `_italic_` as `*italic*` and write codes such as `&gt;` as the sign itself. Long lines with unusual combinations of underscores or double backticks can come out changed, so keep the original. Colours and alignment cannot be written in Markdown. Pictures added in the program are saved inside the file; pictures that a file only names by address are not displayed yet.
 - Toggle lists: the arrow sits right next to the six dots and the title is closer to it; spacing above, below and between title and content is tighter. The formatting bar wraps into two rows in a narrow window.
 - Notion-style shortcuts, see the next section. Ctrl+Enter checks a to-do, opens or closes a toggle, and does nothing on other blocks.
 - Narrow windows: the window cannot be made narrower than its top bar needs, and the limit is smaller when the left sidebar is closed. In a narrow top bar the Reader mode and favourite buttons move into the three-line menu, so nothing runs under the Windows window buttons.
@@ -75,13 +77,13 @@ Not included: comments, tabs, mentions, databases, selecting blocks with Esc, an
 
 ## Install on Windows
 
-Download `Customix.Writer-Installer.exe` (GitHub shows the spaces in the name as dots) from the Releases page and run it. The installer is not signed, so Windows shows an unknown publisher warning.
+Download `Flowy Writer.Writer-Installer.exe` (GitHub shows the spaces in the name as dots) from the Releases page and run it. The installer is not signed, so Windows shows an unknown publisher warning.
 
-Customix Writer keeps its notes in `%APPDATA%\Customix Writer`, a separate folder from the official Darkwrite (`%APPDATA%\Darkwrite`), and the two programs can be installed side by side. To move your notes from Darkwrite, close it and copy the whole folder `%APPDATA%\Darkwrite` to `%APPDATA%\Customix Writer` before the first start. Keep a separate backup copy as well.
+Flowy Writer keeps its notes in `%APPDATA%\Flowy Writer`, a separate folder from the official Darkwrite (`%APPDATA%\Darkwrite`), and the two programs can be installed side by side. To move your notes from Darkwrite, close it and copy the whole folder `%APPDATA%\Darkwrite` to `%APPDATA%\Flowy Writer` before the first start. Keep a separate backup copy as well.
 
 ## Versions
 
-Customix Writer has its own version numbers. 1.3.3 is the first release with a plain number and is the same program as the earlier test releases, which are named 1.3.2-beta.1.luca.1 to 1.3.2-beta.1.luca.9 after the Darkwrite version they started from.
+Flowy Writer has its own version numbers. 1.3.3 is the first release with a plain number and is the same program as the earlier test releases, which are named 1.3.2-beta.1.luca.1 to 1.3.2-beta.1.luca.9 after the Darkwrite version they started from.
 
 Release history of the features above:
 
@@ -104,13 +106,14 @@ Release history of the features above:
 - 1.15.0: opening Markdown files from Windows ("Open with"), read only until you edit a copy, and Save As. Better Markdown reading and writing: tables, checkboxes, pictures, backslashes and lists inside numbered lists are kept.
 - 1.15.1: Home shows all notes with a search box and dates; "All notes" in the left bar opens at every start.
 - 1.16.0: notes and .md files kept apart in plain words (title from the file name, a line under the title, "Export as .md file", one Export menu with what each kind keeps, a warning only when something is lost, a .md mark in lists, a notice when the original file changed).
-- 1.16.1: "Rename" in the right-click menu, and the Home list refreshes the date of an edited note. The Home list also shows a star on starred notes and has a "Starred" button that shows only those. The latest version is 1.16.1.
+- 1.16.1: "Rename" in the right-click menu, and the Home list refreshes the date of an edited note. The Home list also shows a star on starred notes and has a "Starred" button that shows only those. 
+- 1.17.0: new name, Flowy Writer, and an icon without letters. The latest version is 1.17.0.
 
 Each release on the Releases page has the installer attached.
 
 ## Privacy
 
-Customix Writer has no account and no tracking. Your notes, pictures and settings stay in `%APPDATA%\Customix Writer` on your PC. The code has no analytics or crash reporting (checked in the source). It contacts the internet in only two cases:
+Flowy Writer has no account and no tracking. Your notes, pictures and settings stay in `%APPDATA%\Flowy Writer` on your PC. The code has no analytics or crash reporting (checked in the source). It contacts the internet in only two cases:
 
 - The update check, once at start, asks `api.github.com` for the latest release of this repository. Turn it off in Settings > Workspace with "Check for updates on startup".
 - A spell check language downloads its dictionary the first time you use it.

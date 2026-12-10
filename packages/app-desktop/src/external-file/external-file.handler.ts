@@ -115,7 +115,7 @@ export function ExternalFileAPI(
         filters: [
           { name: "Markdown files", extensions: ["md", "markdown"] },
           { name: "HTML files", extensions: ["html", "htm"] },
-          { name: "Customix JSON", extensions: ["json"] },
+          { name: "Flowy Writer JSON", extensions: ["json"] },
         ],
       })
         .andThen((paths) =>

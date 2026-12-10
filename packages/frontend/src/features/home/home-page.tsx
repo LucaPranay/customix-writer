@@ -26,7 +26,7 @@ export default function HomePage() {
           </h1>
           <div className="flex gap-2">
             {/* custom: a Markdown file opens read only, like "Open with" in
-                Windows; an HTML or Customix JSON file becomes a note named after it */}
+                Windows; an HTML or Flowy Writer JSON file becomes a note named after it */}
             <Button
               onClick={async () => {
                 const picked = await DarkwriteAPIClient.externalFile.pick();

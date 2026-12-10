@@ -60,7 +60,7 @@ let win: BrowserWindow | null;
 const bail = (msg: string | DwError): never => {
   log.error("== INITIALIZATION FAILURE ==");
   dialog.showErrorBox(
-    "Customix Writer failed to start",
+    "Flowy Writer failed to start",
     typeof msg === "string" ? msg : `${msg.message} cause:${String(msg.cause)}`,
   );
   app.quit();

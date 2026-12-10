@@ -1,5 +1,5 @@
 // custom: focus mode. Takes a picture of every screen, blurs and darkens it and
-// shows it behind the Customix window, so only the window itself stays sharp.
+// shows it behind the Flowy Writer window, so only the window itself stays sharp.
 // The picture is taken once when the mode is switched on, so what happens
 // behind the window (a video, a clock) stands still until the mode is off.
 // The mode ends when the window loses focus (for example with Alt+Tab), is
@@ -40,7 +40,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#000;cursor:default;us
 #p{position:fixed;inset:-6%;background:url("${image}") center/cover no-repeat;filter:blur(var(--b))}
 #d{position:fixed;inset:0;background:#000;opacity:var(--d)}
 </style><div id="p"></div><div id="d"></div>
-<script>document.addEventListener('mousedown',()=>console.log('customix-focus-click'));</script>`;
+<script>document.addEventListener('mousedown',()=>console.log('flowy-focus-click'));</script>`;
 }
 
 function send(on: boolean) {
@@ -119,7 +119,7 @@ export async function startFocusMode(win: BrowserWindow) {
         ),
       },
     });
-    folder = join(tmpdir(), `customix-focus-${process.pid}-${Date.now()}`);
+    folder = join(tmpdir(), `flowy-focus-${process.pid}-${Date.now()}`);
     mkdirSync(folder, { recursive: true });
 
     const ready: Promise<void>[] = [];
@@ -156,7 +156,7 @@ export async function startFocusMode(win: BrowserWindow) {
       overlay.webContents.on("console-message", (event) => {
         // the page reports a click on the blur like this
         const text = (event as unknown as { message?: string }).message;
-        if (text === "customix-focus-click") stopFocusMode("click on the blur");
+        if (text === "flowy-focus-click") stopFocusMode("click on the blur");
       });
       overlays.push(overlay);
       ready.push(

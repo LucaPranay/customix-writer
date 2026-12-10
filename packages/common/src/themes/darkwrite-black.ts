@@ -1,7 +1,7 @@
 import type { Theme } from "../theme";
 export const DarkwriteDim: Theme = {
   id: "darkwrite-dim",
-  name: "Darkwrite Dim",
+  name: "Flowy Dim",
   mode: "dark",
   colors: {
     "--foreground": "hsl(0 0% 90%)",

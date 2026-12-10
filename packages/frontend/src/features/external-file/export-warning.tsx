@@ -32,7 +32,7 @@ export function ExportWarningDialog() {
       <AlertDialogContent className="max-w-96!">
         <AlertDialogTitle>Export as a .md file?</AlertDialogTitle>
         <AlertDialogDescription>
-          {message} The note itself stays as it is in Customix.
+          {message} The note itself stays as it is in Flowy Writer.
         </AlertDialogDescription>
         <div className="flex justify-end gap-2">
           <Button

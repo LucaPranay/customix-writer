@@ -1,4 +1,4 @@
-// custom: every keyboard shortcut of Customix Writer, for the "Keyboard
+// custom: every keyboard shortcut of Flowy Writer, for the "Keyboard
 // shortcuts" window (F1, the Help menu, the three-line menu) and for the hints
 // shown in the block menu. Each entry was checked against the code: the keys of
 // the editor in notion-shortcuts.ts and the Tiptap packages, the window keys in

@@ -102,7 +102,7 @@ export function NoteAPI(
       filters: [
         { name: "Markdown files", extensions: ["md", "markdown"] },
         { name: "HTML files", extensions: ["html", "html"] },
-        { name: "Darkwrite JSON", extensions: ["json"] },
+        { name: "Flowy Writer JSON", extensions: ["json"] },
       ],
     })
       .map((files) => ({ files, type: determineImportType(files[0]) }))

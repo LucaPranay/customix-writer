@@ -73,7 +73,7 @@ export const SESSION_DATA_DIR = join(
 );
 
 function getPathError() {
-  return `Customix Writer cannot access ${DATA_ROOT} : Make sure the directory exists and you have write permissions for that directory. ${
+  return `Flowy Writer cannot access ${DATA_ROOT} : Make sure the directory exists and you have write permissions for that directory. ${
     process.env.DARKWRITE_ROOT_OVERRIDE
       ? `You have set the "DARKWRITE_ROOT_OVERRIDE" environment variable to a directory Darkwrite does not have permissions for.
           Please ensure you can write into that directory.`

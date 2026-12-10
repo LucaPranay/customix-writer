@@ -5,10 +5,10 @@ import { TextTooltip } from "@/components/ui/tooltip";
 import { useNoteExport } from "../export/note-exporter";
 import { exportShownFile, useEditCopy, useNoteSource } from "./actions";
 
-const EDIT_LABEL = "Read only. Click to edit a copy in Customix";
+const EDIT_LABEL = "Read only. Click to edit a copy in Flowy Writer";
 const EXPORT_LABEL = "Export as .md file";
 const EXPORT_NOTE =
-  "Writes a .md file on your disk. The note itself stays saved in Customix.";
+  "Writes a .md file on your disk. The note itself stays saved in Flowy Writer.";
 const EXPORT_FILE =
   "Writes a copy of this file to another place on your disk. Nothing else changes.";
 

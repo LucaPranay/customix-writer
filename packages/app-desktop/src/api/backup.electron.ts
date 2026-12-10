@@ -118,8 +118,8 @@ export const BackupAPI = {
       dialog.showMessageBoxSync({
         message:
           os.type() === "Linux"
-            ? "We restored your backup. Customix Writer needs to relaunch for the changes to take effect."
-            : "We restored your backup, we will relaunch Customix Writer for the changes to take effect.",
+            ? "We restored your backup. Flowy Writer needs to relaunch for the changes to take effect."
+            : "We restored your backup, we will relaunch Flowy Writer for the changes to take effect.",
       });
       app.relaunch();
       app.exit();

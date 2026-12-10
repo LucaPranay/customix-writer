@@ -1,7 +1,7 @@
 import type { Theme } from "../theme";
 export const DarkwriteDefault: Theme = {
   id: "darkwrite-default",
-  name: "Darkwrite Default",
+  name: "Flowy Default",
   mode: "dark",
   colors: {
     "--foreground": "hsl(0 0% 90%)",

@@ -107,7 +107,7 @@ Release history of the features above:
 - 1.15.1: Home shows all notes with a search box and dates; "All notes" in the left bar opens at every start.
 - 1.16.0: notes and .md files kept apart in plain words (title from the file name, a line under the title, "Export as .md file", one Export menu with what each kind keeps, a warning only when something is lost, a .md mark in lists, a notice when the original file changed).
 - 1.16.1: "Rename" in the right-click menu, and the Home list refreshes the date of an edited note. The Home list also shows a star on starred notes and has a "Starred" button that shows only those. 
-- 1.17.0: new name, Flowy Writer, and an icon without letters. The latest version is 1.17.0.
+- 1.17.0: new name, Flowy Writer, and an icon without letters. A page with subpages lists them under its title (1.17.1). The latest version is 1.17.1.
 
 Each release on the Releases page has the installer attached.
 

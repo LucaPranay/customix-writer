@@ -8,7 +8,7 @@
   "homepage": "https://github.com/LucaPranay/customix-writer",
   "productName": "Customix Writer",
   "private": true,
-  "version": "1.15.0",
+  "version": "1.15.1",
   "type": "module",
   "license": "AGPL-3.0-or-later",
   "main": "dist-electron/main.js",

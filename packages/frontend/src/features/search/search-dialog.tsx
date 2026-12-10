@@ -66,7 +66,7 @@ export default function SearchDialog() {
           <CommandList ref={listRef} className="w-full hide-scrollbar">
             <CommandEmpty>{t("search.noResult")}</CommandEmpty>
             {query.trim() === "" && (
-              <span className="pl-2.5 text-xs">{t("home.recents")}</span>
+              <span className="pl-2.5 text-xs">All notes, newest first</span>
             )}
             <CommandGroup>
               <Results />

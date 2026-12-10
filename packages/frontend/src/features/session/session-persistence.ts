@@ -25,7 +25,7 @@ export interface SessionState {
 export const DEFAULT_SESSION_STATE: SessionState = {
   workspaceId: null,
   favoritesViewOpen: true,
-  allNotesViewOpen: false,
+  allNotesViewOpen: true,
   propertiesOpen: true,
 };
 
@@ -37,7 +37,12 @@ export function loadSessionState(): SessionState | null {
   const storedState = localStorage.getItem(SESSION_STATE_KEY);
   if (storedState) {
     const stored = JSON.parse(storedState) as SessionState;
-    return _.merge({}, DEFAULT_SESSION_STATE, stored);
+    // custom: the "All notes" section is open at every start, so the notes are
+    // never hidden behind a closed section that was saved earlier
+    return {
+      ..._.merge({}, DEFAULT_SESSION_STATE, stored),
+      allNotesViewOpen: true,
+    };
   }
   return null;
 }

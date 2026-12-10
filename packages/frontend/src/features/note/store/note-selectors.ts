@@ -73,10 +73,12 @@ export const selectAllNoteIdsByWorkspaceIdUnfiltered = createSelector(
 export const selectRecentNotes = createSelector(
   [selectAllNotes, (_state: RootState, workspaceId: string) => workspaceId],
   (allNotes, workspaceId) => {
-    return allNotes
-      .filter((n) => n.workspaceId === workspaceId && !n.isTrashed)
-      .toSorted(byUpdateTime("desc"))
-      .slice(0, 5);
+    return (
+      allNotes
+        .filter((n) => n.workspaceId === workspaceId && !n.isTrashed)
+        // custom: all notes, newest first (the official program stops at 5)
+        .toSorted(byUpdateTime("desc"))
+    );
   },
 );
 

@@ -17,6 +17,7 @@ import { ExternalFileListener } from "../external-file/external-file-listener";
 import ShortcutsDialog from "../help/shortcuts-dialog";
 import NavigationHelper from "../navigation/navigation-helper";
 import MoveNoteDialog from "../note/components/move-note-dialog";
+import { RenameNoteDialog } from "../note/components/rename-dialog";
 import { useNoteFromURL } from "../note/hooks/use-note-from-url";
 import SearchDialog from "../search/search-dialog";
 import { ClearTrashDialog } from "../trash/components/clear-trash-dialog";
@@ -65,6 +66,7 @@ export function Layout() {
               <ShortcutsDialog />
               <MoveNoteDialog />
               <ClearTrashDialog />
+              <RenameNoteDialog />
               <EditorCenterView />
               <Outlet />
             </div>
